@@ -1,0 +1,12 @@
+{
+  "mode": "read-only real LAN",
+  "checks": [
+    "mvq-operator authenticated UI loads and exposes its assigned role",
+    "original legacy record and explicitly unregistered logistics: A/CAM01/LegacySmokeV3/1",
+    "registered return opens source JPEG: B/CAM01/MVQShow01-LOT/1",
+    "mvq-supervisor authenticated UI loads and exposes its assigned role",
+    "mvq-qa authenticated UI loads and exposes its assigned role",
+    "mvq-operator-a authenticated UI loads and exposes its assigned role"
+  ],
+  "passed": true
+}

@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 
 FILES=("service.py","store.py","actions.py","reconcile.py","camera_outbox.py","verify.json")
 
@@ -50,8 +51,11 @@ def verified_head(db,fence):
 
 
 def copy_database(src,dst):
+    deadline=time.monotonic()+90
+    def bounded(_status,_remaining,_total):
+        if time.monotonic()>=deadline: raise TimeoutError("SQLite pre-upgrade snapshot exceeded 90 seconds")
     with ro(src) as reader, closing(sqlite3.connect(dst)) as writer:
-        reader.backup(writer)
+        reader.backup(writer,pages=256,progress=bounded,sleep=.1)
         if writer.execute("PRAGMA quick_check").fetchall()!=[("ok",)]:
             raise RuntimeError("pre-upgrade snapshot verification failed")
 

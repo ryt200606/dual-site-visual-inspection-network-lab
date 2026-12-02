@@ -1,0 +1,41 @@
+{
+  "pass": true,
+  "scope": "two lab workstations in distinct real namespaces; local HQ site and remote WireGuard site",
+  "supplier_lot": "SupplierABRelease01",
+  "records": [
+    {
+      "site": "A",
+      "namespace": "mvq-operator-a",
+      "id": "A/CAM01/SupplierABRelease01/1",
+      "lot": "A-SupplierABRelease01",
+      "source": "kos01/Part5",
+      "sha256": "eab8b6596d1d0d70303c62ac49d8a6f82ead148ddbe751acafac46020cc375fd",
+      "model": "tiny-unet-f2-53d7357d5f13",
+      "predicted_verdict": "OK"
+    },
+    {
+      "site": "B",
+      "namespace": "mvq-operator",
+      "id": "B/CAM01/SupplierABRelease01/1",
+      "lot": "B-SupplierABRelease01",
+      "source": "kos05/Part1",
+      "sha256": "d2cde0d2a8151782bb9eccc00265790d617839490c3f9d3f62d4c43f988768a6",
+      "model": "tiny-unet-f2-53d7357d5f13",
+      "predicted_verdict": "NG"
+    }
+  ],
+  "hq_linked_lots": [
+    [
+      "A",
+      "A-SupplierABRelease01"
+    ],
+    [
+      "B",
+      "B-SupplierABRelease01"
+    ]
+  ],
+  "hq_record_count": 2,
+  "two_durable_images_match": true,
+  "other_site_credential_http": 401,
+  "at_utc_s": 1796215399.102481
+}

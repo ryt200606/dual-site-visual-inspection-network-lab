@@ -2,12 +2,13 @@
   "title": "面向双基地制造的视觉质检、批次处置与网络故障恢复设计",
   "metric_definitions": {
     "branch_p95_s": "双向元数据 FIB 首次同时落在备线 B 后，首 30 条新入队记录从分部持久化至 mvq-qa 首次经原接口查见总部的延迟，取最近秩 P95。缺失按无穷大计。",
-    "hq_observer": "次要总部列来自宿主对旧查询接口的观察；真实主管权限和业务写操作由 mvq-supervisor 另测。",
+    "hq_observer": "次要总部列来自宿主对旧查询8445的观察；真实主管权限和业务写操作由mvq-supervisor另测；工程版质检岗位通过8449查询处置及退货。",
     "old_clear_s": "双向 B 路由就绪时尚未确认的旧记录，计至最后一条持久化 ACK。该间隔可以跨越主线返回。",
     "soft_image_mbps": "主链路软劣化阶段的图像有效吞吐量，单位 Mb/s。",
     "cohort_median": "每个种子先计算一轮指标，再取组中位数。设计种子各自的首见 P95 门槛为 2 s，组内旧积压清空中位数门槛为 25 s。",
     "vision_metrics": "399 个折外视图参考图像级官方标签；TP/FP/FN/TN 根据折内留出阈值确定。阳性 Dice 只在官方非空掩膜上求平均。",
     "qemu_read_rto": "同一 HTTPS 端点读回退货的时刻减原进程停主起点。新写、原图哈希另验。",
+    "role_write_rto": "真实岗位在原地址接管，从故障起点计到主管写入新记录且质检岗能通过8449查询到；包含新写和查见。",
     "stale_rto": "过期快照专项分别计至同一端点读回退货与原图，以及分部执行回执追平。新增命令写入另验。"
   },
   "runs": {
@@ -99,6 +100,111 @@
               "trace": "demo/evidence/v3/campaigns/MVQ3C/204/block-01/slo/trace.json"
             }
           ]
+        },
+        {
+          "seed": 205,
+          "group": "design",
+          "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+          "arms": [
+            {
+              "seed": 205,
+              "arm": "fifo",
+              "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/205/block-01/fifo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/205/block-01/fifo/trace.json"
+            },
+            {
+              "seed": 205,
+              "arm": "keep",
+              "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/205/block-01/keep/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/205/block-01/keep/trace.json"
+            },
+            {
+              "seed": 205,
+              "arm": "micro",
+              "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/205/block-01/micro/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/205/block-01/micro/trace.json"
+            },
+            {
+              "seed": 205,
+              "arm": "slo",
+              "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/205/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/205/block-01/slo/trace.json"
+            }
+          ]
+        },
+        {
+          "seed": 301,
+          "group": "holdout",
+          "input_hash": "da40604b4bebd49be9f9b73c00ded7db2063baa452af74bd16297a7cf9f0fa07",
+          "arms": [
+            {
+              "seed": 301,
+              "arm": "slo",
+              "input_hash": "da40604b4bebd49be9f9b73c00ded7db2063baa452af74bd16297a7cf9f0fa07",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/301/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/301/block-01/slo/trace.json"
+            }
+          ]
+        },
+        {
+          "seed": 302,
+          "group": "holdout",
+          "input_hash": "69a9a38d278a8788b9f17f3a479cf155e5df59b27104c02896572945cd767f4d",
+          "arms": [
+            {
+              "seed": 302,
+              "arm": "slo",
+              "input_hash": "69a9a38d278a8788b9f17f3a479cf155e5df59b27104c02896572945cd767f4d",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/302/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/302/block-01/slo/trace.json"
+            }
+          ]
+        },
+        {
+          "seed": 303,
+          "group": "holdout",
+          "input_hash": "e40a0fb2106d95ffd73da5a63b48f1f7d35feb4838cc98ff73d2d235ae4e8a7b",
+          "arms": [
+            {
+              "seed": 303,
+              "arm": "slo",
+              "input_hash": "e40a0fb2106d95ffd73da5a63b48f1f7d35feb4838cc98ff73d2d235ae4e8a7b",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/303/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/303/block-01/slo/trace.json"
+            }
+          ]
+        },
+        {
+          "seed": 304,
+          "group": "holdout",
+          "input_hash": "425435f02cf8da7807405aa446052b50468080e74eb0dcf92323c4cdf3d43568",
+          "arms": [
+            {
+              "seed": 304,
+              "arm": "slo",
+              "input_hash": "425435f02cf8da7807405aa446052b50468080e74eb0dcf92323c4cdf3d43568",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/304/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/304/block-01/slo/trace.json"
+            }
+          ]
+        },
+        {
+          "seed": 305,
+          "group": "holdout",
+          "input_hash": "6694b73bad250e8aa5dbc2d06fcb7b872866df6bf2c38938328dec25193d079e",
+          "arms": [
+            {
+              "seed": 305,
+              "arm": "slo",
+              "input_hash": "6694b73bad250e8aa5dbc2d06fcb7b872866df6bf2c38938328dec25193d079e",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/305/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/305/block-01/slo/trace.json"
+            }
+          ]
         }
       ]
     },
@@ -160,7 +266,7 @@
     },
     "campaign": {
       "path": "demo/evidence/v3/campaigns/MVQ3C/summary.json",
-      "sha256": "90d34a12354dece014fc436b7917d5bdffb89d8e78986d7ca413dd84d0224c97"
+      "sha256": "c2fa17b09b767042fa987eff58263ca34627e822202f9825240b2223eb959c84"
     },
     "showcase": {
       "path": "demo/evidence/v3/showcase/latest.json",
@@ -213,6 +319,18 @@
     "split_probe": {
       "path": "demo/evidence/v3/network/policy-split-2/summary.json",
       "sha256": "9eca399c3f8e72457c836c475e7cf9aea7c5dae57f094ceb10e6b10058b4b329"
+    },
+    "supplier": {
+      "path": "demo/evidence/v3/network/release/supplier.json",
+      "sha256": "fb16c0fde21a1ac1abc8b11e045cbb893f7ba7e54ca4a3a48297c64f0316a732"
+    },
+    "role_takeover": {
+      "path": "demo/evidence/v3/operations/role-failover/summary.json",
+      "sha256": "f6636a9412abe78a3d3476294ff913b753103ca4a44cda86cc7c60466e6e88b8"
+    },
+    "campaign_plot": {
+      "path": "demo/evidence/v3/campaigns/MVQ3C/recovery.png",
+      "sha256": "a97b884e3b8b988dd2c3ee62a8f1579f85c38cbd66f4785946578103a6031059"
     }
   },
   "distribution": "Public teaching source, virtual network evidence and reproduction inputs. Office grading templates remain in the local course submission."

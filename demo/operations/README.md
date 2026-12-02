@@ -93,3 +93,13 @@ sudo python3 verify_role_takeover.py host --out ../evidence/v3/operations/role-f
 ```
 
 第一条需使用包含视觉运行依赖的 Python。容量、QEMU 和岗位实网命令在 WSL/Linux 中执行。QEMU 试验要求课程 SAN 已启动且 A、B 两路健康。岗位验收需要单独的维护窗口，会暂时替换三个既有 VIP 的监听，使用独立测试库和测试凭证，结束时恢复正式服务的原启动参数、密钥和同步进程，复核正式账本。运行输出分别记录原盘与备份卷设备、服务新旧代号、最后提交水位、恢复点距原水位的事件数及可见退货记录的耗时。
+
+| 已运行场景 | 本轮观测 | 原始记录 |
+|---|---|---|
+| 双基地本地模型、HTTPS 与独立恢复进程 | 39 项检查通过。机器 NG 被人工改判 OK 后批次仍保持隔离；图像通道暂停时新处置仍有持久回执。 | [业务验收](../evidence/v3/operations/acceptance.json) · [两地退货追溯事件](../evidence/v3/operations/return-trace.json) |
+| 受限边缘卷和相机重启 | 内核卷剩余 49,152 B 时，260,263 B 原图返回 507；释放空间后重启发送进程，唯一记录成功入库。 | [容量验证](../evidence/v3/operations/capacity.json) |
+| QEMU 两条 SAN 路径逐一断开 | 驱动分别于 9.804 s、9.223 s 观察到退化；之后经剩余路径分别用 0.137 s、0.128 s 完成新的退货事务。两路均恢复。 | [故障时的真实路径与写入](../evidence/v3/operations/qemu-san-faults.json) |
+| 旧快照、总部独有决策与分厂离线回执 | 快照 3 事件/1 图追到 7 事件/2 图，缺失原图经分厂 HTTPS 校验取回。恢复服务读到退货和原图用时 1.516 s，离线回执在 1.746 s 追平，重试两次仍只有一次执行。 | [补账、拒绝与旧版本迁移](../evidence/v3/operations/stale-snapshot-reconciliation.json) |
+| 实际主管、只读岗位经原 VIP 接管 | 撤销旧写权后，QA 在 1.075 s 查回工单与退货；主管和 QA 均可查且主管取回原 JPEG 用时 1.498 s。主管新退货在 2.079 s 已对 QA 可见。已确认事件损失 0 条，正式库原有 18 个事件和两个同步进程恢复。 | [岗位验证](../evidence/v3/operations/role-failover/summary.json) · [主管抓包](../evidence/v3/operations/role-failover/hq-tls.pcap) · [QA 抓包](../evidence/v3/operations/role-failover/qa-tls.pcap) |
+
+以上恢复耗时是单次受控演练。岗位演练运行在实际课设网和原证书下，使用独立测试数据库与测试身份。硬件设备、异地仲裁和跨宿主故障域仍需单独测量。

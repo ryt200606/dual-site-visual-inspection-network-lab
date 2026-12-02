@@ -453,33 +453,241 @@
       "blocks": [
         {
           "seed": 301,
-          "chosen": null,
-          "attempts": []
+          "chosen": "301/block-01",
+          "attempts": [
+            {
+              "folder": "301/block-01",
+              "power": {
+                "valid": true,
+                "samples": 82,
+                "max_gap_s": 1.0006544589996338
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-301-1-slo",
+                  "seed": 301,
+                  "arm": "slo",
+                  "started": 1796214867.6295717,
+                  "pass": true,
+                  "input_hash": "da40604b4bebd49be9f9b73c00ded7db2063baa452af74bd16297a7cf9f0fa07",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.581287145614624,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.479,
+                    "old_clear_s": 1.0127296447753906,
+                    "max_old_wait_s": 9.883973121643066,
+                    "total_drain_s": 0.09,
+                    "starting_backlog": 55,
+                    "single_b_arrivals_per_s": 5.556982544562001,
+                    "single_b_acks_per_s": 10.103604626476367,
+                    "returned_branch_p95_s": 0.2844,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214947.838309
+                }
+              ]
+            }
+          ]
         },
         {
           "seed": 302,
-          "chosen": null,
-          "attempts": []
+          "chosen": "302/block-01",
+          "attempts": [
+            {
+              "folder": "302/block-01",
+              "power": {
+                "valid": true,
+                "samples": 82,
+                "max_gap_s": 1.0009393692016602
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-302-1-slo",
+                  "seed": 302,
+                  "arm": "slo",
+                  "started": 1796214950.0640934,
+                  "pass": true,
+                  "input_hash": "69a9a38d278a8788b9f17f3a479cf155e5df59b27104c02896572945cd767f4d",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.6069929599761963,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.663,
+                    "old_clear_s": 0.8210687637329102,
+                    "max_old_wait_s": 8.907366514205933,
+                    "total_drain_s": 0.091,
+                    "starting_backlog": 50,
+                    "single_b_arrivals_per_s": 5.548120599374331,
+                    "single_b_acks_per_s": 9.377105238379151,
+                    "returned_branch_p95_s": 0.2833,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796215029.8368287
+                }
+              ]
+            }
+          ]
         },
         {
           "seed": 303,
-          "chosen": null,
-          "attempts": []
+          "chosen": "303/block-01",
+          "attempts": [
+            {
+              "folder": "303/block-01",
+              "power": {
+                "valid": true,
+                "samples": 83,
+                "max_gap_s": 1.0023219585418701
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-303-1-slo",
+                  "seed": 303,
+                  "arm": "slo",
+                  "started": 1796215032.3595567,
+                  "pass": true,
+                  "input_hash": "e40a0fb2106d95ffd73da5a63b48f1f7d35feb4838cc98ff73d2d235ae4e8a7b",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.5621685981750488,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.851,
+                    "old_clear_s": 1.0321171283721924,
+                    "max_old_wait_s": 8.931658506393433,
+                    "total_drain_s": 0.115,
+                    "starting_backlog": 49,
+                    "single_b_arrivals_per_s": 5.5746499699448,
+                    "single_b_acks_per_s": 9.291083283241335,
+                    "returned_branch_p95_s": 0.29560000000000003,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796215112.600966
+                }
+              ]
+            }
+          ]
         },
         {
           "seed": 304,
-          "chosen": null,
-          "attempts": []
+          "chosen": "304/block-01",
+          "attempts": [
+            {
+              "folder": "304/block-01",
+              "power": {
+                "valid": true,
+                "samples": 81,
+                "max_gap_s": 1.0008187294006348
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-304-1-slo",
+                  "seed": 304,
+                  "arm": "slo",
+                  "started": 1796215114.5244863,
+                  "pass": true,
+                  "input_hash": "425435f02cf8da7807405aa446052b50468080e74eb0dcf92323c4cdf3d43568",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.5744988918304443,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.875,
+                    "old_clear_s": 1.3514187335968018,
+                    "max_old_wait_s": 9.901764631271362,
+                    "total_drain_s": 0.292,
+                    "starting_backlog": 53,
+                    "single_b_arrivals_per_s": 5.601092188015597,
+                    "single_b_acks_per_s": 9.884280331792231,
+                    "returned_branch_p95_s": 3.0295,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796215193.456065
+                }
+              ]
+            }
+          ]
         },
         {
           "seed": 305,
-          "chosen": null,
-          "attempts": []
+          "chosen": "305/block-01",
+          "attempts": [
+            {
+              "folder": "305/block-01",
+              "power": {
+                "valid": true,
+                "samples": 82,
+                "max_gap_s": 1.0012037754058838
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-305-1-slo",
+                  "seed": 305,
+                  "arm": "slo",
+                  "started": 1796215195.890867,
+                  "pass": true,
+                  "input_hash": "6694b73bad250e8aa5dbc2d06fcb7b872866df6bf2c38938328dec25193d079e",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.6654820442199707,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 0.84,
+                    "old_clear_s": 1.2169532775878906,
+                    "max_old_wait_s": 9.90428113937378,
+                    "total_drain_s": 0.126,
+                    "starting_backlog": 54,
+                    "single_b_arrivals_per_s": 5.498665527514247,
+                    "single_b_acks_per_s": 9.914260572336294,
+                    "returned_branch_p95_s": 0.2999,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796215276.2836006
+                }
+              ]
+            }
+          ]
         }
       ],
-      "arms": {},
-      "all_blocks": false,
-      "targets_met": false
+      "arms": {
+        "slo": {
+          "seeds": [
+            301,
+            302,
+            303,
+            304,
+            305
+          ],
+          "median": {
+            "branch_p95_s": 0.581287145614624,
+            "late_pct": 0.0,
+            "soft_image_mbps": 1.663,
+            "old_clear_s": 1.0321171283721924,
+            "max_old_wait_s": 9.883973121643066,
+            "total_drain_s": 0.115,
+            "starting_backlog": 53,
+            "single_b_arrivals_per_s": 5.556982544562001,
+            "single_b_acks_per_s": 9.884280331792231,
+            "returned_branch_p95_s": 0.29560000000000003,
+            "old_pending_at_primary_return": 0
+          }
+        }
+      },
+      "all_blocks": true,
+      "targets_met": true
     }
   }
 }

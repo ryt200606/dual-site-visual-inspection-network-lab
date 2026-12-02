@@ -33,7 +33,7 @@ case ${1:-status} in
     if ! bash lab.sh gateway status >/dev/null 2>&1; then bash lab.sh gateway up; fi
     if ! bash lab.sh operations status >/dev/null 2>&1; then bash lab.sh operations up; fi
     if ! bash net_v3/site_a.sh status >/dev/null 2>&1; then bash net_v3/site_a.sh up; fi
-    if ! bash workstations/stations.sh status >/dev/null 2>&1; then bash workstations/stations.sh up "${2:-MVQWorkbench}"; fi
+    bash workstations/stations.sh up "${2:-MVQWorkbench}"
     if [[ ! -f $runtime/v3-settings-applied ]]; then
         bash lab.sh transport batch
         bash lab.sh scheduler weighted

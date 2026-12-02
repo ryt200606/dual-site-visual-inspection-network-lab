@@ -69,7 +69,10 @@ def linux():
         vision = json.loads(command(str(venv),"-c",prog))
     components = {str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest()
                   for f in [ROOT/x for x in ("network.sh","lab.sh","storage.sh","storage-guest.sh","quality.py",
-                                             "wan_policy.py","net_v3/gateway.sh","net_v3/operations.sh")]}
+                                             "wan_policy.py","net_v3/gateway.sh","net_v3/operations.sh",
+                                             "net_v3/site_a.sh","net_v3/deploy_guest.py","operations/service.py",
+                                             "operations/actions.py","operations/store.py","operations/reconcile.py",
+                                             "operations/camera_outbox.py")]}
     topology = {}
     for ns,ifaces in (("mvq-br",("wg-a","wg-b","lan.40","gw-transit")),("mvq-hq",("wg-a","wg-b","lan.30","svc"))):
         topology[ns] = {}
@@ -102,6 +105,7 @@ if __name__=="__main__":
     p.add_argument("--linux",action="store_true")
     p.add_argument("--out",type=Path)
     p.add_argument("--check-lock",type=Path)
+    p.add_argument("--require-source-match",action="store_true")
     p.add_argument("--install-args",choices=("host","app","san"))
     p.add_argument("--from-lock",type=Path)
     a=p.parse_args()
@@ -123,7 +127,13 @@ if __name__=="__main__":
         a.out.parent.mkdir(parents=True,exist_ok=True)
         a.out.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if a.check_lock:
-        expected=json.loads(a.check_lock.read_bytes())["runtime"]
+        snapshot=json.loads(a.check_lock.read_bytes())
+        expected=snapshot["runtime"]
         drift=[key for key,value in expected.items() if doc["runtime"].get(key)!=value]
-        print(json.dumps({"match":not drift,"changed_sections":drift}))
-        sys.exit(1 if drift else 0)
+        ref=snapshot["deployment"]["source_sha256_at_collection"]
+        observed=doc["deployment"]["source_sha256_at_collection"]
+        changes=[k for k,val in ref.items() if observed.get(k)!=val]
+        match=not drift and (not changes or not a.require_source_match)
+        print(json.dumps({"match":match,"changed_runtime_sections":drift,"changed_source_files":changes,
+                          "source_match_required":a.require_source_match}))
+        sys.exit(0 if match else 1)

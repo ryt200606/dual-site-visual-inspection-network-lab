@@ -1,5 +1,6 @@
 """Check packaged measurements from original JPEGs, event timestamps, and released files. No network or inference."""
 import argparse
+from bisect import bisect_left, bisect_right
 from collections import Counter
 import hashlib
 import json
@@ -72,6 +73,10 @@ def trial(directory, images):
     archive = {row["id"]: row for row in raw["integrity"]["archive"]}
     keys = {row["id"] for row in raw["edge"]}
     check(keys == set(archive) == set(raw["observer"]["branch"]["found"]) == set(raw["observer"]["hq"]["found"]), directory)
+    for phase, expected_path in (("backup", "b"), ("returned", "a")):
+        snapshots = [f for f in raw["fib_snapshots"] if f["phase"] == phase]
+        check(snapshots and all(path[direction]["path"] == expected_path for path in snapshots[0]["lookups"].values()
+                                for direction in ("out", "back")), f"{directory}/{phase}/bidirectional FIB")
     count = 0
     for planned in plan["input"]:
         row = archive[f"B/{planned['camera']}/{stamp['batch']}/{planned['seq']}"]
@@ -95,6 +100,9 @@ def verify_campaign(name, images):
     summary = read(run / "summary.json")
     spec = read(HERE / "protocol.json")
     check(summary["protocol_sha256"] == sha(HERE / "protocol.json"), name)
+    with (run / "host/power-samples.jsonl").open(encoding="utf-8") as file:
+        power = [json.loads(line) for line in file if line.strip()]
+    times = [sample["at"] for sample in power]
     results = {}
     for group, seeds in (("design", spec["design_seeds"]), ("holdout", spec["holdout_seeds"])):
         expected = summary["groups"][group]
@@ -106,6 +114,12 @@ def verify_campaign(name, images):
             records = [trial(p.parent, images) for p in sorted(directory.glob("*/trial.json"))]
             expected_arms = {a["id"] for a in spec["arms"]} if block["seed"] in spec["ablation_seeds"] else {spec["primary"]}
             check({r["arm"] for r in records} == expected_arms and len({r["input_hash"] for r in records}) == 1, directory)
+            first = bisect_right(times,min(t["started"] for t in records))-1
+            last = bisect_left(times,max(t["ended"] for t in records))
+            check(0 <= first <= last < len(times), f"{directory}/power coverage")
+            observed = power[first:last+1]
+            gap = max((b["at"] - a["at"] for a,b in zip(observed,observed[1:])),default=0)
+            check(all(x["valid"] and x["ac"] == 1 for x in observed) and gap <= 3, f"{directory}/power")
             selected.extend(records)
         primary = [r for r in selected if r["arm"] == spec["primary"]]
         qualified = {r["seed"] for r in primary} == set(seeds)

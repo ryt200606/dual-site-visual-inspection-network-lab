@@ -11,6 +11,9 @@
 | 分部复检 | `mvq-qa`，分部 VLAN 30，10.20.30.10 | 10.10.50.11:8449 工单只读，8445 旧查询 |
 | 分部边缘同步 | `mvq-edge`，分部 VLAN 20 | 10.20.20.13 → 10.10.50.13:8446 拉取工单、上传回执；10.20.20.12 → 10.10.50.12:8448 上传原图 |
 | 总部基地 A 的产线操作员 | `mvq-operator-a`，总部 VLAN 40，10.10.40.10 | 10.10.20.10:8447 本站边缘。A 站点凭据和边缘数据库单独生成 |
+| A 厂边缘同步 | `mvq-hqedge`，总部 VLAN 20，10.10.20.10 | 本地经总部路由器到 10.10.50.13:8446 传事件与回执，到 10.10.50.12:8448 传原图 |
+
+在具有 WSL 依赖、三折 ONNX 文件和视觉 Python 环境的机器上，统一入口为 `bash v3.sh doctor`、`bash v3.sh up`、`bash v3.sh status`。初次启动依次建立网络与存储、岗位网关、总部与双厂服务、四个浏览器岗位。已有较早版本服务正在运行时，健康检查只确认端口可用；升级代码请在维护窗口执行以下分步命令。两站首次开通与已有总部数据库迁移均有现场回执。本次发布后只读复核了软件及源码，没有再次关闭全套环境做空盘重装。
 
 ```bash
 bash lab.sh up
@@ -49,9 +52,12 @@ A 操作员代理从 `/var/tmp/mvq-course-demo/operations-v3/site-a/operator.jso
 ~~~powershell
 python net_v3/environment.py --check-lock evidence/v3/network/environment-lock.json
 python net_v3/environment.py --install-args app --from-lock evidence/v3/network/environment-lock.json
+python net_v3/environment.py --check-lock evidence/v3/network/release/environment-release.json --require-source-match
 ~~~
 
 第二条命令打印对应角色的精确安装参数。视觉依赖的实装版本为 NumPy 2.5.5、Pillow 12.3.0、ONNX Runtime 1.23.2。锁中另有 WSL 的 FRR 和 SQLite 版本以及两个来宾内核版本。
+
+最后一条以双站发布后的运行环境和 15 个工程源码文件为基准核验。接管演示恢复后，总部应用来宾当前部署的五个业务模块与本地发布源码逐文件一致，`v3.sh doctor` 同时验证了模型文件、ONNX Runtime、虚拟化与网络工具。[双站发布清单](../evidence/v3/network/release/environment-release.json) · [来宾源码与启动检查](../evidence/v3/network/release/deployed-code.json)
 
 单次只让一个执行器注入链路或 SAN 故障。每次复测选择新的批次和目录，保存本轮的环境与运行号。以下演示使用独立样本，上述两个工作站、总部应用和分部边缘均须在线。
 
@@ -75,5 +81,7 @@ python3 net_v3/prove_supplier.py --tag RepeatSupplier --out evidence/v3/network/
 | 四种链路故障 | 记录两个 ISP 出口实际参数、真实 RTT、双 BFD 与 FIB。恢复时再次核对两个方向均为 8 ms，无残留限速与抖动。此处 2 Mb/s 表示限速参数。 | [复核后有效轮次](../evidence/v3/network/wan-four-verified.json) |
 | TLS 与幂等 | 两次单条与一次八条上传共用一条 TLS 连接；注入提交后丢 ACK，重连后 11 个键仍各一份。测试使用真实本机 TLS 和独立 SQLite。 | [传输测试](../evidence/v3/network/transport-tls.json) |
 | 模型预测进入现场链路 | 两基地发送 `kos01/Part5` 和 `kos05/Part1` 两个预测与标注相反的样本。4/4 条归档判定符合折外预测，只留两张预测缺陷图，两图哈希通过。 | [双站模型接入](../evidence/v3/network/oof-live.json) |
+| 旧主升级 | 纪元 1、旧账本 14 条、分部确认游标 11 的账本经核验后迁移。旧源、旧主库和授权库保存在备份卷。迁移前后同一账本摘要，增量恢复日志已启用。 | [现场迁移回执](../evidence/v3/network/release/deploy.json) |
+| 两站同供应批 | A、B 两个独立操作员工作站用真实 ONNX 分别处理一张工件图，得到 A 站 OK 和 B 站 NG。总部按 `SupplierABRelease01` 关联两个厂内批次，两张归档原图通过哈希复核，分部凭据在 A 端返回 401。 | [两站供应批追溯](../evidence/v3/network/release/supplier.json) |
 
-`policy-*-1` 的第一次运行在切换队列类型时被内核拒绝。首次 `wan-four.json` 的抖动阶段继承了上一阶段的限速。两类记录均保留供排查；有效比较使用表中链接。用于局部输送的合成负载、折外标签轨迹与实时 ONNX 工序分别标识。
+`policy-*-1` 的第一次运行在切换队列类型时被内核拒绝。首次 `wan-four.json` 的抖动阶段继承了上一阶段的限速。接入 A 的首轮出现 HQ 网桥自动更换 MAC 导致原岗位缓存陈旧，后续固定了网桥地址并刷新实验终端的网关邻居项。这些记录保留供排查，有效比较使用表中链接。用于局部输送的合成负载、折外标签轨迹与实时 ONNX 工序分别标识。

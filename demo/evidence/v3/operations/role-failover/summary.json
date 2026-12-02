@@ -1,0 +1,222 @@
+{
+  "passed": true,
+  "scope": "isolated test databases and credentials; real pre-existing gateway, TLS certificate, supervisor and QA namespaces, unchanged VIPs and ports, iSCSI to independent virtio volume",
+  "old_writer": {
+    "stage": "fenced",
+    "revoked": {
+      "epoch": 2,
+      "watermark": 6,
+      "writer": "fenced:2"
+    }
+  },
+  "takeover": {
+    "stage": "successor",
+    "baseline": {
+      "events": 6,
+      "chain": "340a6a432297f27be32d43d113548e2605c47cd8367c914a477da117089a0489",
+      "images": 1
+    },
+    "rebuilt": {
+      "base": {
+        "chain": "b3c7d4fc4ecf7a682a5d63b019b0dc130f594a25f79ae921d9abbc75cd74abe9",
+        "events": 5,
+        "images": 1
+      },
+      "eligible_for_promotion": true,
+      "incremental_events": 1,
+      "matched_epoch": 2,
+      "reconciled": {
+        "chain": "340a6a432297f27be32d43d113548e2605c47cd8367c914a477da117089a0489",
+        "events": 6,
+        "images": 1
+      },
+      "retrieved_images": []
+    },
+    "lease": {
+      "epoch": 3,
+      "watermark": 6,
+      "writer": "s"
+    },
+    "archive_device": 64512,
+    "successor_device": 64768
+  },
+  "original_image": {
+    "sha256": "c56bc31a04a9479afc0b043449a10121eddbe4944185ee771467d6d491543fbd",
+    "bytes": 260263
+  },
+  "requests": [
+    {
+      "role": "qa",
+      "namespace": "mvq-qa",
+      "destination": [
+        "10.10.50.11",
+        8449
+      ],
+      "route": "/v3/trace?id=ROLE-HQ-HOLD",
+      "status": 200,
+      "duration_s": 0.26514
+    },
+    {
+      "role": "hq",
+      "namespace": "mvq-supervisor",
+      "destination": [
+        "10.10.50.12",
+        8448
+      ],
+      "route": "/v3/image?id=B%2FCAM01%2FROLE-FIXTURE%2F1",
+      "status": 200,
+      "duration_s": 0.23346
+    },
+    {
+      "role": "hq",
+      "namespace": "mvq-supervisor",
+      "destination": [
+        "10.10.50.13",
+        8446
+      ],
+      "route": "/v3/returns",
+      "status": 200,
+      "duration_s": 0.25033
+    },
+    {
+      "role": "hq",
+      "namespace": "mvq-supervisor",
+      "destination": [
+        "10.10.50.13",
+        8446
+      ],
+      "route": "/v3/returns",
+      "status": 503,
+      "duration_s": 0.23496
+    },
+    {
+      "role": "qa",
+      "namespace": "mvq-qa",
+      "destination": [
+        "10.10.50.11",
+        8449
+      ],
+      "route": "/v3/trace?id=ROLE-RET-PRIOR",
+      "status": 200,
+      "duration_s": 0.26567
+    },
+    {
+      "role": "hq",
+      "namespace": "mvq-supervisor",
+      "destination": [
+        "10.10.50.13",
+        8446
+      ],
+      "route": "/v3/trace?id=ROLE-HQ-HOLD",
+      "status": 200,
+      "duration_s": 0.21643
+    },
+    {
+      "role": "hq",
+      "namespace": "mvq-supervisor",
+      "destination": [
+        "10.10.50.12",
+        8448
+      ],
+      "route": "/v3/image?id=B%2FCAM01%2FROLE-FIXTURE%2F1",
+      "status": 200,
+      "duration_s": 0.20639
+    },
+    {
+      "role": "hq",
+      "namespace": "mvq-supervisor",
+      "destination": [
+        "10.10.50.13",
+        8446
+      ],
+      "route": "/v3/returns",
+      "status": 200,
+      "duration_s": 0.27861
+    },
+    {
+      "role": "qa",
+      "namespace": "mvq-qa",
+      "destination": [
+        "10.10.50.11",
+        8449
+      ],
+      "route": "/v3/trace?id=ROLE-RET-SUCCESSOR",
+      "status": 200,
+      "duration_s": 0.30242
+    }
+  ],
+  "rto_qa_trace_s": 1.0753,
+  "rto_hq_and_qa_trace_and_original_s": 1.4981,
+  "time_to_new_write_visible_at_qa_s": 2.0792,
+  "rpo_confirmed_events": 0,
+  "original_ledger_unchanged": true,
+  "original_event_count": 18,
+  "sync_processes_resumed": 2,
+  "restored_production_health": {
+    "read": {
+      "epoch": 1,
+      "incremental_recovery": true,
+      "ready": true,
+      "role": "hq",
+      "watermark": 18
+    },
+    "control": {
+      "epoch": 1,
+      "incremental_recovery": true,
+      "ready": true,
+      "role": "hq",
+      "watermark": 18
+    },
+    "image": {
+      "epoch": 1,
+      "incremental_recovery": true,
+      "ready": true,
+      "role": "hq",
+      "watermark": 18
+    }
+  },
+  "restored_production_jpeg": {
+    "id": "B/CAM01/MVQShow01-LOT/1",
+    "sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+    "bytes": 250005
+  },
+  "pcaps": {
+    "hq-tls.pcap": 22904,
+    "qa-tls.pcap": 9840
+  },
+  "captured_paths": [
+    {
+      "role": "qa",
+      "plane": "read",
+      "destination": "10.10.50.11",
+      "port": 8449,
+      "payload_frames": 15,
+      "first_frame": "4",
+      "sources": [
+        "10.20.30.10"
+      ]
+    },
+    {
+      "role": "hq",
+      "plane": "control",
+      "destination": "10.10.50.13",
+      "port": 8446,
+      "payload_frames": 21,
+      "first_frame": "52",
+      "sources": [
+        "10.10.30.10"
+      ]
+    },
+    {
+      "role": "hq",
+      "plane": "image",
+      "destination": "10.10.50.12",
+      "port": 8448,
+      "payload_frames": 9,
+      "first_frame": "4",
+      "sources": [
+        "10.10.30.10"
+      ]
+    }
+  ]
+}

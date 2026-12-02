@@ -45,7 +45,9 @@ def build(archive, output):
                  paper="https://doi.org/10.1007/s10845-019-01476-x",
                  label_rule="NG if the original fine-annotation mask contains a nonzero pixel, otherwise OK.",
                  items=items)
-    (output / "manifest.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # The frozen course manifest was produced on Windows. Keep its exact fingerprint across hosts.
+    encoded = (json.dumps(index, ensure_ascii=False, indent=2) + "\n").replace("\n", "\r\n")
+    (output / "manifest.json").write_bytes(encoded.encode("utf-8"))
     print(f"{len(items)} original JPEGs / 52 NG / 347 OK; ZIP SHA-256 {index['source_archive_sha256']}")
 
 

@@ -63,6 +63,17 @@ up() {
     [[ ! -e /run/netns/$operator ]] || die "Unowned namespace $operator exists."
     ip -n "$router" link show p-ops-a >/dev/null 2>&1 && die 'Unowned access port p-ops-a exists.'
     ip -n "$router" address show dev lan.40 | grep -Fq '10.10.40.1/24' || die 'HQ VLAN 40 must exist.'
+    # A Linux bridge with an automatic MAC may adopt the address of a newly added
+    # port. Pin the existing router identity so old VLAN hosts keep a valid gateway.
+    local bridge_mac
+    bridge_mac=$(ip -n "$router" -j link show lan | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["address"])')
+    ip -n "$router" link set dev lan address "$bridge_mac"
+    for endpoint in 'mvq-supervisor 10.10.30.1' 'mvq-hqedge 10.10.20.1' 'mvq-hqcam 10.10.10.1'; do
+        read -r ns gw <<<"$endpoint"
+        if [[ -e /run/netns/$ns ]]; then
+            ip -n "$ns" neigh flush to "$gw" dev eth0 >/dev/null
+        fi
+    done
     umask 077
     mkdir -p "$state"
     touch "$state/owned"

@@ -1,0 +1,32 @@
+{
+  "scope": "Fresh read-only comparison of the live HQ application deployment after roles were restored; no cold restart.",
+  "doctor": [
+    "/usr/sbin/ip",
+    "/usr/sbin/tc",
+    "/usr/bin/wg",
+    "/usr/bin/vtysh",
+    "/usr/bin/qemu-system-x86_64",
+    "/usr/bin/qemu-img",
+    "/usr/bin/cloud-localds",
+    "/usr/bin/tshark",
+    "/usr/bin/tcpdump",
+    "/usr/bin/curl",
+    "/usr/sbin/nft",
+    "ONNX Runtime 1.23.2 ['AzureExecutionProvider', 'CPUExecutionProvider']"
+  ],
+  "workspace_sha256": {
+    "service.py": "df1bcb5e9b6d77401451788df501b173bff65e8e5d57f13aeb5e227397125dae",
+    "store.py": "6f381e3cffacc2bf2bccd06f57ef0dd7816ca172fe2b0143ac0dedb5cf4d1adb",
+    "actions.py": "beb8947b2e1e3bd942767a947a08913807d68154238387dc7eb4189a42aade0a",
+    "reconcile.py": "7bf8a32dc774d7121fb56e342e38fb4ca6ae37418e1af52391c57b0027098608",
+    "camera_outbox.py": "5bc672c7d677347ae13da62c5970043972897b6b104faec5cacc23d102df032f"
+  },
+  "application_guest_sha256": {
+    "service.py": "df1bcb5e9b6d77401451788df501b173bff65e8e5d57f13aeb5e227397125dae",
+    "store.py": "6f381e3cffacc2bf2bccd06f57ef0dd7816ca172fe2b0143ac0dedb5cf4d1adb",
+    "actions.py": "beb8947b2e1e3bd942767a947a08913807d68154238387dc7eb4189a42aade0a",
+    "reconcile.py": "7bf8a32dc774d7121fb56e342e38fb4ca6ae37418e1af52391c57b0027098608",
+    "camera_outbox.py": "5bc672c7d677347ae13da62c5970043972897b6b104faec5cacc23d102df032f"
+  },
+  "match": true
+}

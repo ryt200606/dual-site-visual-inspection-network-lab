@@ -1,0 +1,25 @@
+{
+  "batch": "MVQ3C-304-1-slo",
+  "seed": 304,
+  "arm": "slo",
+  "started": 1796215114.5244863,
+  "pass": true,
+  "input_hash": "425435f02cf8da7807405aa446052b50468080e74eb0dcf92323c4cdf3d43568",
+  "records": 399,
+  "hashes": 43,
+  "metrics": {
+    "branch_p95_s": 0.5744988918304443,
+    "late_pct": 0.0,
+    "soft_image_mbps": 1.875,
+    "old_clear_s": 1.3514187335968018,
+    "max_old_wait_s": 9.901764631271362,
+    "total_drain_s": 0.292,
+    "starting_backlog": 53,
+    "single_b_arrivals_per_s": 5.601092188015597,
+    "single_b_acks_per_s": 9.884280331792231,
+    "returned_branch_p95_s": 3.0295,
+    "old_pending_at_primary_return": 0,
+    "all_images_verified": true
+  },
+  "ended": 1796215193.456065
+}
