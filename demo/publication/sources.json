@@ -312,6 +312,10 @@
       "path": "demo/evidence/v3/network/oof-live.json",
       "sha256": "41e18728e0dfe6ffe68cddc640a98685e3cf6627b3ed713304240ea13cad1086"
     },
+    "slo_observations": {
+      "path": "demo/evidence/v3/network/policy-slo-2/observations.json",
+      "sha256": "442f1a95180122698f96a0f5b8474a06c1aacc975c6cbe50d6e34df26a153127"
+    },
     "slo_probe": {
       "path": "demo/evidence/v3/network/policy-slo-2/summary.json",
       "sha256": "c55a44be07effd64503cc2ff98bbf94b6ebf37dea9f2cd12703f9f705798a760"
