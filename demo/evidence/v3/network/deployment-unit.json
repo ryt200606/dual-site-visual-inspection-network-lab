@@ -1,0 +1,9 @@
+{
+  "pass": true,
+  "scope": "disposable SQLite and release directories; operational source modules",
+  "old_source_retained": true,
+  "paired_snapshot_verified": true,
+  "journal_enabled": true,
+  "repeat_does_not_create_new_backup": true,
+  "divergent_authority_refused": true
+}

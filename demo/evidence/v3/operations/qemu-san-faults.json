@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "storage": {
+    "target": "/srv/mvq/archive",
+    "source": "/dev/mapper/3600140549743c85427c450a9ad2714a3",
+    "fstype": "ext4",
+    "maj:min": "252:0"
+  },
+  "independent_backup_and_replacement": {
+    "target": "/srv/mvq/backup",
+    "source": "/dev/vda",
+    "fstype": "ext4",
+    "maj:min": "253:0"
+  },
+  "database_mounts_distinct": true,
+  "retained_source_jpeg_sha256": "c56bc31a04a9479afc0b043449a10121eddbe4944185ee771467d6d491543fbd",
+  "transport": "real HTTPS in the initiator guest, real iSCSI primary, separate virtio backup",
+  "model_scope": "protocol fixture; independent ONNX business suite covers real model",
+  "paths_exercised": [
+    {
+      "path": "a",
+      "status": "down",
+      "paths": {
+        "a": {
+          "up": false,
+          "target": "10.110.10.20",
+          "device": "sda",
+          "state": "failed faulty running"
+        },
+        "b": {
+          "up": true,
+          "target": "10.110.20.20",
+          "device": "sdb",
+          "state": "active ready running"
+        }
+      },
+      "detection_s": 9.8037,
+      "guest_api_write_s": 0.13682,
+      "new_return": "RET-a",
+      "recovered": {
+        "a": {
+          "up": true,
+          "target": "10.110.10.20",
+          "device": "sda",
+          "state": "active ready running"
+        },
+        "b": {
+          "up": true,
+          "target": "10.110.20.20",
+          "device": "sdb",
+          "state": "active ready running"
+        }
+      }
+    },
+    {
+      "path": "b",
+      "status": "down",
+      "paths": {
+        "a": {
+          "up": true,
+          "target": "10.110.10.20",
+          "device": "sda",
+          "state": "active ready running"
+        },
+        "b": {
+          "up": false,
+          "target": "10.110.20.20",
+          "device": "sdb",
+          "state": "failed faulty running"
+        }
+      },
+      "detection_s": 9.2233,
+      "guest_api_write_s": 0.12802,
+      "new_return": "RET-b",
+      "recovered": {
+        "a": {
+          "up": true,
+          "target": "10.110.10.20",
+          "device": "sda",
+          "state": "active ready running"
+        },
+        "b": {
+          "up": true,
+          "target": "10.110.20.20",
+          "device": "sdb",
+          "state": "active ready running"
+        }
+      }
+    }
+  ],
+  "snapshot": {
+    "chain": "c372f23a15e6dfe8ad37aa5979efa53098d51c109f4d54945034e3d73eb78ab3",
+    "events": 6,
+    "images": 1
+  },
+  "replacement_at_first_read": {
+    "events": 6,
+    "chain": "c372f23a15e6dfe8ad37aa5979efa53098d51c109f4d54945034e3d73eb78ab3",
+    "images": 1
+  },
+  "rpo_events": 0,
+  "rto_same_https_service_s": 0.2554,
+  "verified_return": "RET-RECOVER",
+  "successor_write": "RET-AFTER",
+  "old_writer_http": 503,
+  "stale_snapshot_refused": true,
+  "epoch": 2,
+  "limits": "single guest and host; fresh validated backup with matched ledger head; fail closed on divergence"
+}

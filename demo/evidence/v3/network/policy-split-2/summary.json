@@ -1,0 +1,19 @@
+{
+  "batch": "v3policysplit2",
+  "mode": "split",
+  "measurement": "real WSL/Linux netns and QEMU archive; synthetic inspection workload",
+  "checks": {
+    "icmp_and_bfd_healthy": true,
+    "detect_class_congestion": true,
+    "archive_stall_without_wan_change": true,
+    "archive_progress_after_resume": true
+  },
+  "marks": {
+    "start": 1796213695.8134987,
+    "congestion_start": 1796213700.721593,
+    "congestion_end": 1796213715.8779633,
+    "archive_stall_start": 1796213739.957374,
+    "archive_stall_end": 1796213745.684216
+  },
+  "pass": true
+}

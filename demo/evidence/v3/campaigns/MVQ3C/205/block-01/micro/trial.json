@@ -1,0 +1,25 @@
+{
+  "batch": "MVQ3C-205-1-micro",
+  "seed": 205,
+  "arm": "micro",
+  "started": 1796214621.5550425,
+  "pass": true,
+  "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+  "records": 399,
+  "hashes": 43,
+  "metrics": {
+    "branch_p95_s": 0.613142728805542,
+    "late_pct": 0.0,
+    "soft_image_mbps": 0.849,
+    "old_clear_s": 0.8553893566131592,
+    "max_old_wait_s": 10.08980107307434,
+    "total_drain_s": 0.136,
+    "starting_backlog": 56,
+    "single_b_arrivals_per_s": 5.558203071094019,
+    "single_b_acks_per_s": 10.105823765625491,
+    "returned_branch_p95_s": 0.4176,
+    "old_pending_at_primary_return": 0,
+    "all_images_verified": true
+  },
+  "ended": 1796214703.6021945
+}

@@ -1,0 +1,13 @@
+{
+  "protocol": "MVQ-network-v3.1",
+  "calibration_seeds": [201, 202, 203, 204, 205],
+  "holdout_seeds": [301, 302, 303, 304, 305],
+  "legacy_metadata": "one HTTPS request per connection",
+  "persistent_metadata": "serial HTTP/1.1 on one TLS connection, one durable ACK per record",
+  "batch": {"max_records": 8, "flush_after_ms": 20, "fallback": "single legacy request on unsupported endpoint"},
+  "routing": {"sample_period_s": 0.5, "consecutive_bad": 3, "stale_after_s": 3, "hold_down_s": 10, "bad_ack_ms": 450, "good_hq_ack_ms": 250, "qdisc_queue_min_bytes": 4096},
+  "gateway": {"site": "B", "vlan": 40, "vrrp_version": 3, "vrid": 40, "advert_s": 1, "target_first_success_after_failure_s": 5},
+  "classification": "Missing or stale observations disable application-directed switching; BFD always remains authoritative for disconnection. Application timing does not override safety when both paths are unhealthy.",
+  "metrics": ["fault_to_durable_ack_s", "post_fib_first30_branch_visible_p95_s", "old_queue_drain_s", "image_mbps", "wrong_switches", "complete_records", "duplicate_effects"],
+  "comparison": "Same seed, arrivals, input and fault schedule across arms. Preserve failed attempts. New holdout seeds cannot tune thresholds."
+}

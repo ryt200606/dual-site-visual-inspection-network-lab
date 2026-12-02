@@ -1,0 +1,219 @@
+{
+  "title": "面向双基地制造的视觉质检、批次处置与网络故障恢复设计",
+  "metric_definitions": {
+    "branch_p95_s": "双向元数据 FIB 首次同时落在备线 B 后，首 30 条新入队记录从分部持久化至 mvq-qa 首次经原接口查见总部的延迟，取最近秩 P95。缺失按无穷大计。",
+    "hq_observer": "次要总部列来自宿主对旧查询接口的观察；真实主管权限和业务写操作由 mvq-supervisor 另测。",
+    "old_clear_s": "双向 B 路由就绪时尚未确认的旧记录，计至最后一条持久化 ACK。该间隔可以跨越主线返回。",
+    "soft_image_mbps": "主链路软劣化阶段的图像有效吞吐量，单位 Mb/s。",
+    "cohort_median": "每个种子先计算一轮指标，再取组中位数。设计种子各自的首见 P95 门槛为 2 s，组内旧积压清空中位数门槛为 25 s。",
+    "vision_metrics": "399 个折外视图参考图像级官方标签；TP/FP/FN/TN 根据折内留出阈值确定。阳性 Dice 只在官方非空掩膜上求平均。",
+    "qemu_read_rto": "同一 HTTPS 端点读回退货的时刻减原进程停主起点。新写、原图哈希另验。",
+    "stale_rto": "过期快照专项分别计至同一端点读回退货与原图，以及分部执行回执追平。新增命令写入另验。"
+  },
+  "runs": {
+    "historical": {
+      "run_id": "MVQPowerIndexed",
+      "summary": "demo/evidence/runs/MVQPowerIndexed/summary.json",
+      "statistics": "demo/evidence/runs/MVQPowerIndexed/paired-record-statistics.json",
+      "scope": "Frozen 20-case factorial baseline; original labels and historical protocol"
+    },
+    "campaign": {
+      "run_id": "MVQ3C",
+      "summary": "demo/evidence/v3/campaigns/MVQ3C/summary.json",
+      "protocol": "demo/trials_v3/protocol.json",
+      "scope": "Current engineering implementation; ten main seeds and six two-seed ablations",
+      "seeds": [
+        {
+          "seed": 201,
+          "group": "design",
+          "input_hash": "d9f9996f296ca93ff3865bc283b324ab00cd4d80df39b92170a1cb38b4b55e9a",
+          "arms": [
+            {
+              "seed": 201,
+              "arm": "fifo",
+              "input_hash": "d9f9996f296ca93ff3865bc283b324ab00cd4d80df39b92170a1cb38b4b55e9a",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/201/block-01/fifo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/201/block-01/fifo/trace.json"
+            },
+            {
+              "seed": 201,
+              "arm": "keep",
+              "input_hash": "d9f9996f296ca93ff3865bc283b324ab00cd4d80df39b92170a1cb38b4b55e9a",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/201/block-01/keep/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/201/block-01/keep/trace.json"
+            },
+            {
+              "seed": 201,
+              "arm": "micro",
+              "input_hash": "d9f9996f296ca93ff3865bc283b324ab00cd4d80df39b92170a1cb38b4b55e9a",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/201/block-01/micro/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/201/block-01/micro/trace.json"
+            },
+            {
+              "seed": 201,
+              "arm": "slo",
+              "input_hash": "d9f9996f296ca93ff3865bc283b324ab00cd4d80df39b92170a1cb38b4b55e9a",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/201/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/201/block-01/slo/trace.json"
+            }
+          ]
+        },
+        {
+          "seed": 202,
+          "group": "design",
+          "input_hash": "06046e42b8edc2487c30603f7788d3a7f1e7d39a73d2e46e83fa04b488a275b0",
+          "arms": [
+            {
+              "seed": 202,
+              "arm": "slo",
+              "input_hash": "06046e42b8edc2487c30603f7788d3a7f1e7d39a73d2e46e83fa04b488a275b0",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/202/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/202/block-01/slo/trace.json"
+            }
+          ]
+        },
+        {
+          "seed": 203,
+          "group": "design",
+          "input_hash": "3a57463ca891b5a744205e98204585dc665733b6a143e21d450eee89f5ee1977",
+          "arms": [
+            {
+              "seed": 203,
+              "arm": "slo",
+              "input_hash": "3a57463ca891b5a744205e98204585dc665733b6a143e21d450eee89f5ee1977",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/203/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/203/block-01/slo/trace.json"
+            }
+          ]
+        },
+        {
+          "seed": 204,
+          "group": "design",
+          "input_hash": "60ce29a0d031c64f150dede5b043a17abec3bb1e9ef3646d0942163e64d4e09d",
+          "arms": [
+            {
+              "seed": 204,
+              "arm": "slo",
+              "input_hash": "60ce29a0d031c64f150dede5b043a17abec3bb1e9ef3646d0942163e64d4e09d",
+              "manifest": "demo/evidence/v3/campaigns/MVQ3C/204/block-01/slo/manifest.json",
+              "trace": "demo/evidence/v3/campaigns/MVQ3C/204/block-01/slo/trace.json"
+            }
+          ]
+        }
+      ]
+    },
+    "showcase": {
+      "run_id": "MVQShow01",
+      "session": "demo/evidence/v3/showcase/MVQShow01/session.json",
+      "session_sha256": "97b6b72feea34addf7a07086f6589154f96d6692d5541bee27860225003ea4ce",
+      "source_id": "kos37/Part0",
+      "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+      "hq_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+      "checks": {
+        "live_cpu": true,
+        "offline_local_only": true,
+        "shipment_blocked": true,
+        "independent_sample": true,
+        "release_receipt": true,
+        "return_trace": true
+      },
+      "input_jpegs": [
+        {
+          "record_id": "B/CAM01/MVQShow01-LOT/1",
+          "source_id": "kos37/Part0",
+          "jpeg": "demo/data/kolektorsdd/kos37/Part0.jpg",
+          "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf"
+        },
+        {
+          "record_id": "B/CAM02/MVQShow01-LOT/2",
+          "source_id": "kos03/Part0",
+          "jpeg": "demo/data/kolektorsdd/kos03/Part0.jpg",
+          "source_sha256": "2b2b220f17933bf13127d2850bbcaca04e9ad6b42ad623f63895982606a5ecb8"
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "vision": {
+      "path": "demo/evidence/v3/vision/metrics.json",
+      "sha256": "1555cb78d254cb7e2ecda1d878aba489d436064858b89836d29b886c1d58d221"
+    },
+    "replay": {
+      "path": "demo/evidence/v3/vision/replay-verification.json",
+      "sha256": "38acc23878abb775d06a3c94339fe4589bf72874c600934d6f8018662ad00b73"
+    },
+    "oof": {
+      "path": "demo/evidence/v3/vision/oof.json",
+      "sha256": "ce1f7df932a92d7189cb1cfb87269a9e00d1fa89d9b0de97471b28a6498a5e5d"
+    },
+    "baseline": {
+      "path": "demo/evidence/runs/MVQPowerIndexed/paired-record-statistics.json",
+      "sha256": "da48093ea96a03599bcba9d9c65f598ea6ed8042915491efbae322a7447cbdad"
+    },
+    "old_cases": {
+      "path": "demo/evidence/runs/MVQPowerIndexed/summary.json",
+      "sha256": "96b2c22e55415e3812f1097d17d8c73a418a114304f3c4b8b75f96eb34fb40dc"
+    },
+    "protocol": {
+      "path": "demo/trials_v3/protocol.json",
+      "sha256": "adf401e769c591037cfae31c27db9898f421400680ed3771f9ae691b07b05b8f"
+    },
+    "campaign": {
+      "path": "demo/evidence/v3/campaigns/MVQ3C/summary.json",
+      "sha256": "90d34a12354dece014fc436b7917d5bdffb89d8e78986d7ca413dd84d0224c97"
+    },
+    "showcase": {
+      "path": "demo/evidence/v3/showcase/latest.json",
+      "sha256": "118184f1e144d73e42696500750acc866258fe65a004b7be07eafd4ae6cfa74d"
+    },
+    "lan": {
+      "path": "demo/evidence/v3/network/lan-real-1/summary.json",
+      "sha256": "a20ab2387e0d6106f6b8c899a5b3d791f6e22779aabf034ece78bc401430a6d1"
+    },
+    "transport": {
+      "path": "demo/evidence/v3/network/transport-tls.json",
+      "sha256": "5d97484c88e5a44f9842fe98c6b5a7465cb6359aab3417ee0beec54fd0de1a88"
+    },
+    "operations": {
+      "path": "demo/evidence/v3/operations/acceptance.json",
+      "sha256": "e756a3afef52edf5a4e5daee72b00719fe720e25fe6a7ced71121a0370d56a7d"
+    },
+    "restore": {
+      "path": "demo/evidence/v3/operations/qemu-san-recovery.json",
+      "sha256": "f9fb99d86313b323cf24d77fe704f485e04bc65bad2e0faa58b4b546ffd628f5"
+    },
+    "capacity": {
+      "path": "demo/evidence/v3/operations/capacity.json",
+      "sha256": "ceb6a2a1b91b50663f8a7eff1b478c9e2da8349c8023163cb8e3c35353030746"
+    },
+    "trace": {
+      "path": "demo/evidence/v3/operations/return-trace.json",
+      "sha256": "fdeb74b6d229b2e831e64866371d1474e67b4318b1f4c3dff087e3f1263482f9"
+    },
+    "stale_restore": {
+      "path": "demo/evidence/v3/operations/stale-snapshot-reconciliation.json",
+      "sha256": "aa31eacb2962a8085f49ed819bc3f2e449f0364d4956ce99fecd613f5dea518b"
+    },
+    "san_faults": {
+      "path": "demo/evidence/v3/operations/qemu-san-faults.json",
+      "sha256": "52fef3bb2c09887a40e3cb73bbbf5fb85f597d6424e12b0db42440a9259f3625"
+    },
+    "wan_4": {
+      "path": "demo/evidence/v3/network/wan-four-verified.json",
+      "sha256": "d4d0c15bf3c23c1321b74d44ce203cca005aefc55b424883ca4772e246810f66"
+    },
+    "error_archive": {
+      "path": "demo/evidence/v3/network/oof-live.json",
+      "sha256": "41e18728e0dfe6ffe68cddc640a98685e3cf6627b3ed713304240ea13cad1086"
+    },
+    "slo_probe": {
+      "path": "demo/evidence/v3/network/policy-slo-2/summary.json",
+      "sha256": "c55a44be07effd64503cc2ff98bbf94b6ebf37dea9f2cd12703f9f705798a760"
+    },
+    "split_probe": {
+      "path": "demo/evidence/v3/network/policy-split-2/summary.json",
+      "sha256": "9eca399c3f8e72457c836c475e7cf9aea7c5dae57f094ceb10e6b10058b4b329"
+    }
+  },
+  "distribution": "Public teaching source, virtual network evidence and reproduction inputs. Office grading templates remain in the local course submission."
+}

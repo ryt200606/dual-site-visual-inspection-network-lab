@@ -1,0 +1,22 @@
+{
+  "run_id": "MVQShow01",
+  "mode": "real WSL namespaces, dual WAN, QEMU HQ, live CPU inference",
+  "session": "demo/evidence/v3/showcase/MVQShow01/session.json",
+  "session_sha256": "97b6b72feea34addf7a07086f6589154f96d6692d5541bee27860225003ea4ce",
+  "stages": 7,
+  "original_record": "B/CAM01/MVQShow01-LOT/1",
+  "source_id": "kos37/Part0",
+  "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+  "hq_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+  "checks": {
+    "live_cpu": true,
+    "offline_local_only": true,
+    "shipment_blocked": true,
+    "independent_sample": true,
+    "release_receipt": true,
+    "return_trace": true
+  },
+  "video_sha256": "6bca42681abfd90ebc2014a8de9002c981e383a7aac049faa9060d0f9852255a",
+  "replay_sha256": "4fda8e63361af4592f0269937c1b15f83be118b7ef3eb9c704dd9fe6f8589415",
+  "raw_video_sha256": "9c58c16b221eb59eecbfaf6cc25bcf4280b795f1c2072731fc8bfaf273374e93"
+}

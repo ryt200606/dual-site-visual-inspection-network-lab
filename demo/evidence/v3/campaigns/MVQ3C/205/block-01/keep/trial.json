@@ -1,0 +1,25 @@
+{
+  "batch": "MVQ3C-205-1-keep",
+  "seed": 205,
+  "arm": "keep",
+  "started": 1796214704.0439498,
+  "pass": true,
+  "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+  "records": 399,
+  "hashes": 43,
+  "metrics": {
+    "branch_p95_s": 0.77850341796875,
+    "late_pct": 0.0,
+    "soft_image_mbps": 1.252,
+    "old_clear_s": 11.822079181671143,
+    "max_old_wait_s": 11.972026109695435,
+    "total_drain_s": 0.071,
+    "starting_backlog": 54,
+    "single_b_arrivals_per_s": 5.581379082926543,
+    "single_b_acks_per_s": 9.99649985001769,
+    "returned_branch_p95_s": 0.2712,
+    "old_pending_at_primary_return": 0,
+    "all_images_verified": true
+  },
+  "ended": 1796214784.4599836
+}

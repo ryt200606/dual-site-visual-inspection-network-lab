@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "passed": true,
+  "transport": "real TLS + HTTP, per-role credentials; Windows/Linux loopback",
+  "recovery_scope": "single host, independent service processes and files, same authority and endpoint; operator-triggered",
+  "model": "live ONNX CPU inference; test JPEGs selected by frozen predictions without reference labels",
+  "inputs": [
+    {
+      "record": "A/CAM01/OPS/1",
+      "source": "kos01/Part0"
+    },
+    {
+      "record": "B/CAM01/OPS/1",
+      "source": "kos03/Part2"
+    },
+    {
+      "record": "B/CAM01/OPS/2",
+      "source": "kos01/Part1"
+    },
+    {
+      "record": "B/CAM01/OPS/3",
+      "source": "kos04/Part3"
+    },
+    {
+      "record": "B/CAM01/OPS/4",
+      "source": "kos01/Part2"
+    }
+  ],
+  "checks": [
+    {
+      "check": "headquarters verifier contains no reusable credentials"
+    },
+    {
+      "check": "manual OK over a predicted NG records the disagreement and retains quarantine"
+    },
+    {
+      "check": "other site operator denied",
+      "status": 401
+    },
+    {
+      "check": "read-only QA cannot sign commands",
+      "status": 403
+    },
+    {
+      "check": "site identity cannot sign headquarters commands",
+      "status": 403
+    },
+    {
+      "check": "source ID must match actual image digest",
+      "status": 422
+    },
+    {
+      "check": "duplicate key cannot switch lot",
+      "status": 409
+    },
+    {
+      "check": "duplicate key cannot switch supplier",
+      "status": 409
+    },
+    {
+      "check": "duplicate key cannot switch JPEG",
+      "status": 409
+    },
+    {
+      "check": "duplicate inspection preserves original model result"
+    },
+    {
+      "check": "held lot durably rejects shipment",
+      "status": 409
+    },
+    {
+      "check": "blocked shipment event survives request error"
+    },
+    {
+      "check": "normal lot shipped"
+    },
+    {
+      "check": "concurrent retried shipment has one durable action"
+    },
+    {
+      "check": "disconnected edge restart retains gate and unconfirmed inspection"
+    },
+    {
+      "check": "command persisted while image TLS request remained blocked",
+      "seconds": 0.2927
+    },
+    {
+      "check": "read-only QA port denies supervisor writes",
+      "status": 403
+    },
+    {
+      "check": "read-only QA port shows persisted site"
+    },
+    {
+      "check": "control port rejects original JPEG retrieval",
+      "status": 404
+    },
+    {
+      "check": "image port rejects command reads",
+      "status": 404
+    },
+    {
+      "check": "image plane returns original JPEG for QA"
+    },
+    {
+      "check": "site A cannot read site B edge state",
+      "status": 403
+    },
+    {
+      "check": "edge has separate HQ metadata and image confirmation"
+    },
+    {
+      "check": "release without extra sample denied",
+      "status": 409
+    },
+    {
+      "check": "lost response after HQ commit replays without duplicate execution",
+      "command": "sample-B"
+    },
+    {
+      "check": "same physical image cannot satisfy extra sampling",
+      "status": 409
+    },
+    {
+      "check": "new offline defect vetoes stale headquarters release"
+    },
+    {
+      "check": "reviewed independent OK sample permits explicit HQ release"
+    },
+    {
+      "check": "return traces shipped lot, independent images, supplier and both sites"
+    },
+    {
+      "check": "supplier query spans both factories"
+    },
+    {
+      "check": "legacy key stays readable with unregistered distribution"
+    },
+    {
+      "check": "stale recovery point denied promotion"
+    },
+    {
+      "check": "archive ACK alone cannot prune site image"
+    },
+    {
+      "check": "verified snapshot requires bytes for every durable image acknowledgement",
+      "status": 409
+    },
+    {
+      "check": "only a verified backup permits site image pruning",
+      "pruned": 4
+    },
+    {
+      "check": "pruned site image absent locally",
+      "status": 404
+    },
+    {
+      "check": "forgotten old live process cannot mutate after fencing",
+      "status": 503
+    },
+    {
+      "check": "same HTTPS endpoint serves independent restored instance",
+      "same_service_port": true,
+      "watermark": 32,
+      "rpo_events": 0,
+      "rto_seconds": 0.9397,
+      "epoch": 2
+    },
+    {
+      "check": "restored service accepts a new authorized write"
+    }
+  ],
+  "snapshot": {
+    "chain": "253c84cd2d0fde9b488c826478ed3e603b0c55e894117491b1aff373ef3f118a",
+    "events": 32,
+    "images": 5
+  },
+  "recovered": {
+    "events": 32,
+    "chain": "253c84cd2d0fde9b488c826478ed3e603b0c55e894117491b1aff373ef3f118a",
+    "images": 5
+  },
+  "takeover": {
+    "epoch": 2,
+    "watermark": 32,
+    "writer": "standby"
+  }
+}

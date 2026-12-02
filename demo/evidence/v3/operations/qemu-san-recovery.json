@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "storage": {
+    "target": "/srv/mvq/archive",
+    "source": "/dev/mapper/3600140549743c85427c450a9ad2714a3",
+    "fstype": "ext4",
+    "maj:min": "252:0"
+  },
+  "independent_backup_and_replacement": {
+    "target": "/srv/mvq/backup",
+    "source": "/dev/vda",
+    "fstype": "ext4",
+    "maj:min": "253:0"
+  },
+  "database_mounts_distinct": true,
+  "retained_source_jpeg_sha256": "c56bc31a04a9479afc0b043449a10121eddbe4944185ee771467d6d491543fbd",
+  "transport": "real HTTPS in the initiator guest, real iSCSI primary, separate virtio backup",
+  "model_scope": "protocol fixture; independent ONNX business suite covers real model",
+  "paths_exercised": [],
+  "snapshot": {
+    "chain": "8f1859bc5dc11ff83a54cc7dd5cdb7446014dc64f897f001b830fe4695bc216f",
+    "events": 4,
+    "images": 1
+  },
+  "replacement_at_first_read": {
+    "events": 4,
+    "chain": "8f1859bc5dc11ff83a54cc7dd5cdb7446014dc64f897f001b830fe4695bc216f",
+    "images": 1
+  },
+  "rpo_events": 0,
+  "rto_same_https_service_s": 0.2639,
+  "verified_return": "RET-RECOVER",
+  "successor_write": "RET-AFTER",
+  "old_writer_http": 503,
+  "stale_snapshot_refused": true,
+  "epoch": 2,
+  "limits": "single guest and host; fresh validated backup with matched ledger head; fail closed on divergence"
+}

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "storage": "private mounted tmpfs with kernel-enforced limit",
+  "capacity_bytes": 8388608,
+  "free_at_first_request": 49152,
+  "jpeg_bytes": 260263,
+  "retained": [
+    {
+      "detail": "{\"error\":\"storage capacity exhausted\",\"reason\":\"sqlite_full\"}",
+      "http": 507,
+      "id": "B/CAM01/CAPACITY/1",
+      "state": "pending"
+    }
+  ],
+  "retried_after_restart": [
+    {
+      "detail": null,
+      "http": 200,
+      "id": "B/CAM01/CAPACITY/1",
+      "state": "sent"
+    }
+  ],
+  "durable_keys": [
+    "B/CAM01/CAPACITY/1"
+  ],
+  "model_scope": "fixture-only; test exercises physical storage limit and delivery"
+}

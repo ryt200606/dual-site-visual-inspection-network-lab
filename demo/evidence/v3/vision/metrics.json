@@ -1,0 +1,178 @@
+{
+  "dataset": "KolektorSDD",
+  "manifest_sha256": "7330130c42f99cf07c15d576b980db0c6fd5ada5a30832f9b1522a0557036866",
+  "views": {
+    "n": 399,
+    "tp": 37,
+    "fp": 6,
+    "fn": 15,
+    "tn": 341,
+    "precision": 0.8604651162790697,
+    "recall": 0.7115384615384616,
+    "f1": 0.7789473684210526,
+    "f2": 0.7370517928286853,
+    "average_precision": 0.6600352616663884,
+    "mean_positive_dice": 0.430155377859806,
+    "mean_positive_iou": 0.32301104289875926,
+    "latency_p50_ms": 15.828,
+    "latency_p95_ms": 26.58497,
+    "false_positive_ids": [
+      "kos05/Part1",
+      "kos06/Part3",
+      "kos14/Part2",
+      "kos19/Part2",
+      "kos32/Part1",
+      "kos46/Part6"
+    ],
+    "false_negative_ids": [
+      "kos01/Part5",
+      "kos02/Part6",
+      "kos06/Part7",
+      "kos08/Part2",
+      "kos12/Part5",
+      "kos24/Part1",
+      "kos26/Part5",
+      "kos31/Part1",
+      "kos32/Part2",
+      "kos38/Part0",
+      "kos38/Part1",
+      "kos39/Part6",
+      "kos39/Part7",
+      "kos46/Part7",
+      "kos50/Part4"
+    ]
+  },
+  "unique_jpeg_classification": {
+    "n": 383,
+    "tp": 36,
+    "fp": 6,
+    "fn": 14,
+    "tn": 327,
+    "precision": 0.8571428571428571,
+    "recall": 0.72,
+    "f1": 0.782608695652174,
+    "f2": 0.743801652892562,
+    "average_precision": 0.6624439880149291,
+    "latency_p50_ms": 15.6337,
+    "latency_p95_ms": 26.55266,
+    "false_positive_ids": [
+      "kos46/Part6",
+      "kos32/Part1",
+      "kos19/Part2",
+      "kos14/Part2",
+      "kos06/Part3",
+      "kos05/Part1"
+    ],
+    "false_negative_ids": [
+      "kos50/Part4",
+      "kos46/Part7",
+      "kos39/Part7",
+      "kos39/Part6",
+      "kos38/Part1",
+      "kos38/Part0",
+      "kos32/Part2",
+      "kos31/Part1",
+      "kos01/Part5",
+      "kos24/Part1",
+      "kos12/Part5",
+      "kos08/Part2",
+      "kos06/Part7",
+      "kos02/Part6"
+    ]
+  },
+  "folds": {
+    "1": {
+      "n": 136,
+      "tp": 14,
+      "fp": 2,
+      "fn": 3,
+      "tn": 117,
+      "precision": 0.875,
+      "recall": 0.8235294117647058,
+      "f1": 0.8484848484848485,
+      "f2": 0.8333333333333334,
+      "average_precision": 0.9024518062813931,
+      "mean_positive_dice": 0.4788261289412005,
+      "mean_positive_iou": 0.35307237015153,
+      "latency_p50_ms": 14.65615,
+      "latency_p95_ms": 19.25985,
+      "false_positive_ids": [
+        "kos14/Part2",
+        "kos46/Part6"
+      ],
+      "false_negative_ids": [
+        "kos02/Part6",
+        "kos12/Part5",
+        "kos46/Part7"
+      ]
+    },
+    "2": {
+      "n": 136,
+      "tp": 11,
+      "fp": 4,
+      "fn": 6,
+      "tn": 115,
+      "precision": 0.7333333333333333,
+      "recall": 0.6470588235294118,
+      "f1": 0.6875,
+      "f2": 0.6626506024096386,
+      "average_precision": 0.8476343573866794,
+      "mean_positive_dice": 0.3312551808066687,
+      "mean_positive_iou": 0.23561176459078936,
+      "latency_p50_ms": 22.08625,
+      "latency_p95_ms": 27.692925,
+      "false_positive_ids": [
+        "kos05/Part1",
+        "kos06/Part3",
+        "kos19/Part2",
+        "kos32/Part1"
+      ],
+      "false_negative_ids": [
+        "kos01/Part5",
+        "kos06/Part7",
+        "kos08/Part2",
+        "kos24/Part1",
+        "kos26/Part5",
+        "kos32/Part2"
+      ]
+    },
+    "3": {
+      "n": 127,
+      "tp": 12,
+      "fp": 0,
+      "fn": 6,
+      "tn": 109,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "f2": 0.7142857142857143,
+      "average_precision": 0.932656626933447,
+      "mean_positive_dice": 0.47759429905534084,
+      "mean_positive_iou": 0.37716355222866965,
+      "latency_p50_ms": 13.8528,
+      "latency_p95_ms": 18.14739,
+      "false_positive_ids": [],
+      "false_negative_ids": [
+        "kos31/Part1",
+        "kos38/Part0",
+        "kos38/Part1",
+        "kos39/Part6",
+        "kos39/Part7",
+        "kos50/Part4"
+      ]
+    }
+  },
+  "groups": 48,
+  "distinct_jpegs": 383,
+  "repeated_jpeg_with_different_masks": 2,
+  "latency_protocol": "Single-threaded image sequence; JPEG decode, ONNX CPU, original-size mask reconstruction and source SHA, excluding file reads/writes; training host may have concurrent work.",
+  "environment": {
+    "python": "3.13.13",
+    "torch": "2.9.1+cpu",
+    "onnxruntime": "1.23.2",
+    "provider": "CPUExecutionProvider",
+    "threads": 2,
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel"
+  },
+  "thresholds": "Per-fold validation F2 (image) and maximum mean positive Dice (pixel); no test threshold search."
+}

@@ -1,0 +1,8 @@
+{
+  "measurement": "localhost actual TLS and SQLite; synthetic network-independent control",
+  "pass": true,
+  "first_two_single_and_one_eight_record_batch_connections": 1,
+  "connections_including_reconnect": 2,
+  "stored_unique": 11,
+  "lost_ack_replayed_once": true
+}

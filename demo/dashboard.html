@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双基地视觉质检 · 网络监测</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<nav class="masthead" aria-label="应用状态">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>视觉质检<span class="brand-separator"></span>网络监测</span></div>
+  <div class="mast-status"><span id="clock" class="mono"></span><span id="mode" class="indicator">正在连接</span></div>
+</nav>
+<main>
+  <header class="page-heading">
+    <div><h1>双基地视觉质检</h1><p id="stage">跨站传输与证据归档</p></div>
+    <form id="batch-form" aria-label="筛选批次"><label for="batch-input">批次号或完整记录键</label><div class="search"><input id="batch-input" name="batch" type="search" maxlength="158" placeholder="全部批次" autocomplete="off" spellcheck="false"><button type="submit">查询</button></div><small id="filter-status" role="status"></small></form>
+  </header>
+  <div id="review-controls" class="review-controls" hidden><button type="button" id="play-review">播放</button><label for="review-position">实测回放</label><input id="review-position" type="range" min="0" value="0" step="1"><output id="review-time" for="review-position" class="mono"></output></div>
+
+  <section class="metrics" aria-label="业务指标">
+    <article class="metric"><h2>当前跨站路径</h2><strong id="active">—</strong><p id="route-detail">等待路由状态</p><p id="business-routes"></p></article>
+    <article class="metric"><h2>边缘待传</h2><strong id="pending">—</strong><p id="queue-detail">等待边缘队列</p><p id="queue-age"></p><p id="queue-cohorts"></p></article>
+    <article class="metric"><h2>完整归档</h2><strong id="complete">—</strong><p id="archive-detail">等待总部服务</p><p id="archive-partial"></p></article>
+    <article class="metric"><h2>缺陷留样</h2><strong id="images">—</strong><p id="image-detail">等待图像归档</p><p id="image-budget"></p></article>
+  </section>
+
+  <section class="panel network" aria-labelledby="network-title">
+    <div class="section-heading"><h2 id="network-title">传输路径</h2><span id="net-note" class="section-meta">读取多路径状态</span></div>
+    <div class="flow">
+      <div class="node"><span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V3m10 4V3M7 13h3m3 0h4"/></svg></span><div><h3>基地 B · 边缘采集</h3><p id="edge-address" class="mono">10.20.20.10</p></div></div>
+      <div class="wire"><div id="wa" class="path"><b>WAN A</b><span>—</span></div><div id="wb" class="path"><b>WAN B</b><span>—</span></div></div>
+      <div class="node"><span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 7h2m-2 10.5h2m5-10.5h3m-3 10.5h3"/></svg></span><div><h3>基地 A · 总部归档</h3><p id="service-address" class="mono">10.10.50.10</p></div></div>
+      <div class="wire"><div id="sa" class="path"><b>SAN A</b><span>—</span></div><div id="sb" class="path"><b>SAN B</b><span>—</span></div></div>
+      <div class="node"><span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v12c0 4 16 4 16 0v-12M4 11.5c0 4 16 4 16 0"/></svg></span><div><h3>归档逻辑卷</h3><p class="mono">iSCSI / MPIO</p></div></div>
+    </div>
+    <div class="policy-observations" id="policy-observations" hidden>
+      <div class="probe"><span>WAN A</span><strong id="rtt-a" class="mono">—</strong><span id="loss-a">—</span></div>
+      <div class="probe"><span>WAN B</span><strong id="rtt-b" class="mono">—</strong><span id="loss-b">—</span></div>
+      <div class="probe policy-mode"><span>选路策略</span><strong id="policy-mode">—</strong><span id="policy-fib">—</span></div>
+    </div>
+    <details class="fib-panel" id="route-details"><summary>双端转发表与邻居状态</summary><div class="fib-content"><table aria-label="双向路由"><thead><tr><th>业务</th><th>分部去程</th><th>总部回程</th></tr></thead><tbody id="route-table"></tbody></table><p class="peer-status" id="peer-state"></p></div></details>
+  </section>
+
+  <div class="details">
+    <section class="panel records" aria-labelledby="record-title">
+      <div class="section-heading"><h2 id="record-title">质检留样</h2><span id="batch" class="section-meta mono">全站</span></div>
+      <div class="record-grid">
+        <div class="sample-photo"><div class="preview" id="preview">等待留存图像</div><button type="button" id="inspect-photo" hidden>查看原图与标注</button></div>
+        <div class="record-data"><span id="verdict" class="tag">等待归档</span><span id="archive-stage" class="tag" hidden></span><dl><dt>记录键</dt><dd id="record-key" class="mono">—</dd><dt>SHA-256</dt><dd id="sha" class="mono">—</dd></dl><div class="record-list" id="record-list" aria-label="选择质检记录"></div></div>
+      </div>
+      <p id="sample-source" class="sample-source"></p>
+      <div id="timing" hidden>
+        <div class="timing-title"><h3>同一判定的三个时刻</h3><span id="timing-source"></span></div>
+        <dl class="timing-grid"><div><dt>边缘收到确认</dt><dd id="edge-ack">—</dd></div><div><dt>总部首次查到</dt><dd id="hq-seen">—</dd></div><div><dt>分部首次查到</dt><dd id="branch-seen">—</dd></div></dl>
+      </div>
+    </section>
+    <section class="panel history" aria-labelledby="history-title"><div class="section-heading"><h2 id="history-title">故障与恢复</h2><span class="section-meta">事件时间线</span></div><ol id="events" aria-live="off"></ol></section>
+  </div>
+  <footer id="source">路由采自两端网关，存储路径采自 DM Multipath。时钟为北京时间。</footer>
+</main>
+<dialog id="inspector" aria-labelledby="inspector-title"><header><div><h2 id="inspector-title">归档留样</h2><p id="inspector-sub"></p></div><button type="button" id="close-inspector" aria-label="关闭原图">关闭</button></header><div class="inspect-tabs"><button id="view-full" type="button" aria-pressed="true">完整视图</button><button id="view-defect" type="button" aria-pressed="false" hidden>缺陷局部</button></div><div class="inspect-canvas"><canvas id="sample-canvas" aria-label="存储卷读取的归档图像"></canvas></div><p id="inspect-caption"></p><p id="credit" hidden>Kolektor Group d.o.o. · Tabernik 等 · <a href="https://www.vicos.si/resources/kolektorsdd/" target="_blank" rel="noopener">数据集</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p></dialog>
+<script>
+const byId = id => document.getElementById(id);
+const set = (id, value) => byId(id).textContent = value;
+const numbers = new Intl.NumberFormat('zh-CN');
+const clock = new Intl.DateTimeFormat('zh-CN', {hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Shanghai'});
+const count = value => value == null ? '—' : numbers.format(value);
+const rate = value => value == null ? '—' : numbers.format(Number(value.toFixed(2)));
+const budget = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 3});
+const stampClock = new Intl.DateTimeFormat('zh-CN', {hour:'2-digit', minute:'2-digit', second:'2-digit', fractionalSecondDigits:3, hour12:false, timeZone:'Asia/Shanghai'});
+const params = new URLSearchParams(location.search);
+if (params.has('capture')) window.measuredFrames = [];
+let selected = '';
+let replay = false;
+let batchFilter = params.get('batch') || '';
+const fullKey = /^([A-Za-z0-9_-]{1,48})\/([A-Za-z0-9_-]{1,48})\/([A-Za-z0-9_-]{1,48})\/([1-9]\d{0,6})$/;
+let requestedRecord = '';
+const initialKey = fullKey.exec(params.get('record') || '');
+if (initialKey && (!batchFilter || batchFilter === initialKey[3])) {
+  batchFilter = initialKey[3];
+  requestedRecord = selected = initialKey[0];
+}
+let filterRevision = 0;
+let renderedRecords = '';
+let currentRecord = null;
+let inspection = null;
+let timer;
+let requestInFlight;
+const validBatch = value => !value || /^[a-zA-Z0-9_-]{1,48}$/.test(value);
+
+byId('batch-input').value = requestedRecord || batchFilter;
+byId('batch-form').onsubmit = event => {
+  event.preventDefault();
+  const requested = byId('batch-input').value.trim();
+  const key = fullKey.exec(requested);
+  if (!key && !validBatch(requested)) {
+    byId('batch-input').setAttribute('aria-invalid', 'true');
+    set('filter-status', '输入批次号，或按“站点/相机/批次/序号”输入记录键。');
+    return;
+  }
+  batchFilter = key ? key[3] : requested;
+  byId('batch-input').removeAttribute('aria-invalid');
+  set('filter-status', '正在查询…');
+  requestedRecord = selected = key ? key[0] : '';
+  filterRevision++;
+  const next = new URL(location.href);
+  if (batchFilter) next.searchParams.set('batch', batchFilter); else next.searchParams.delete('batch');
+  if (requestedRecord) next.searchParams.set('record', requestedRecord); else next.searchParams.delete('record');
+  history.replaceState(null, '', next);
+  if (requestInFlight) requestInFlight.abort();
+  clearTimeout(timer);
+  latestRecords = [];
+  renderedRecords = '';
+  byId('record-list').replaceChildren();
+  renderRecords([]);
+  refresh();
+};
+
+function renderRouteDetails(policy) {
+  const directions = [['判定', '10.10.50.11/32', '10.20.20.11/32'],
+                      ['图像', '10.10.50.12/32', '10.20.20.12/32'],
+                      ['查询', '10.10.50.11/32', '10.20.30.0/24']];
+  const cell = (router, prefix) => {
+    const table = {...policy?.fib?.[router], ...policy?.service_fib?.[router]};
+    const path = table[prefix];
+    return prefix + '  ·  ' + (path === 'a' || path === 'b' ? 'WAN ' + path.toUpperCase() : path === null ? '无路由' : '待观测');
+  };
+  byId('route-table').replaceChildren(...directions.map(([label, forward, reverse]) => {
+    const tr = document.createElement('tr');
+    for (const value of [label, cell('mvq-br', forward), cell('mvq-hq', reverse)]) {
+      const td = document.createElement('td'); td.textContent = value; tr.append(td);
+    }
+    return tr;
+  }));
+  set('peer-state', ['a','b'].map(p => 'WAN ' + p.toUpperCase() + '  ·  BFD ' +
+     (policy?.bfd?.[p] || '—') + '  ·  BGP ' + (policy?.bgp?.[p] || '—')).join('     /     '));
+}
+
+function inspect(crop) {
+  if (!inspection) return;
+  const {img, sample} = inspection;
+  const c = byId('sample-canvas');
+  const bounds = sample?.defect_bbox;
+  let x=0, y=0, w=img.naturalWidth, h=img.naturalHeight;
+  if (crop && bounds) {
+    const [left,top,right,bottom] = bounds;
+    const margin = Math.max(38, Math.max(right-left, bottom-top) * .45);
+    x = Math.max(0, Math.floor(left-margin)); y = Math.max(0, Math.floor(top-margin));
+    w = Math.min(img.naturalWidth, Math.ceil(right+margin)) - x;
+    h = Math.min(img.naturalHeight, Math.ceil(bottom+margin)) - y;
+  }
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, x, y, w, h, 0, 0, w, h);
+  if (crop && bounds) {
+    ctx.lineWidth = Math.max(1, Math.min(w,h) / 170); ctx.strokeStyle = '#f5b255';
+    ctx.strokeRect(bounds[0]-x, bounds[1]-y, bounds[2]-bounds[0], bounds[3]-bounds[1]);
+  }
+  byId('view-full').setAttribute('aria-pressed', String(!crop));
+  byId('view-defect').setAttribute('aria-pressed', String(crop));
+  set('inspect-caption', crop ? '橙框为官方像素掩膜的最小外接矩形。' : '由总部归档卷读回 · ' + w + ' × ' + h + ' px');
+}
+byId('inspect-photo').onclick = () => {
+  const img = byId('preview').querySelector('img');
+  if (!currentRecord || !img?.complete || !img.naturalWidth) return;
+  const sample = currentRecord.industrial_sample;
+  inspection = {img, sample};
+  set('inspector-title', sample ? '换向器表面原图' : '归档留样');
+  set('inspector-sub', sample ? 'KolektorSDD  /  ' + sample.id : currentRecord.id);
+  byId('view-defect').hidden = !sample?.defect_bbox;
+  byId('credit').hidden = !sample;
+  inspect(false);
+  byId('inspector').showModal();
+};
+byId('view-full').onclick = () => inspect(false);
+byId('view-defect').onclick = () => inspect(true);
+byId('close-inspector').onclick = () => byId('inspector').close();
+byId('inspector').addEventListener('close', () => { inspection = null; });
+
+function wire(id, label, state) {
+  const node = byId(id);
+  node.className = 'path ' + state;
+  node.querySelector('span').textContent = label;
+}
+
+function showRecord(record) {
+  currentRecord = record;
+  const box = byId('preview');
+  const verdict = byId('verdict');
+  const archiveStage = byId('archive-stage');
+  const timing = record?.times;
+  byId('timing').hidden = !timing;
+  if (timing) {
+    for (const [id, key] of [['edge-ack','edge_ack'],['hq-seen','hq_seen'],['branch-seen','branch_seen']]) {
+      const at = timing[key];
+      set(id, Number.isFinite(at) ? stampClock.format(new Date(at * 1000)) : '等待观测');
+    }
+  }
+  if (!record) {
+    byId('inspect-photo').hidden = true;
+    set('sample-source', '');
+    box.replaceChildren('当前批次暂无归档留样');
+    box.dataset.record = '';
+    verdict.className = 'tag';
+    set('verdict', '等待归档');
+    set('record-key', '—');
+    set('sha', '—');
+    archiveStage.hidden = true;
+    return;
+  }
+  const waitingImage = record.stage === 'metadata_ready';
+  const sample = record.industrial_sample;
+  const knownControl = /^(MVQClassFinal|MVQCourseFinal)(-|$)/.test(record.batch || '');
+  set('sample-source', sample ? 'KolektorSDD  /  ' + sample.id + '  ·  官方像素标注 ' + sample.verdict
+       : knownControl ? '课程固定负载 · 可复现模拟输入' : '');
+  set('verdict', record.verdict === 'NG' ? 'NG · 可见缺陷' : sample ? 'OK · 本视图正常' : 'OK · 通过');
+  verdict.className = 'tag ' + (record.verdict === 'NG' ? 'warn' : 'healthy');
+  set('record-key', record.id);
+  set('sha', waitingImage ? '待图像校验' : record.sha256 || '无留图');
+  archiveStage.hidden = !record.stage;
+  archiveStage.className = 'tag ' + (waitingImage ? 'warn' : 'healthy');
+  set('archive-stage', waitingImage ? '判定可查 · 留样待传' : '归档完整');
+  const source = record.frame_url || window.capturedRun?.images?.[record.sha256] || '/api/image?' + new URLSearchParams({id: record.id});
+  const previewKey = `${record.id}/${waitingImage}/${record.has_image}`;
+  if (box.dataset.record === previewKey && !box.dataset.retry) return;
+  box.dataset.record = previewKey;
+  delete box.dataset.retry;
+  if (record.has_image) {
+    const img = new Image();
+    img.alt = sample ? '工业工件 ' + sample.id + ' 的归档原图' : '所选记录的归档留样';
+    byId('inspect-photo').hidden = true;
+    img.onload = () => { if (box.contains(img)) byId('inspect-photo').hidden = false; };
+    img.onerror = () => { if (box.contains(img)) { box.textContent = '原图读取暂时中断，正在重试'; box.dataset.retry = '1'; byId('inspect-photo').hidden = true; } };
+    img.src = source;
+    box.replaceChildren(img);
+  } else { byId('inspect-photo').hidden = true; box.replaceChildren(waitingImage ? '总部已收到判定，等待缺陷图' : '该记录无需留图'); }
+}
+
+function renderRecords(recent) {
+  const current = recent.find(item => item.id === selected) || (!requestedRecord && (recent.find(item => item.has_image) || recent[0]));
+  set('batch', batchFilter || current?.batch || '全站');
+  showRecord(current);
+  const candidates = [...recent.filter(item => item.stage === 'metadata_ready').slice(0, 2),
+                   ...recent.filter(item => item.has_image).slice(0, 3),
+                   ...recent.filter(item => item.stage === 'complete' && !item.has_image).slice(0, 1)];
+  if (current && !candidates.some(r => r.id === current.id)) candidates.push(current);
+  const samples = Array.from(new Map(candidates.map(record => [record.id, record])).values());
+  const list = byId('record-list');
+  const keys = samples.map(item => `${item.id}/${item.stage}`).join(',');
+  function updateSelection() {
+    const highlighted = recent.find(item => item.id === selected)?.id || current?.id;
+    for (const button of list.children) button.setAttribute('aria-pressed', String(button.dataset.id === highlighted));
+  }
+  if (keys !== renderedRecords) {
+    renderedRecords = keys;
+    list.replaceChildren(...samples.map(record => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.id = record.id;
+      button.dataset.stage = record.stage || 'complete';
+      button.textContent = record.camera + ' / ' + record.seq + (record.stage === 'metadata_ready' ? ' · 待图' : '');
+      button.setAttribute('aria-label', '查看 ' + record.id);
+      button.onclick = () => { selected = record.id; showRecord(latestRecords.find(item => item.id === selected) || record); set('batch', record.batch); updateSelection(); };
+      return button;
+    }));
+  }
+  updateSelection();
+}
+
+function renderEvents(events) {
+  const rows = events.filter(item => !batchFilter || item.batch === batchFilter).slice(0, 5).map(event => {
+    const li = document.createElement('li');
+    if (/黑洞|切断|故障注入/.test(event.detail)) li.className = 'fault';
+    else if (/恢复|校验一致|接管|保持/.test(event.detail)) li.className = 'recovered';
+    const time = document.createElement('time');
+    const at = new Date(event.at * 1000);
+    time.dateTime = at.toISOString();
+    time.textContent = clock.format(at);
+    const description = document.createElement('span');
+    description.textContent = event.detail;
+    li.append(time, description);
+    return li;
+  });
+  if (!rows.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = '当前批次暂无故障事件';
+    rows.push(li);
+  }
+  byId('events').replaceChildren(...rows);
+}
+
+let latestRecords = [];
+function renderPolicy(data, active) {
+  const policy = data.wan_policy;
+  renderRouteDetails(policy);
+  const available = Boolean(policy?.mode);
+  const reasons = {preferred_primary: '主隧道转发', quality_failover: '质量劣化，备路接管', quality_recovered: '主路达标，恢复转发',
+                   hard_failover: 'BFD 检出硬故障，切至可用路径', both_unavailable: '当前无可用跨站路由',
+                   business_split: '主线高时延，按业务分流', primary_loss_failover: '主线窗口丢包达门限，备线承载',
+                   backup_quality_rejected: '备线质量不足，转回主线',
+                   route_transition: '等待双端转发表收敛', policy_error: '策略更新异常，查看日志'};
+  set('route-detail', available && reasons[policy.reason] ? reasons[policy.reason] :
+      active === 'a' ? '主隧道转发' : active === 'b' ? '备隧道接管' : active === 'none' ? '双端无可用路由' : '等待读取网关状态');
+  byId('policy-observations').hidden = !available;
+  if (!available) return;
+  for (const key of ['a', 'b']) {
+    const path = policy.paths?.[key];
+    set('rtt-' + key, path?.rtt_ms == null ? 'RTT —' : rate(path.rtt_ms) + ' ms RTT');
+    set('loss-' + key, path?.loss_pct == null ? '丢包 —' : '丢包 ' + rate(path.loss_pct) + '%');
+  }
+  const fibs = Object.values(policy.fib || {}).flatMap(Object.values);
+  set('policy-mode', policy.mode === 'split' ? '按业务分流' : policy.mode === 'adaptive' ? '整网质量选路' : '静态主备');
+  const bp = policy.business_paths;
+  if (bp) {
+    const route = p => p === 'a' || p === 'b' ? p.toUpperCase() : '—';
+    set('business-routes', `判定 ${route(bp.metadata)} · 查询 ${route(bp.query)} · 图像 ${route(bp.image)}`);
+    const used = new Set(Object.values(bp).filter(p => p === 'a' || p === 'b'));
+    set('active', used.size > 1 ? 'A + B' : used.size === 1 ? 'WAN ' + route([...used][0]) : '—');
+    set('policy-fib', [...Object.values(bp)].every(p=>p==='a'||p==='b') ? '各业务往返路由一致' : '等待双端转发表');
+    if (used.size > 1) set('route-detail', '主线高时延，按业务分流');
+    return;
+  }
+  set('policy-fib', !fibs.length ? 'FIB 待核对' : fibs.every(path => path === null) ? '双端无路由' :
+      fibs.every(path => path === active) ? '双端 FIB 一致' : '双端 FIB 正在收敛');
+}
+
+function render(data) {
+  set('business-routes', '');
+  set('timing-source', data.timing_source || '同宿主观测');
+  const active = String(data.wan?.active_path || '').toLowerCase();
+  const hasRoute = active === 'a' || active === 'b';
+  const archive = data.archive;
+  const indicator = byId('mode');
+  indicator.className = 'indicator' + (archive ? '' : ' warn');
+  indicator.textContent = replay ? '实测回放' : archive ? '实时监测' : '归档暂不可达';
+  set('clock', clock.format(data.captured_at ? new Date(data.captured_at * 1000) : new Date()));
+  const phases = {healthy:'正常转发',delay:'主线时延升高',blackout:'双线中断 · 本地入队',backup:data.scheduler === 'weighted' ? '备线恢复 · 新旧判定轮转' : '备线恢复 · 继续发送待确认判定',returned:'主线恢复 · 持续采集'};
+  set('stage', data.stage || phases[data.experiment_phase] || '跨站传输与证据归档');
+  set('edge-address', data.wan_policy?.business_paths ? '10.20.20.11 / .12' : '10.20.20.10');
+  set('service-address', data.wan_policy?.business_paths ? '10.10.50.11 / .12' : '10.10.50.10');
+  set('active', hasRoute ? 'WAN ' + active.toUpperCase() : '—');
+  renderPolicy(data, active);
+  set('pending', count(data.edge?.pending));
+  byId('pending').classList.toggle('attention', (data.edge?.pending || 0) > 0);
+  const queue = data.edge;
+  set('queue-detail', queue?.metadata_pending != null ? `判定 ${count(queue.metadata_pending)} · 图像 ${count(queue.images_pending)}` :
+      queue?.total == null ? '等待边缘队列' : '已采集 ' + count(queue.total) + ' 条');
+  const oldest = queue?.oldest_metadata_ms;
+  byId('queue-age').classList.toggle('attention', oldest > 2000);
+  set('queue-age', oldest == null ? '' : oldest > 2000 ? `判定积压告警 · ${rate(oldest / 1000)} s` : `最早待确认判定 ${rate(oldest / 1000)} s`);
+  const recovery = queue?.recovery;
+  set('queue-cohorts', !recovery || !data.experiment_phase ? '' :
+      `${recovery.mode === 'weighted' ? '轮转 3∶1' : 'FIFO'} · 新 ${count(recovery.new)} / 旧 ${count(recovery.old)}`);
+  set('complete', count(archive?.complete));
+  set('archive-detail', archive ? '判定可查 ' + count(archive.total) + ' 条' : '等待总部服务');
+  set('archive-partial', archive?.pending_images == null ? '' : '其中留样待传 ' + count(archive.pending_images) + ' 条');
+  set('images', count(archive?.images));
+  set('image-detail', archive ? (archive.image_bytes / 1e6).toFixed(2) + ' MB 已归档' : '等待图像归档');
+  const admission = data.image_policy;
+  const budgetSuffix = admission?.rate_mbps === 0 ? ' · 暂停' : admission?.reason === 'metadata_pressure' ? ' · 判定优先' : '';
+  set('image-budget', admission?.mode === 'fixed' ? '基地 B · 固定并发' : admission?.rate_mbps == null ? '' :
+      `基地 B · ${budget.format(admission.rate_mbps)} Mb/s 预算${budgetSuffix}`);
+  const san = data.san?.paths;
+  const ready = san ? Object.values(san).filter(path => path.up).length : null;
+  set('net-note', ready == null ? '存储状态待确认' : '存储可用路径 ' + ready + ' / 2');
+  for (const path of ['a','b']) {
+    const wan = data.wan?.paths?.[path];
+    const wup = String(wan?.bfd).toLowerCase() === 'up' || wan?.bfd === true;
+    const business = data.wan_policy?.business_paths;
+    const using = business ? Object.values(business).includes(path) : active === path;
+    wire('w' + path, !wan ? '未知' : wup ? (using ? '转发' : '就绪') : 'BFD 失联', using ? 'active' : wan && !wup ? 'down' : '');
+    const sup = san?.[path]?.up;
+    wire('s' + path, sup == null ? '未知' : sup ? 'I/O 就绪' : '路径失效', sup == null ? '' : sup ? 'active' : 'down');
+  }
+  if (archive || !latestRecords.length) {
+    latestRecords = data.recent || [];
+    renderRecords(latestRecords);
+  }
+  renderEvents(data.events || []);
+  set('source', !archive && latestRecords.length ? '归档查询暂时中断，留样区保留上次成功读数。' :
+      data.run_id ? '实测批次 ' + data.run_id + ' · 快照采样 · 北京时间' :
+      data.timing_source === '原批次实测' ? '网络与存储显示当前状态，所选记录的三个时刻来自原批次实测。' :
+      '路由采自两端网关，存储路径采自 DM Multipath。时钟为北京时间。');
+}
+
+async function refresh() {
+  if (replay) return;
+  const currentFilter = filterRevision;
+  const controller = new AbortController();
+  requestInFlight = controller;
+  const timeout = setTimeout(() => controller.abort(), 6500);
+  try {
+    const query = new URLSearchParams({batch: batchFilter});
+    if (selected) query.set('record', selected);
+    const response = await fetch('/api/state?' + query, {cache: 'no-store', signal: controller.signal});
+    if (!response.ok) throw new Error('status request failed');
+    const data = await response.json();
+    if (!replay && currentFilter === filterRevision) {
+      if (window.measuredFrames && window.measuredFrames.length < 400) window.measuredFrames.push(data);
+      render(data);
+      if (byId('batch-input').getAttribute('aria-invalid') !== 'true') {
+        set('filter-status', requestedRecord && data.archive && !data.recent.some(r => r.id === requestedRecord)
+           ? '该批次中尚未查到此记录' : batchFilter && data.archive && !data.archive.total ? '该批次尚无已接收的判定' : '');
+      }
+    }
+  } catch {
+    if (!replay && currentFilter === filterRevision) {
+      set('mode', '连接中断 · 重连中');
+      byId('mode').className = 'indicator warn';
+      set('source', '保留上次成功读数，右上角为该次采样时间。');
+    }
+  } finally {
+    clearTimeout(timeout);
+    if (currentFilter === filterRevision && !replay) timer = setTimeout(refresh, 750);
+  }
+}
+
+window.renderMeasurement = data => {
+  replay = true;
+  clearTimeout(timer);
+  requestInFlight?.abort();
+  byId('batch-form').hidden = true;
+  render(data);
+};
+if (!validBatch(batchFilter)) {
+  batchFilter = '';
+  set('filter-status', '地址中的批次号无效，当前显示全部批次。');
+  byId('batch-input').setAttribute('aria-invalid', 'true');
+}
+function startRecordedReview(review) {
+  const frames = review.frames;
+  let playing = false;
+  let tick;
+  function display(index) {
+    const f = frames[index];
+    batchFilter = review.batch;
+    window.renderMeasurement(f);
+    byId('review-position').value = index;
+    set('review-time', (f.captured_at-frames[0].captured_at).toFixed(1) + ' / ' +
+        (frames.at(-1).captured_at-frames[0].captured_at).toFixed(1) + ' s');
+    set('source', review.batch + ' · 实测快照与已核验原图 · 北京时间');
+    clearTimeout(tick);
+    if (playing && index < frames.length-1) {
+      tick = setTimeout(()=>display(index+1), Math.max(30,(frames[index+1].captured_at-f.captured_at)*1000));
+    } else if (index === frames.length-1) { playing=false; set('play-review','播放'); }
+  }
+  byId('review-controls').hidden = false;
+  byId('review-position').max = frames.length-1;
+  byId('review-position').oninput = e => display(Number(e.target.value));
+  byId('play-review').onclick = () => {
+    playing = !playing;
+    set('play-review',playing?'暂停':'播放');
+    const pos = Number(byId('review-position').value);
+    display(playing && pos===frames.length-1 ? 0 : pos);
+  };
+  const firstSample = frames.findIndex(frame => frame.recent?.some(r=>r.has_image && r.industrial_sample));
+  display(Math.max(0,firstSample));
+}
+if (window.capturedRun?.frames?.length) startRecordedReview(window.capturedRun);
+else if (!params.has('replay')) refresh();
+</script>
+</body>
+</html>

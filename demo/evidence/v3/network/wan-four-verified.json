@@ -1,0 +1,1936 @@
+{
+  "measurement": "real netem parameters, ping RTT, BFD and FIB samples; bandwidth setting is configured capacity",
+  "trials": [
+    {
+      "fault": "upstream-delay",
+      "egress": {
+        "to-hq": [
+          {
+            "kind": "netem",
+            "handle": "71:",
+            "root": true,
+            "refcnt": 23,
+            "options": {
+              "limit": 1000,
+              "delay": {
+                "delay": 0.16,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "to-br": [
+          {
+            "kind": "netem",
+            "handle": "71:",
+            "root": true,
+            "refcnt": 23,
+            "options": {
+              "limit": 1000,
+              "delay": {
+                "delay": 0.008,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ]
+      },
+      "probe": "PING 10.255.1.1 (10.255.1.1) from 10.255.1.2 wg-a: 56(84) bytes of data.\n64 bytes from 10.255.1.1: icmp_seq=1 ttl=64 time=168 ms\n64 bytes from 10.255.1.1: icmp_seq=2 ttl=64 time=169 ms\n64 bytes from 10.255.1.1: icmp_seq=3 ttl=64 time=169 ms\n64 bytes from 10.255.1.1: icmp_seq=4 ttl=64 time=169 ms\n64 bytes from 10.255.1.1: icmp_seq=5 ttl=64 time=169 ms\n64 bytes from 10.255.1.1: icmp_seq=6 ttl=64 time=168 ms\n\n--- 10.255.1.1 ping statistics ---\n6 packets transmitted, 6 received, 0% packet loss, time 1000ms\nrtt min/avg/max/mdev = 168.424/168.545/168.657/0.077 ms\n",
+      "observations": [
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 3,
+              "received": 3,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 3,
+              "received": 3,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213862.0663357,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 4,
+              "received": 4,
+              "rtt_ms": 168.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 4,
+              "received": 4,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213862.565694,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 168.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213863.065425,
+          "last_switch_at": null,
+          "bad_cycles": 1,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213863.570706,
+          "last_switch_at": null,
+          "bad_cycles": 2,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213863.570706,
+          "last_switch_at": null,
+          "bad_cycles": 2,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "b",
+          "preferred_path": "b",
+          "reason": "business_split",
+          "business_paths": {
+            "metadata": "b",
+            "image": "a",
+            "query": "b"
+          },
+          "preferred_business_paths": {
+            "metadata": "b",
+            "image": "a",
+            "query": "b"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "b",
+              "10.20.30.0/24": "b"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "b",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "b",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "b"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213864.9819212,
+          "last_switch_at": 1796213864.9819036,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fault": "downstream-delay",
+      "egress": {
+        "to-hq": [
+          {
+            "kind": "netem",
+            "handle": "71:",
+            "root": true,
+            "refcnt": 23,
+            "options": {
+              "limit": 1000,
+              "delay": {
+                "delay": 0.008,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "to-br": [
+          {
+            "kind": "netem",
+            "handle": "71:",
+            "root": true,
+            "refcnt": 23,
+            "options": {
+              "limit": 1000,
+              "delay": {
+                "delay": 0.16,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ]
+      },
+      "probe": "PING 10.255.1.1 (10.255.1.1) from 10.255.1.2 wg-a: 56(84) bytes of data.\n64 bytes from 10.255.1.1: icmp_seq=1 ttl=64 time=168 ms\n64 bytes from 10.255.1.1: icmp_seq=2 ttl=64 time=169 ms\n64 bytes from 10.255.1.1: icmp_seq=3 ttl=64 time=169 ms\n64 bytes from 10.255.1.1: icmp_seq=4 ttl=64 time=169 ms\n64 bytes from 10.255.1.1: icmp_seq=5 ttl=64 time=169 ms\n64 bytes from 10.255.1.1: icmp_seq=6 ttl=64 time=169 ms\n\n--- 10.255.1.1 ping statistics ---\n6 packets transmitted, 6 received, 0% packet loss, time 1002ms\nrtt min/avg/max/mdev = 168.392/168.627/168.789/0.133 ms\n",
+      "observations": [
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 3,
+              "received": 3,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 3,
+              "received": 3,
+              "rtt_ms": 40.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213868.454867,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 4,
+              "received": 4,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 4,
+              "received": 4,
+              "rtt_ms": 40.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213868.9392269,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213869.4379256,
+          "last_switch_at": null,
+          "bad_cycles": 1,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213869.939562,
+          "last_switch_at": null,
+          "bad_cycles": 2,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213869.939562,
+          "last_switch_at": null,
+          "bad_cycles": 2,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "b",
+          "preferred_path": "b",
+          "reason": "business_split",
+          "business_paths": {
+            "metadata": "b",
+            "image": "a",
+            "query": "b"
+          },
+          "preferred_business_paths": {
+            "metadata": "b",
+            "image": "a",
+            "query": "b"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "b",
+              "10.20.30.0/24": "b"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "b",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "b",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "b"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 169.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213871.5030122,
+          "last_switch_at": 1796213871.3302746,
+          "bad_cycles": 1,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fault": "bandwidth",
+      "egress": {
+        "to-hq": [
+          {
+            "kind": "netem",
+            "handle": "71:",
+            "root": true,
+            "refcnt": 23,
+            "options": {
+              "limit": 1000,
+              "delay": {
+                "delay": 0.008,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "rate": {
+                "rate": 250000,
+                "packetoverhead": 0,
+                "cellsize": 0,
+                "celloverhead": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "to-br": [
+          {
+            "kind": "netem",
+            "handle": "71:",
+            "root": true,
+            "refcnt": 23,
+            "options": {
+              "limit": 1000,
+              "delay": {
+                "delay": 0.008,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "rate": {
+                "rate": 250000,
+                "packetoverhead": 0,
+                "cellsize": 0,
+                "celloverhead": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ]
+      },
+      "probe": "PING 10.255.1.1 (10.255.1.1) from 10.255.1.2 wg-a: 56(84) bytes of data.\n64 bytes from 10.255.1.1: icmp_seq=1 ttl=64 time=18.1 ms\n64 bytes from 10.255.1.1: icmp_seq=2 ttl=64 time=18.1 ms\n64 bytes from 10.255.1.1: icmp_seq=3 ttl=64 time=17.8 ms\n64 bytes from 10.255.1.1: icmp_seq=4 ttl=64 time=17.8 ms\n64 bytes from 10.255.1.1: icmp_seq=5 ttl=64 time=17.8 ms\n64 bytes from 10.255.1.1: icmp_seq=6 ttl=64 time=18.0 ms\n\n--- 10.255.1.1 ping statistics ---\n6 packets transmitted, 6 received, 0% packet loss, time 1004ms\nrtt min/avg/max/mdev = 17.763/17.934/18.134/0.137 ms\n",
+      "observations": [
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 3,
+              "received": 3,
+              "rtt_ms": 17.9,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 3,
+              "received": 3,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213874.7100697,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 4,
+              "received": 4,
+              "rtt_ms": 18.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 4,
+              "received": 4,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213875.208265,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 17.9,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213875.7110865,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 17.9,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213876.2142136,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 17.9,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213876.7115977,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 18.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213877.2135952,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fault": "jitter",
+      "egress": {
+        "to-hq": [
+          {
+            "kind": "netem",
+            "handle": "71:",
+            "root": true,
+            "refcnt": 23,
+            "options": {
+              "limit": 1000,
+              "delay": {
+                "delay": 0.055,
+                "jitter": 0.025,
+                "correlation": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "to-br": [
+          {
+            "kind": "netem",
+            "handle": "71:",
+            "root": true,
+            "refcnt": 23,
+            "options": {
+              "limit": 1000,
+              "delay": {
+                "delay": 0.055,
+                "jitter": 0.025,
+                "correlation": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ]
+      },
+      "probe": "PING 10.255.1.1 (10.255.1.1) from 10.255.1.2 wg-a: 56(84) bytes of data.\n64 bytes from 10.255.1.1: icmp_seq=1 ttl=64 time=95.0 ms\n64 bytes from 10.255.1.1: icmp_seq=2 ttl=64 time=76.6 ms\n64 bytes from 10.255.1.1: icmp_seq=3 ttl=64 time=178 ms\n64 bytes from 10.255.1.1: icmp_seq=4 ttl=64 time=166 ms\n64 bytes from 10.255.1.1: icmp_seq=5 ttl=64 time=96.9 ms\n64 bytes from 10.255.1.1: icmp_seq=6 ttl=64 time=87.2 ms\n\n--- 10.255.1.1 ping statistics ---\n6 packets transmitted, 6 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 76.581/116.512/177.552/39.703 ms\n",
+      "observations": [
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 3,
+              "received": 3,
+              "rtt_ms": 85.9,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 3,
+              "received": 3,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213880.2666862,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 4,
+              "received": 4,
+              "rtt_ms": 92.75,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 4,
+              "received": 4,
+              "rtt_ms": 40.55,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213880.7833624,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 99.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213881.2745674,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 101.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213881.7691095,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 101.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.6,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213882.219737,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        },
+        {
+          "mode": "split",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 105.0,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.7,
+              "loss_pct": 0.0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213882.788209,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "post_restore": {
+    "to-hq": {
+      "kind": "netem",
+      "handle": "71:",
+      "root": true,
+      "refcnt": 23,
+      "options": {
+        "limit": 1000,
+        "delay": {
+          "delay": 0.008,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      }
+    },
+    "to-br": {
+      "kind": "netem",
+      "handle": "71:",
+      "root": true,
+      "refcnt": 23,
+      "options": {
+        "limit": 1000,
+        "delay": {
+          "delay": 0.008,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      }
+    }
+  },
+  "pass": true
+}

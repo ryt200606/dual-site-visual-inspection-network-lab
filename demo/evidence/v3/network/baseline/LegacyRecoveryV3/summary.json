@@ -1,0 +1,46 @@
+{
+  "run_id": "LegacyRecoveryV3",
+  "baseline": "MVQFinal",
+  "tests": {
+    "integrity": {
+      "pass": true,
+      "archived": 20,
+      "hash_ok": 5,
+      "keys_match": true,
+      "restart_pending": 20,
+      "metadata_drop": true,
+      "image_drop": true
+    },
+    "san": {
+      "pass": true,
+      "a_s": 13.4793,
+      "b_s": 13.7071,
+      "paths": {
+        "a": {
+          "seconds": 13.4793,
+          "archived": 88,
+          "hash_ok": 17,
+          "images": 17,
+          "first_ack_s": 9.5832
+        },
+        "b": {
+          "seconds": 13.7071,
+          "archived": 88,
+          "hash_ok": 17,
+          "images": 17,
+          "first_ack_s": 9.6156
+        }
+      }
+    },
+    "backup": {
+      "pass": true,
+      "restored": 20,
+      "hash_ok": 5,
+      "images": 5,
+      "archive_source": "/dev/mapper/3600140549743c85427c450a9ad2714a3",
+      "backup_source": "/dev/vda"
+    }
+  },
+  "evidence_dir": "runs/LegacyRecoveryV3",
+  "pass": true
+}

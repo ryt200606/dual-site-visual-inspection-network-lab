@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "registered": "2026-12-02",
+  "design_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "holdout_seeds": [
+    301,
+    302,
+    303,
+    304,
+    305
+  ],
+  "arms": [
+    {
+      "id": "keep",
+      "routing": "split",
+      "scheduler": "weighted",
+      "transport": "persistent"
+    },
+    {
+      "id": "micro",
+      "routing": "split",
+      "scheduler": "weighted",
+      "transport": "batch"
+    },
+    {
+      "id": "fifo",
+      "routing": "split",
+      "scheduler": "fifo",
+      "transport": "batch"
+    },
+    {
+      "id": "slo",
+      "routing": "slo",
+      "scheduler": "weighted",
+      "transport": "batch"
+    }
+  ],
+  "primary": "slo",
+  "order": "Primary on all ten pre-registered seeds. On 201 and 205 only, run three new ablations. Start with the primary on 201 and reverse this order on 205.",
+  "workload": "399 frozen out-of-fold predictions with genuine JPEGs, same input and fault timing per seed. No new long trials of legacy transport. Two-seed ablations are descriptive.",
+  "block_validity": "Persist every eligible trial and negative result; accepted measurements require matching input for the planned arms and qualified power. Never auto-rerun a completed negative result.",
+  "p95": "Nearest rank among first 30 new edge arrivals after both metadata FIBs agree on B; branch polling central query. Missing observations count as infinite.",
+  "old": "Original metadata lacking ACK at FIB boundary; report time to last ACK (can span restored primary) and remaining at primary return.",
+  "limits": {
+    "fresh_p95_s_each_design_seed": 2,
+    "median_old_clear_s": 25
+  },
+  "power": "Record AC, effective Windows power mode, CPU utilization throughout. Identify qualified AC Best Performance windows separately.",
+  "timeout_case_s": 300,
+  "revision_reason": "Before starting trials, user instructed reuse of prior long tests. Historical short-connection modes are excluded. Replicate only the new release candidate across all registered seeds.",
+  "ablation_seeds": [
+    201,
+    205
+  ]
+}

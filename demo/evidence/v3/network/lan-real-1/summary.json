@@ -1,0 +1,213 @@
+{
+  "measurement": "active WSL2 netns, WireGuard, FRR VRRPv3, real TLS endpoints",
+  "matrix": {
+    "hq.control": {
+      "code": 200,
+      "elapsed_s": 0.050099,
+      "curl_exit": 0,
+      "namespace": "mvq-supervisor",
+      "destination": "10.10.50.13:8446",
+      "expected_http": 200,
+      "counter": null,
+      "before": null,
+      "after": null,
+      "pass": true
+    },
+    "hq.image_health": {
+      "code": 200,
+      "elapsed_s": 0.053826,
+      "curl_exit": 0,
+      "namespace": "mvq-supervisor",
+      "destination": "10.10.50.12:8448",
+      "expected_http": 200,
+      "counter": null,
+      "before": null,
+      "after": null,
+      "pass": true
+    },
+    "operator.local": {
+      "code": 200,
+      "elapsed_s": 0.052406,
+      "curl_exit": 0,
+      "namespace": "mvq-operator",
+      "destination": "10.20.20.10:8447",
+      "expected_http": 200,
+      "counter": null,
+      "before": null,
+      "after": null,
+      "pass": true
+    },
+    "qa.read": {
+      "code": 200,
+      "elapsed_s": 0.113606,
+      "curl_exit": 0,
+      "namespace": "mvq-qa",
+      "destination": "10.10.50.11:8449",
+      "expected_http": 200,
+      "counter": null,
+      "before": null,
+      "after": null,
+      "pass": true
+    },
+    "qa.cannot_write": {
+      "code": 403,
+      "elapsed_s": 0.112362,
+      "curl_exit": 0,
+      "namespace": "mvq-qa",
+      "destination": "10.10.50.11:8449",
+      "expected_http": 403,
+      "counter": null,
+      "before": null,
+      "after": null,
+      "pass": true
+    },
+    "qa.control_denied": {
+      "code": 0,
+      "elapsed_s": 0.450658,
+      "curl_exit": 28,
+      "namespace": "mvq-qa",
+      "destination": "10.10.50.13:8446",
+      "expected_http": 0,
+      "counter": "denied_other",
+      "before": 0,
+      "after": 1,
+      "pass": true
+    },
+    "operator.uplink_denied": {
+      "code": 0,
+      "elapsed_s": 0.450263,
+      "curl_exit": 28,
+      "namespace": "mvq-operator",
+      "destination": "10.10.50.13:8446",
+      "expected_http": 0,
+      "counter": "denied_operator",
+      "before": 0,
+      "after": 1,
+      "pass": true
+    },
+    "operator.camera_denied": {
+      "code": 0,
+      "elapsed_s": 0.450314,
+      "curl_exit": 28,
+      "namespace": "mvq-operator",
+      "destination": "10.20.10.20:8090",
+      "expected_http": 0,
+      "counter": "denied_operator",
+      "before": 1,
+      "after": 2,
+      "pass": true
+    }
+  },
+  "before": {
+    "mvq-gw1": [
+      "Master",
+      "Master"
+    ],
+    "mvq-gw2": [
+      "Backup",
+      "Backup"
+    ]
+  },
+  "after_primary_failure": {
+    "mvq-gw1": [
+      "Master",
+      "Master"
+    ],
+    "mvq-gw2": [
+      "Master",
+      "Master"
+    ]
+  },
+  "restored": {
+    "mvq-gw1": [
+      "Master",
+      "Master"
+    ],
+    "mvq-gw2": [
+      "Backup",
+      "Backup"
+    ]
+  },
+  "probes": [
+    {
+      "after_s": 0.052,
+      "code": 200,
+      "elapsed_s": 0.045503,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 0.2683,
+      "code": 200,
+      "elapsed_s": 0.044524,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 0.4878,
+      "code": 200,
+      "elapsed_s": 0.045548,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 0.7119,
+      "code": 200,
+      "elapsed_s": 0.044808,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 0.9521,
+      "code": 200,
+      "elapsed_s": 0.045521,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 1.1679,
+      "code": 200,
+      "elapsed_s": 0.048923,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 1.3798,
+      "code": 200,
+      "elapsed_s": 0.047459,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 1.6,
+      "code": 200,
+      "elapsed_s": 0.049544,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 1.8161,
+      "code": 200,
+      "elapsed_s": 0.048645,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 2.036,
+      "code": 200,
+      "elapsed_s": 0.047391,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 2.2606,
+      "code": 200,
+      "elapsed_s": 0.048627,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 2.4921,
+      "code": 200,
+      "elapsed_s": 0.047832,
+      "curl_exit": 0
+    },
+    {
+      "after_s": 2.724,
+      "code": 200,
+      "elapsed_s": 0.045961,
+      "curl_exit": 0
+    }
+  ],
+  "first_success_with_secondary_master_s": 2.724,
+  "pass": true
+}

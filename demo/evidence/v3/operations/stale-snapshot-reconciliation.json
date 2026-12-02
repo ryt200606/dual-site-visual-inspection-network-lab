@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "transport": "TLS with restricted QA credential, independent edge and replacement processes",
+  "base_snapshot": {
+    "chain": "8baf8801dec76c4bcb17a9b0534f0e8abf5570726222f5f3fe446067068029db",
+    "events": 3,
+    "images": 1
+  },
+  "last_committed_before_failure": {
+    "events": 7,
+    "chain": "4d46fbe6aa338fe209d0895241cec226fba6aaf7fbe984fee24d0fb2fafa360c",
+    "images": 2
+  },
+  "reconciled": {
+    "base": {
+      "chain": "8baf8801dec76c4bcb17a9b0534f0e8abf5570726222f5f3fe446067068029db",
+      "events": 3,
+      "images": 1
+    },
+    "eligible_for_promotion": true,
+    "incremental_events": 4,
+    "matched_epoch": 1,
+    "reconciled": {
+      "chain": "4d46fbe6aa338fe209d0895241cec226fba6aaf7fbe984fee24d0fb2fafa360c",
+      "events": 7,
+      "images": 2
+    },
+    "retrieved_images": [
+      {
+        "record_id": "B/CAM01/RECOVERY/2",
+        "sha": "7790fd2f4c2c215ba90b4b6b1f5dff599facc83e5b66f2d8044b22c79ef8c648",
+        "site": "B",
+        "source": "authenticated site HTTPS"
+      }
+    ]
+  },
+  "promotion": {
+    "epoch": 2,
+    "watermark": 7,
+    "writer": "s"
+  },
+  "negative_and_migration_checks": [
+    {
+      "case": "no surviving acknowledged JPEG",
+      "refused": true,
+      "response": "no verified original for confirmed image B/CAM01/RECOVERY/2"
+    },
+    {
+      "case": "headquarters-only decision absent from witness",
+      "refused": true,
+      "response": "incremental journal missing a committed event"
+    },
+    {
+      "case": "replication checkpoint lost or altered",
+      "refused": true,
+      "response": "replication checkpoint digest differs"
+    },
+    {
+      "case": "payload with incorrect digest",
+      "refused": true,
+      "response": "no verified original for confirmed image B/CAM01/RECOVERY/2"
+    },
+    {
+      "case": "old authority without a journal fails closed",
+      "refused": true,
+      "response": "legacy authority has no recovery journal; recover the current primary first"
+    },
+    {
+      "case": "old positive site cursor adopted after exact source ledger comparison",
+      "proof": {
+        "already_adopted": false,
+        "chain": "f5c0d125092850ffbf472ad17985baa758e1ab8bcb37fe1b98e202437ef0cce1",
+        "checkpoint": 3,
+        "confirmed_events": 3,
+        "site": "B"
+      }
+    },
+    {
+      "case": "verified migration preserves the legacy primary and stale backups",
+      "events": 7
+    }
+  ],
+  "rpo_committed_events": 0,
+  "rto_fault_to_same_endpoint_ret_and_image_s": 1.5159,
+  "fault_to_receipt_catchup_s": 1.7462,
+  "offline_execution_receipts_before": 1,
+  "hq_receipts_before_resync": 0,
+  "receipts_after_two_retries": 1,
+  "resumed_command": "C-AFTER",
+  "archive_filesystem_device": 15044929085871696842,
+  "witness_filesystem_device": 15044929085871696842,
+  "limits": "operator-triggered same-host recovery; requires intact authority, verified incremental decisions, and image bytes"
+}

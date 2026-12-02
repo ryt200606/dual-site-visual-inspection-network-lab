@@ -1,0 +1,54 @@
+{
+  "comparison": "frozen out-of-fold predictions versus source annotations; actual LAN/WAN/archive",
+  "pass": true,
+  "source_manifest_records": 399,
+  "archive": {
+    "total": 4,
+    "complete": 4,
+    "images": 2,
+    "image_bytes": 522076,
+    "hash_ok": 2
+  },
+  "cases": [
+    {
+      "id": "B/CAM01/V3OOFNetworkCheck/1",
+      "site": "B",
+      "source": "kos01/Part5",
+      "ground_truth": "NG",
+      "model": "OK",
+      "model_version": "tiny-unet-f2-53d7357d5f13",
+      "archived": "OK",
+      "pass": true
+    },
+    {
+      "id": "B/CAM01/V3OOFNetworkCheck/2",
+      "site": "B",
+      "source": "kos05/Part1",
+      "ground_truth": "OK",
+      "model": "NG",
+      "model_version": "tiny-unet-f2-53d7357d5f13",
+      "archived": "NG",
+      "pass": true
+    },
+    {
+      "id": "A/CAM01/V3OOFNetworkCheck/1",
+      "site": "A",
+      "source": "kos01/Part5",
+      "ground_truth": "NG",
+      "model": "OK",
+      "model_version": "tiny-unet-f2-53d7357d5f13",
+      "archived": "OK",
+      "pass": true
+    },
+    {
+      "id": "A/CAM01/V3OOFNetworkCheck/2",
+      "site": "A",
+      "source": "kos05/Part1",
+      "ground_truth": "OK",
+      "model": "NG",
+      "model_version": "tiny-unet-f2-53d7357d5f13",
+      "archived": "NG",
+      "pass": true
+    }
+  ]
+}

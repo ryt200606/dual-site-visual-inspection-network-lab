@@ -1,0 +1,485 @@
+{
+  "run_id": "MVQ3C",
+  "protocol_sha256": "adf401e769c591037cfae31c27db9898f421400680ed3771f9ae691b07b05b8f",
+  "groups": {
+    "design": {
+      "blocks": [
+        {
+          "seed": 201,
+          "chosen": "201/block-01",
+          "attempts": [
+            {
+              "folder": "201/block-01",
+              "power": {
+                "valid": true,
+                "samples": 326,
+                "max_gap_s": 1.0017962455749512
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-201-1-fifo",
+                  "seed": 201,
+                  "arm": "fifo",
+                  "started": 1796214207.519563,
+                  "pass": true,
+                  "input_hash": "d9f9996f296ca93ff3865bc283b324ab00cd4d80df39b92170a1cb38b4b55e9a",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 1.2375390529632568,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.554,
+                    "old_clear_s": 1.0364711284637451,
+                    "max_old_wait_s": 9.91116976737976,
+                    "total_drain_s": 0.153,
+                    "starting_backlog": 55,
+                    "single_b_arrivals_per_s": 5.619430594108531,
+                    "single_b_acks_per_s": 10.217146534742783,
+                    "returned_branch_p95_s": 1.0216,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214288.5088668
+                },
+                {
+                  "batch": "MVQ3C-201-1-keep",
+                  "seed": 201,
+                  "arm": "keep",
+                  "started": 1796214045.415127,
+                  "pass": true,
+                  "input_hash": "d9f9996f296ca93ff3865bc283b324ab00cd4d80df39b92170a1cb38b4b55e9a",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.5083191394805908,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.494,
+                    "old_clear_s": 12.289395332336426,
+                    "max_old_wait_s": 12.345497846603394,
+                    "total_drain_s": 0.181,
+                    "starting_backlog": 53,
+                    "single_b_arrivals_per_s": 5.544711464830186,
+                    "single_b_acks_per_s": 9.703245063452826,
+                    "returned_branch_p95_s": 0.2829,
+                    "old_pending_at_primary_return": 1,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214126.3298335
+                },
+                {
+                  "batch": "MVQ3C-201-1-micro",
+                  "seed": 201,
+                  "arm": "micro",
+                  "started": 1796214126.7398667,
+                  "pass": true,
+                  "input_hash": "d9f9996f296ca93ff3865bc283b324ab00cd4d80df39b92170a1cb38b4b55e9a",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.4934072494506836,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.534,
+                    "old_clear_s": 0.992572546005249,
+                    "max_old_wait_s": 8.91091799736023,
+                    "total_drain_s": 0.218,
+                    "starting_backlog": 49,
+                    "single_b_arrivals_per_s": 5.567552911268579,
+                    "single_b_acks_per_s": 9.279254852114299,
+                    "returned_branch_p95_s": 0.2881,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214207.2319963
+                },
+                {
+                  "batch": "MVQ3C-201-1-slo",
+                  "seed": 201,
+                  "arm": "slo",
+                  "started": 1796213965.0382023,
+                  "pass": true,
+                  "input_hash": "d9f9996f296ca93ff3865bc283b324ab00cd4d80df39b92170a1cb38b4b55e9a",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.5372822284698486,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.514,
+                    "old_clear_s": 1.071603775024414,
+                    "max_old_wait_s": 9.864848852157593,
+                    "total_drain_s": 0.203,
+                    "starting_backlog": 54,
+                    "single_b_arrivals_per_s": 5.520865247316829,
+                    "single_b_acks_per_s": 9.888116860865962,
+                    "returned_branch_p95_s": 0.29719999999999996,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214045.0181623
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 202,
+          "chosen": "202/block-01",
+          "attempts": [
+            {
+              "folder": "202/block-01",
+              "power": {
+                "valid": true,
+                "samples": 83,
+                "max_gap_s": 1.0005929470062256
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-202-1-slo",
+                  "seed": 202,
+                  "arm": "slo",
+                  "started": 1796214290.2014124,
+                  "pass": true,
+                  "input_hash": "06046e42b8edc2487c30603f7788d3a7f1e7d39a73d2e46e83fa04b488a275b0",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.5587189197540283,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.631,
+                    "old_clear_s": 0.9177265167236328,
+                    "max_old_wait_s": 9.929877996444702,
+                    "total_drain_s": 0.088,
+                    "starting_backlog": 55,
+                    "single_b_arrivals_per_s": 5.558590797239653,
+                    "single_b_acks_per_s": 10.106528722253914,
+                    "returned_branch_p95_s": 0.3172,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214371.0869546
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 203,
+          "chosen": "203/block-01",
+          "attempts": [
+            {
+              "folder": "203/block-01",
+              "power": {
+                "valid": true,
+                "samples": 81,
+                "max_gap_s": 1.0009534358978271
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-203-1-slo",
+                  "seed": 203,
+                  "arm": "slo",
+                  "started": 1796214372.966011,
+                  "pass": true,
+                  "input_hash": "3a57463ca891b5a744205e98204585dc665733b6a143e21d450eee89f5ee1977",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.5483739376068115,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.271,
+                    "old_clear_s": 0.26795125007629395,
+                    "max_old_wait_s": 3.5754144191741943,
+                    "total_drain_s": 0.115,
+                    "starting_backlog": 20,
+                    "single_b_arrivals_per_s": 5.482903894482396,
+                    "single_b_acks_per_s": 6.934260807727736,
+                    "returned_branch_p95_s": 0.4016,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214451.9421651
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 204,
+          "chosen": "204/block-01",
+          "attempts": [
+            {
+              "folder": "204/block-01",
+              "power": {
+                "valid": true,
+                "samples": 86,
+                "max_gap_s": 1.0010037422180176
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-204-1-slo",
+                  "seed": 204,
+                  "arm": "slo",
+                  "started": 1796214453.98804,
+                  "pass": true,
+                  "input_hash": "60ce29a0d031c64f150dede5b043a17abec3bb1e9ef3646d0942163e64d4e09d",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.5633018016815186,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.271,
+                    "old_clear_s": 1.3073444366455078,
+                    "max_old_wait_s": 8.932326316833496,
+                    "total_drain_s": 0.248,
+                    "starting_backlog": 48,
+                    "single_b_arrivals_per_s": 5.592940723330246,
+                    "single_b_acks_per_s": 9.193875161638761,
+                    "returned_branch_p95_s": 0.2978,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214537.7477922
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 205,
+          "chosen": "205/block-01",
+          "attempts": [
+            {
+              "folder": "205/block-01",
+              "power": {
+                "valid": true,
+                "samples": 328,
+                "max_gap_s": 1.026132345199585
+              },
+              "eligible": true,
+              "trials": [
+                {
+                  "batch": "MVQ3C-205-1-fifo",
+                  "seed": 205,
+                  "arm": "fifo",
+                  "started": 1796214539.89126,
+                  "pass": true,
+                  "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.598193883895874,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.053,
+                    "old_clear_s": 0.8711163997650146,
+                    "max_old_wait_s": 8.920864582061768,
+                    "total_drain_s": 0.141,
+                    "starting_backlog": 50,
+                    "single_b_arrivals_per_s": 5.547229426100429,
+                    "single_b_acks_per_s": 9.375599030028894,
+                    "returned_branch_p95_s": 0.3098,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214621.1531343
+                },
+                {
+                  "batch": "MVQ3C-205-1-keep",
+                  "seed": 205,
+                  "arm": "keep",
+                  "started": 1796214704.0439498,
+                  "pass": true,
+                  "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.77850341796875,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.252,
+                    "old_clear_s": 11.822079181671143,
+                    "max_old_wait_s": 11.972026109695435,
+                    "total_drain_s": 0.071,
+                    "starting_backlog": 54,
+                    "single_b_arrivals_per_s": 5.581379082926543,
+                    "single_b_acks_per_s": 9.99649985001769,
+                    "returned_branch_p95_s": 0.2712,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214784.4599836
+                },
+                {
+                  "batch": "MVQ3C-205-1-micro",
+                  "seed": 205,
+                  "arm": "micro",
+                  "started": 1796214621.5550425,
+                  "pass": true,
+                  "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.613142728805542,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 0.849,
+                    "old_clear_s": 0.8553893566131592,
+                    "max_old_wait_s": 10.08980107307434,
+                    "total_drain_s": 0.136,
+                    "starting_backlog": 56,
+                    "single_b_arrivals_per_s": 5.558203071094019,
+                    "single_b_acks_per_s": 10.105823765625491,
+                    "returned_branch_p95_s": 0.4176,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214703.6021945
+                },
+                {
+                  "batch": "MVQ3C-205-1-slo",
+                  "seed": 205,
+                  "arm": "slo",
+                  "started": 1796214784.8845654,
+                  "pass": true,
+                  "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+                  "records": 399,
+                  "hashes": 43,
+                  "metrics": {
+                    "branch_p95_s": 0.751807451248169,
+                    "late_pct": 0.0,
+                    "soft_image_mbps": 1.077,
+                    "old_clear_s": 1.0732333660125732,
+                    "max_old_wait_s": 10.123374462127686,
+                    "total_drain_s": 0.097,
+                    "starting_backlog": 56,
+                    "single_b_arrivals_per_s": 5.544988623345482,
+                    "single_b_acks_per_s": 10.165812476133382,
+                    "returned_branch_p95_s": 0.3082,
+                    "old_pending_at_primary_return": 0,
+                    "all_images_verified": true
+                  },
+                  "ended": 1796214865.5276513
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "arms": {
+        "keep": {
+          "seeds": [
+            201,
+            205
+          ],
+          "median": {
+            "branch_p95_s": 0.6434112787246704,
+            "late_pct": 0.0,
+            "soft_image_mbps": 1.373,
+            "old_clear_s": 12.055737257003784,
+            "max_old_wait_s": 12.158761978149414,
+            "total_drain_s": 0.126,
+            "starting_backlog": 53.5,
+            "single_b_arrivals_per_s": 5.563045273878364,
+            "single_b_acks_per_s": 9.849872456735259,
+            "returned_branch_p95_s": 0.27705,
+            "old_pending_at_primary_return": 0.5
+          }
+        },
+        "micro": {
+          "seeds": [
+            201,
+            205
+          ],
+          "median": {
+            "branch_p95_s": 0.5532749891281128,
+            "late_pct": 0.0,
+            "soft_image_mbps": 1.1915,
+            "old_clear_s": 0.9239809513092041,
+            "max_old_wait_s": 9.500359535217285,
+            "total_drain_s": 0.177,
+            "starting_backlog": 52.5,
+            "single_b_arrivals_per_s": 5.562877991181299,
+            "single_b_acks_per_s": 9.692539308869895,
+            "returned_branch_p95_s": 0.35285,
+            "old_pending_at_primary_return": 0.0
+          }
+        },
+        "fifo": {
+          "seeds": [
+            201,
+            205
+          ],
+          "median": {
+            "branch_p95_s": 0.9178664684295654,
+            "late_pct": 0.0,
+            "soft_image_mbps": 1.3035,
+            "old_clear_s": 0.9537937641143799,
+            "max_old_wait_s": 9.416017174720764,
+            "total_drain_s": 0.147,
+            "starting_backlog": 52.5,
+            "single_b_arrivals_per_s": 5.58333001010448,
+            "single_b_acks_per_s": 9.796372782385838,
+            "returned_branch_p95_s": 0.6657000000000001,
+            "old_pending_at_primary_return": 0.0
+          }
+        },
+        "slo": {
+          "seeds": [
+            201,
+            202,
+            203,
+            204,
+            205
+          ],
+          "median": {
+            "branch_p95_s": 0.5587189197540283,
+            "late_pct": 0.0,
+            "soft_image_mbps": 1.271,
+            "old_clear_s": 1.071603775024414,
+            "max_old_wait_s": 9.864848852157593,
+            "total_drain_s": 0.115,
+            "starting_backlog": 54,
+            "single_b_arrivals_per_s": 5.544988623345482,
+            "single_b_acks_per_s": 9.888116860865962,
+            "returned_branch_p95_s": 0.3082,
+            "old_pending_at_primary_return": 0
+          }
+        }
+      },
+      "all_blocks": true,
+      "targets_met": true
+    },
+    "holdout": {
+      "blocks": [
+        {
+          "seed": 301,
+          "chosen": null,
+          "attempts": []
+        },
+        {
+          "seed": 302,
+          "chosen": null,
+          "attempts": []
+        },
+        {
+          "seed": 303,
+          "chosen": null,
+          "attempts": []
+        },
+        {
+          "seed": 304,
+          "chosen": null,
+          "attempts": []
+        },
+        {
+          "seed": 305,
+          "chosen": null,
+          "attempts": []
+        }
+      ],
+      "arms": {},
+      "all_blocks": false,
+      "targets_met": false
+    }
+  }
+}

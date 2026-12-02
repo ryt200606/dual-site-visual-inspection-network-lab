@@ -1,0 +1,9 @@
+{
+  "mode": "isolated browser responses",
+  "checks": [
+    "dual outage paths remain visible",
+    "missing HQ counts explicitly unknown",
+    "read-only role has no write forms"
+  ],
+  "passed": true
+}

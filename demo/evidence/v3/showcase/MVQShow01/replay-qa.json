@@ -1,0 +1,76 @@
+{
+  "run_id": "MVQShow01",
+  "offline": true,
+  "frames": [
+    {
+      "width": 1280,
+      "stage": 1,
+      "title": "分部开始当班检验"
+    },
+    {
+      "width": 1280,
+      "stage": 2,
+      "title": "断网期间分部确认裂纹"
+    },
+    {
+      "width": 1280,
+      "stage": 3,
+      "title": "隔离批次出库被拒绝"
+    },
+    {
+      "width": 1280,
+      "stage": 4,
+      "title": "恢复后总部按键调回原图"
+    },
+    {
+      "width": 1280,
+      "stage": 5,
+      "title": "总部签发加抽单"
+    },
+    {
+      "width": 1280,
+      "stage": 6,
+      "title": "分部提交独立样本"
+    },
+    {
+      "width": 1280,
+      "stage": 7,
+      "title": "结案后从退货单反查"
+    },
+    {
+      "width": 390,
+      "stage": 1,
+      "title": "分部开始当班检验"
+    },
+    {
+      "width": 390,
+      "stage": 2,
+      "title": "断网期间分部确认裂纹"
+    },
+    {
+      "width": 390,
+      "stage": 3,
+      "title": "隔离批次出库被拒绝"
+    },
+    {
+      "width": 390,
+      "stage": 4,
+      "title": "恢复后总部按键调回原图"
+    },
+    {
+      "width": 390,
+      "stage": 5,
+      "title": "总部签发加抽单"
+    },
+    {
+      "width": 390,
+      "stage": 6,
+      "title": "分部提交独立样本"
+    },
+    {
+      "width": 390,
+      "stage": 7,
+      "title": "结案后从退货单反查"
+    }
+  ]
+}

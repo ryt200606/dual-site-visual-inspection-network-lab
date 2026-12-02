@@ -1,0 +1,8 @@
+20:07:11 启动样本批次 LegacySmokeV3
+{
+  "total": 32,
+  "complete": 32,
+  "images": 8,
+  "image_bytes": 3917232,
+  "hash_ok": 8
+}

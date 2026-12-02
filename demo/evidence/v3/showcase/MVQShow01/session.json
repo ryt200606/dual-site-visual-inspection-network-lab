@@ -1,0 +1,2096 @@
+{
+  "run_id": "MVQShow01",
+  "mode": "network",
+  "lot": "MVQShow01-LOT",
+  "supplier": "MVQShow01-SUP",
+  "started": "2026-12-02T12:11:46.933Z",
+  "selection": "A known out-of-fold TP and a distinct TN illustrate the workflow; see all 399 blind predictions for performance.",
+  "actions": [
+    {
+      "at": 1796213510313,
+      "action": "wan",
+      "which": "a",
+      "state": "down"
+    },
+    {
+      "at": 1796213510526,
+      "action": "wan",
+      "which": "b",
+      "state": "down"
+    },
+    {
+      "at": 1796213512783,
+      "station": "branch",
+      "action": "采集工件影像",
+      "id": "B/CAM01/MVQShow01-LOT/1",
+      "status": 200,
+      "response": {
+        "id": "B/CAM01/MVQShow01-LOT/1",
+        "latency_ms": 61.1555,
+        "lot": "MVQShow01-LOT",
+        "model_version": "tiny-unet-f3-2953eed2e3a5",
+        "predicted_bbox": [
+          154,
+          674,
+          500,
+          705
+        ],
+        "predicted_verdict": "NG",
+        "sample_for": null,
+        "score": 0.9999961853027344,
+        "site": "B",
+        "source_id": "kos37/Part0",
+        "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+        "source_verification": "catalog_sha256",
+        "supplier_lot": "MVQShow01-SUP"
+      }
+    },
+    {
+      "at": 1796213513584,
+      "station": "branch",
+      "action": "登记人工复核",
+      "id": "MVQShow01-REVIEW",
+      "status": 200,
+      "response": {
+        "id": "MVQShow01-REVIEW",
+        "lot": "MVQShow01-LOT",
+        "note": "现场复核见表面裂纹，登记本地隔离",
+        "record_id": "B/CAM01/MVQShow01-LOT/1",
+        "site": "B",
+        "verdict": "NG"
+      }
+    },
+    {
+      "at": 1796213516518,
+      "station": "branch",
+      "action": "尝试出库",
+      "id": "MVQShow01-BLOCKED",
+      "status": 409,
+      "response": {
+        "destination": "模拟出库口",
+        "id": "MVQShow01-BLOCKED",
+        "lot": "MVQShow01-LOT",
+        "site": "B",
+        "status": "blocked"
+      }
+    },
+    {
+      "at": 1796213519306,
+      "action": "wan",
+      "which": "b",
+      "state": "up"
+    },
+    {
+      "at": 1796213526994,
+      "station": "hq",
+      "action": "签发处置单",
+      "id": "MVQShow01-EXTRA",
+      "status": 200,
+      "response": {
+        "action": "sample",
+        "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+        "id": "MVQShow01-EXTRA",
+        "lot": "MVQShow01-LOT",
+        "note": "对同批另一独立工件视图加抽一次",
+        "site": "B",
+        "version": 1
+      }
+    },
+    {
+      "at": 1796213531008,
+      "station": "branch",
+      "action": "采集工件影像",
+      "id": "B/CAM02/MVQShow01-LOT/2",
+      "status": 200,
+      "response": {
+        "id": "B/CAM02/MVQShow01-LOT/2",
+        "latency_ms": 23.1874,
+        "lot": "MVQShow01-LOT",
+        "model_version": "tiny-unet-f3-2953eed2e3a5",
+        "predicted_bbox": null,
+        "predicted_verdict": "OK",
+        "sample_for": "MVQShow01-EXTRA",
+        "score": 0.9820777773857117,
+        "site": "B",
+        "source_id": "kos03/Part0",
+        "source_sha256": "2b2b220f17933bf13127d2850bbcaca04e9ad6b42ad623f63895982606a5ecb8",
+        "source_verification": "catalog_sha256",
+        "supplier_lot": "MVQShow01-SUP"
+      }
+    },
+    {
+      "at": 1796213531792,
+      "station": "branch",
+      "action": "登记人工复核",
+      "id": "MVQShow01-SAMPLEOK",
+      "status": 200,
+      "response": {
+        "id": "MVQShow01-SAMPLEOK",
+        "lot": "MVQShow01-LOT",
+        "note": "独立加抽样本复核通过",
+        "record_id": "B/CAM02/MVQShow01-LOT/2",
+        "site": "B",
+        "verdict": "OK"
+      }
+    },
+    {
+      "at": 1796213536948,
+      "station": "hq",
+      "action": "签发处置单",
+      "id": "MVQShow01-RELEASE",
+      "status": 200,
+      "response": {
+        "action": "release",
+        "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+        "id": "MVQShow01-RELEASE",
+        "lot": "MVQShow01-LOT",
+        "note": "已核实独立加抽图像和回执，授权放行",
+        "site": "B",
+        "version": 2
+      }
+    },
+    {
+      "at": 1796213538792,
+      "station": "branch",
+      "action": "尝试出库",
+      "id": "MVQShow01-SHIP",
+      "status": 201,
+      "response": {
+        "destination": "实验客户 A",
+        "id": "MVQShow01-SHIP",
+        "lot": "MVQShow01-LOT",
+        "site": "B",
+        "status": "shipped"
+      }
+    },
+    {
+      "at": 1796213540727,
+      "station": "hq",
+      "action": "登记退货",
+      "id": "MVQShow01-RETURN",
+      "status": 200,
+      "response": {
+        "id": "MVQShow01-RETURN",
+        "lot": "MVQShow01-LOT",
+        "note": "客户退货教学反查",
+        "shipment_id": "MVQShow01-SHIP",
+        "site": "B"
+      }
+    },
+    {
+      "at": 1796213545950,
+      "action": "wan",
+      "which": "a",
+      "state": "up"
+    },
+    {
+      "at": 1796213546207,
+      "action": "wan",
+      "which": "b",
+      "state": "up"
+    }
+  ],
+  "frames": [
+    {
+      "at": 1796213509216,
+      "station": "branch",
+      "title": "分部开始当班检验",
+      "explanation": "同一浏览器连续操作分部和总部工作站。此批次尚无记录。",
+      "image": "stage-01.png",
+      "state": {
+        "lots": [],
+        "inspections": [],
+        "commands": [],
+        "reviews": [],
+        "receipts": [],
+        "shipments": [],
+        "returns": [],
+        "events": []
+      },
+      "telemetry": {
+        "available": true,
+        "mtime": 1796213508.885806,
+        "state": {
+          "mode": "static",
+          "active_path": "a",
+          "preferred_path": "a",
+          "reason": "preferred_primary",
+          "business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "a",
+              "10.20.30.0/24": "a"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "a",
+              "10.10.50.12/32": "a",
+              "10.10.50.13/32": "a"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "a",
+              "10.20.20.12/32": "a",
+              "10.20.20.13/32": "a"
+            }
+          },
+          "bfd": {
+            "a": "up",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Established",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": null,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 16.5,
+              "loss_pct": 0,
+              "bfd": "up",
+              "bgp": "Established"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.4,
+              "loss_pct": 0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213508.8857145,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      }
+    },
+    {
+      "at": 1796213515403,
+      "station": "branch",
+      "title": "断网期间分部确认裂纹",
+      "explanation": "边缘 CPU 已读取原 JPEG。人工复核和批次隔离已写入分部，总部尚未取得这条记录。",
+      "image": "stage-02.png",
+      "state": {
+        "lots": [
+          {
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "lot": "MVQShow01-LOT",
+            "sample_command": null,
+            "sample_ok": false,
+            "site": "B",
+            "status": "held",
+            "supplier_lot": "MVQShow01-SUP",
+            "version": 0
+          }
+        ],
+        "inspections": [
+          {
+            "at": 1796213512.7640102,
+            "hq_confirmed": false,
+            "id": "B/CAM01/MVQShow01-LOT/1",
+            "image_archived": false,
+            "image_available": true,
+            "latency_ms": 61.1555,
+            "local_saved": true,
+            "lot": "MVQShow01-LOT",
+            "model_version": "tiny-unet-f3-2953eed2e3a5",
+            "predicted_bbox": [
+              154,
+              674,
+              500,
+              705
+            ],
+            "predicted_verdict": "NG",
+            "review_verdict": "NG",
+            "sample_for": null,
+            "score": 0.9999961853027344,
+            "site": "B",
+            "source_id": "kos37/Part0",
+            "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+            "source_verification": "catalog_sha256",
+            "supplier_lot": "MVQShow01-SUP"
+          }
+        ],
+        "commands": [],
+        "reviews": [
+          {
+            "at": 1796213513.5618844,
+            "id": "MVQShow01-REVIEW",
+            "lot": "MVQShow01-LOT",
+            "note": "现场复核见表面裂纹，登记本地隔离",
+            "record_id": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B",
+            "verdict": "NG"
+          }
+        ],
+        "receipts": [],
+        "shipments": [],
+        "returns": [],
+        "events": [
+          {
+            "at": 1796213512.7640102,
+            "detail": {
+              "id": "B/CAM01/MVQShow01-LOT/1",
+              "latency_ms": 61.1555,
+              "lot": "MVQShow01-LOT",
+              "model_version": "tiny-unet-f3-2953eed2e3a5",
+              "predicted_bbox": [
+                154,
+                674,
+                500,
+                705
+              ],
+              "predicted_verdict": "NG",
+              "sample_for": null,
+              "score": 0.9999961853027344,
+              "site": "B",
+              "source_id": "kos37/Part0",
+              "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+              "source_verification": "catalog_sha256",
+              "supplier_lot": "MVQShow01-SUP"
+            },
+            "id": "3f878aed80da0b43b687928a426ade8643772ad19a5608ae705c710c9fba3ce4",
+            "kind": "inspection",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B"
+          },
+          {
+            "at": 1796213513.5618844,
+            "detail": {
+              "id": "MVQShow01-REVIEW",
+              "lot": "MVQShow01-LOT",
+              "note": "现场复核见表面裂纹，登记本地隔离",
+              "record_id": "B/CAM01/MVQShow01-LOT/1",
+              "site": "B",
+              "verdict": "NG"
+            },
+            "id": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "kind": "review",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-REVIEW",
+            "site": "B"
+          }
+        ]
+      },
+      "telemetry": {
+        "available": true,
+        "mtime": 1796213515.25246,
+        "state": {
+          "mode": "static",
+          "active_path": null,
+          "preferred_path": "a",
+          "reason": "both_unavailable",
+          "business_paths": {
+            "metadata": "none",
+            "image": "none",
+            "query": "none"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": null
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": null,
+              "10.20.30.0/24": null
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": null,
+              "10.10.50.12/32": null,
+              "10.10.50.13/32": null
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": null,
+              "10.20.20.12/32": null,
+              "10.20.20.13/32": null
+            }
+          },
+          "bfd": {
+            "a": "down",
+            "b": "down"
+          },
+          "bgp": {
+            "a": "Connect",
+            "b": "Connect"
+          },
+          "error": null,
+          "metadata_recovered_at": null,
+          "metadata_fib_outage": true,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 0,
+              "rtt_ms": null,
+              "loss_pct": 100,
+              "bfd": "down",
+              "bgp": "Connect"
+            },
+            "b": {
+              "samples": 5,
+              "received": 0,
+              "rtt_ms": null,
+              "loss_pct": 100,
+              "bfd": "down",
+              "bgp": "Connect"
+            }
+          },
+          "updated_at": 1796213515.2522902,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      }
+    },
+    {
+      "at": 1796213518215,
+      "station": "branch",
+      "title": "隔离批次出库被拒绝",
+      "explanation": "岗位提交真实出库请求，服务返回 HTTP 409，拒绝事件已持久化。",
+      "image": "stage-03.png",
+      "state": {
+        "lots": [
+          {
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "lot": "MVQShow01-LOT",
+            "sample_command": null,
+            "sample_ok": false,
+            "site": "B",
+            "status": "held",
+            "supplier_lot": "MVQShow01-SUP",
+            "version": 0
+          }
+        ],
+        "inspections": [
+          {
+            "at": 1796213512.7640102,
+            "hq_confirmed": false,
+            "id": "B/CAM01/MVQShow01-LOT/1",
+            "image_archived": false,
+            "image_available": true,
+            "latency_ms": 61.1555,
+            "local_saved": true,
+            "lot": "MVQShow01-LOT",
+            "model_version": "tiny-unet-f3-2953eed2e3a5",
+            "predicted_bbox": [
+              154,
+              674,
+              500,
+              705
+            ],
+            "predicted_verdict": "NG",
+            "review_verdict": "NG",
+            "sample_for": null,
+            "score": 0.9999961853027344,
+            "site": "B",
+            "source_id": "kos37/Part0",
+            "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+            "source_verification": "catalog_sha256",
+            "supplier_lot": "MVQShow01-SUP"
+          }
+        ],
+        "commands": [],
+        "reviews": [
+          {
+            "at": 1796213513.5618844,
+            "id": "MVQShow01-REVIEW",
+            "lot": "MVQShow01-LOT",
+            "note": "现场复核见表面裂纹，登记本地隔离",
+            "record_id": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B",
+            "verdict": "NG"
+          }
+        ],
+        "receipts": [],
+        "shipments": [
+          {
+            "at": 1796213516.4771864,
+            "destination": "模拟出库口",
+            "id": "MVQShow01-BLOCKED",
+            "lot": "MVQShow01-LOT",
+            "site": "B",
+            "status": "blocked"
+          }
+        ],
+        "returns": [],
+        "events": [
+          {
+            "at": 1796213512.7640102,
+            "detail": {
+              "id": "B/CAM01/MVQShow01-LOT/1",
+              "latency_ms": 61.1555,
+              "lot": "MVQShow01-LOT",
+              "model_version": "tiny-unet-f3-2953eed2e3a5",
+              "predicted_bbox": [
+                154,
+                674,
+                500,
+                705
+              ],
+              "predicted_verdict": "NG",
+              "sample_for": null,
+              "score": 0.9999961853027344,
+              "site": "B",
+              "source_id": "kos37/Part0",
+              "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+              "source_verification": "catalog_sha256",
+              "supplier_lot": "MVQShow01-SUP"
+            },
+            "id": "3f878aed80da0b43b687928a426ade8643772ad19a5608ae705c710c9fba3ce4",
+            "kind": "inspection",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B"
+          },
+          {
+            "at": 1796213513.5618844,
+            "detail": {
+              "id": "MVQShow01-REVIEW",
+              "lot": "MVQShow01-LOT",
+              "note": "现场复核见表面裂纹，登记本地隔离",
+              "record_id": "B/CAM01/MVQShow01-LOT/1",
+              "site": "B",
+              "verdict": "NG"
+            },
+            "id": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "kind": "review",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-REVIEW",
+            "site": "B"
+          },
+          {
+            "at": 1796213516.4771864,
+            "detail": {
+              "destination": "模拟出库口",
+              "id": "MVQShow01-BLOCKED",
+              "lot": "MVQShow01-LOT",
+              "site": "B",
+              "status": "blocked"
+            },
+            "id": "456c3b3176b7b5156461ffc6f122608b872d40e5aa48e205fdbc04d6e9780ed9",
+            "kind": "shipment_blocked",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-BLOCKED",
+            "site": "B"
+          }
+        ]
+      },
+      "telemetry": {
+        "available": true,
+        "mtime": 1796213517.753679,
+        "state": {
+          "mode": "static",
+          "active_path": null,
+          "preferred_path": "a",
+          "reason": "both_unavailable",
+          "business_paths": {
+            "metadata": "none",
+            "image": "none",
+            "query": "none"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": null
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": null,
+              "10.20.30.0/24": null
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": null,
+              "10.10.50.12/32": null,
+              "10.10.50.13/32": null
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": null,
+              "10.20.20.12/32": null,
+              "10.20.20.13/32": null
+            }
+          },
+          "bfd": {
+            "a": "down",
+            "b": "down"
+          },
+          "bgp": {
+            "a": "Connect",
+            "b": "Connect"
+          },
+          "error": null,
+          "metadata_recovered_at": null,
+          "metadata_fib_outage": true,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 0,
+              "rtt_ms": null,
+              "loss_pct": 100,
+              "bfd": "down",
+              "bgp": "Connect"
+            },
+            "b": {
+              "samples": 5,
+              "received": 0,
+              "rtt_ms": null,
+              "loss_pct": 100,
+              "bfd": "down",
+              "bgp": "Connect"
+            }
+          },
+          "updated_at": 1796213517.7535565,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      }
+    },
+    {
+      "at": 1796213525737,
+      "station": "hq",
+      "title": "恢复后总部按键调回原图",
+      "explanation": "总部的记录与分部的工件键和原图摘要一致。",
+      "image": "stage-04.png",
+      "state": {
+        "lots": [
+          {
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "lot": "MVQShow01-LOT",
+            "sample_command": null,
+            "sample_ok": false,
+            "site": "B",
+            "status": "held",
+            "supplier_lot": "MVQShow01-SUP",
+            "version": 0
+          }
+        ],
+        "inspections": [
+          {
+            "at": 1796213512.7640102,
+            "hq_confirmed": true,
+            "id": "B/CAM01/MVQShow01-LOT/1",
+            "image_archived": true,
+            "image_available": true,
+            "latency_ms": 61.1555,
+            "local_saved": true,
+            "lot": "MVQShow01-LOT",
+            "model_version": "tiny-unet-f3-2953eed2e3a5",
+            "predicted_bbox": [
+              154,
+              674,
+              500,
+              705
+            ],
+            "predicted_verdict": "NG",
+            "review_verdict": "NG",
+            "sample_for": null,
+            "score": 0.9999961853027344,
+            "site": "B",
+            "source_id": "kos37/Part0",
+            "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+            "source_verification": "catalog_sha256",
+            "supplier_lot": "MVQShow01-SUP"
+          }
+        ],
+        "commands": [],
+        "reviews": [
+          {
+            "at": 1796213513.5618844,
+            "id": "MVQShow01-REVIEW",
+            "lot": "MVQShow01-LOT",
+            "note": "现场复核见表面裂纹，登记本地隔离",
+            "record_id": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B",
+            "verdict": "NG"
+          }
+        ],
+        "receipts": [],
+        "shipments": [
+          {
+            "at": 1796213516.4771864,
+            "destination": "模拟出库口",
+            "id": "MVQShow01-BLOCKED",
+            "lot": "MVQShow01-LOT",
+            "site": "B",
+            "status": "blocked"
+          }
+        ],
+        "returns": [],
+        "events": [
+          {
+            "at": 1796213512.7640102,
+            "detail": {
+              "id": "B/CAM01/MVQShow01-LOT/1",
+              "latency_ms": 61.1555,
+              "lot": "MVQShow01-LOT",
+              "model_version": "tiny-unet-f3-2953eed2e3a5",
+              "predicted_bbox": [
+                154,
+                674,
+                500,
+                705
+              ],
+              "predicted_verdict": "NG",
+              "sample_for": null,
+              "score": 0.9999961853027344,
+              "site": "B",
+              "source_id": "kos37/Part0",
+              "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+              "source_verification": "catalog_sha256",
+              "supplier_lot": "MVQShow01-SUP"
+            },
+            "id": "3f878aed80da0b43b687928a426ade8643772ad19a5608ae705c710c9fba3ce4",
+            "kind": "inspection",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B"
+          },
+          {
+            "at": 1796213513.5618844,
+            "detail": {
+              "id": "MVQShow01-REVIEW",
+              "lot": "MVQShow01-LOT",
+              "note": "现场复核见表面裂纹，登记本地隔离",
+              "record_id": "B/CAM01/MVQShow01-LOT/1",
+              "site": "B",
+              "verdict": "NG"
+            },
+            "id": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "kind": "review",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-REVIEW",
+            "site": "B"
+          },
+          {
+            "at": 1796213516.4771864,
+            "detail": {
+              "destination": "模拟出库口",
+              "id": "MVQShow01-BLOCKED",
+              "lot": "MVQShow01-LOT",
+              "site": "B",
+              "status": "blocked"
+            },
+            "id": "456c3b3176b7b5156461ffc6f122608b872d40e5aa48e205fdbc04d6e9780ed9",
+            "kind": "shipment_blocked",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-BLOCKED",
+            "site": "B"
+          },
+          {
+            "at": 1796213522.652409,
+            "detail": {
+              "id": "B/CAM01/MVQShow01-LOT/1",
+              "sha": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf"
+            },
+            "id": "fa9943ca83f9339dbe0edd11728248011525fc399773b20a5319e1252118ef42",
+            "kind": "blob_saved",
+            "lot": "MVQShow01-LOT",
+            "origin": "archive:B",
+            "ref": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B"
+          }
+        ]
+      },
+      "telemetry": {
+        "available": true,
+        "mtime": 1796213525.256112,
+        "state": {
+          "mode": "static",
+          "active_path": "b",
+          "preferred_path": "a",
+          "reason": "hard_failover",
+          "business_paths": {
+            "metadata": "b",
+            "image": "b",
+            "query": "b"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "b",
+              "10.20.30.0/24": "b"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "b",
+              "10.10.50.12/32": "b",
+              "10.10.50.13/32": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "b",
+              "10.20.20.12/32": "b",
+              "10.20.20.13/32": "b"
+            }
+          },
+          "bfd": {
+            "a": "down",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Connect",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 0,
+              "rtt_ms": null,
+              "loss_pct": 100,
+              "bfd": "down",
+              "bgp": "Connect"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213525.2559159,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      }
+    },
+    {
+      "at": 1796213529426,
+      "station": "hq",
+      "title": "总部签发加抽单",
+      "explanation": "加抽单带站点、批次、版本及指令号，分部主动拉取。",
+      "image": "stage-05.png",
+      "state": {
+        "lots": [
+          {
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "lot": "MVQShow01-LOT",
+            "sample_command": "MVQShow01-EXTRA",
+            "sample_ok": false,
+            "site": "B",
+            "status": "held",
+            "supplier_lot": "MVQShow01-SUP",
+            "version": 1
+          }
+        ],
+        "inspections": [
+          {
+            "at": 1796213512.7640102,
+            "hq_confirmed": true,
+            "id": "B/CAM01/MVQShow01-LOT/1",
+            "image_archived": true,
+            "image_available": true,
+            "latency_ms": 61.1555,
+            "local_saved": true,
+            "lot": "MVQShow01-LOT",
+            "model_version": "tiny-unet-f3-2953eed2e3a5",
+            "predicted_bbox": [
+              154,
+              674,
+              500,
+              705
+            ],
+            "predicted_verdict": "NG",
+            "review_verdict": "NG",
+            "sample_for": null,
+            "score": 0.9999961853027344,
+            "site": "B",
+            "source_id": "kos37/Part0",
+            "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+            "source_verification": "catalog_sha256",
+            "supplier_lot": "MVQShow01-SUP"
+          }
+        ],
+        "commands": [
+          {
+            "action": "sample",
+            "at": 1796213525.718955,
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-EXTRA",
+            "lot": "MVQShow01-LOT",
+            "note": "对同批另一独立工件视图加抽一次",
+            "site": "B",
+            "version": 1
+          }
+        ],
+        "reviews": [
+          {
+            "at": 1796213513.5618844,
+            "id": "MVQShow01-REVIEW",
+            "lot": "MVQShow01-LOT",
+            "note": "现场复核见表面裂纹，登记本地隔离",
+            "record_id": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B",
+            "verdict": "NG"
+          }
+        ],
+        "receipts": [
+          {
+            "action": "sample",
+            "at": 1796213528.0226235,
+            "command_id": "MVQShow01-EXTRA",
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-EXTRA:awaiting_sample",
+            "lot": "MVQShow01-LOT",
+            "record_id": null,
+            "site": "B",
+            "status": "awaiting_sample",
+            "version": 1
+          }
+        ],
+        "shipments": [
+          {
+            "at": 1796213516.4771864,
+            "destination": "模拟出库口",
+            "id": "MVQShow01-BLOCKED",
+            "lot": "MVQShow01-LOT",
+            "site": "B",
+            "status": "blocked"
+          }
+        ],
+        "returns": [],
+        "events": [
+          {
+            "at": 1796213512.7640102,
+            "detail": {
+              "id": "B/CAM01/MVQShow01-LOT/1",
+              "latency_ms": 61.1555,
+              "lot": "MVQShow01-LOT",
+              "model_version": "tiny-unet-f3-2953eed2e3a5",
+              "predicted_bbox": [
+                154,
+                674,
+                500,
+                705
+              ],
+              "predicted_verdict": "NG",
+              "sample_for": null,
+              "score": 0.9999961853027344,
+              "site": "B",
+              "source_id": "kos37/Part0",
+              "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+              "source_verification": "catalog_sha256",
+              "supplier_lot": "MVQShow01-SUP"
+            },
+            "id": "3f878aed80da0b43b687928a426ade8643772ad19a5608ae705c710c9fba3ce4",
+            "kind": "inspection",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B"
+          },
+          {
+            "at": 1796213513.5618844,
+            "detail": {
+              "id": "MVQShow01-REVIEW",
+              "lot": "MVQShow01-LOT",
+              "note": "现场复核见表面裂纹，登记本地隔离",
+              "record_id": "B/CAM01/MVQShow01-LOT/1",
+              "site": "B",
+              "verdict": "NG"
+            },
+            "id": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "kind": "review",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-REVIEW",
+            "site": "B"
+          },
+          {
+            "at": 1796213516.4771864,
+            "detail": {
+              "destination": "模拟出库口",
+              "id": "MVQShow01-BLOCKED",
+              "lot": "MVQShow01-LOT",
+              "site": "B",
+              "status": "blocked"
+            },
+            "id": "456c3b3176b7b5156461ffc6f122608b872d40e5aa48e205fdbc04d6e9780ed9",
+            "kind": "shipment_blocked",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-BLOCKED",
+            "site": "B"
+          },
+          {
+            "at": 1796213522.652409,
+            "detail": {
+              "id": "B/CAM01/MVQShow01-LOT/1",
+              "sha": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf"
+            },
+            "id": "fa9943ca83f9339dbe0edd11728248011525fc399773b20a5319e1252118ef42",
+            "kind": "blob_saved",
+            "lot": "MVQShow01-LOT",
+            "origin": "archive:B",
+            "ref": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B"
+          },
+          {
+            "at": 1796213525.718955,
+            "detail": {
+              "action": "sample",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-EXTRA",
+              "lot": "MVQShow01-LOT",
+              "note": "对同批另一独立工件视图加抽一次",
+              "site": "B",
+              "version": 1
+            },
+            "id": "1b90b109fb54f03efe70d3a3a2757a0ab31f3d62261ad51b64b72fa459869b16",
+            "kind": "command",
+            "lot": "MVQShow01-LOT",
+            "origin": "hq",
+            "ref": "MVQShow01-EXTRA",
+            "site": "B"
+          },
+          {
+            "at": 1796213528.0226235,
+            "detail": {
+              "action": "sample",
+              "command_id": "MVQShow01-EXTRA",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-EXTRA:awaiting_sample",
+              "lot": "MVQShow01-LOT",
+              "record_id": null,
+              "site": "B",
+              "status": "awaiting_sample",
+              "version": 1
+            },
+            "id": "3d10d5a874b8da0ec21c4fe5261cb346738f7efa1a669695887272357e2d494c",
+            "kind": "receipt",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-EXTRA:awaiting_sample",
+            "site": "B"
+          }
+        ]
+      },
+      "telemetry": {
+        "available": true,
+        "mtime": 1796213529.2554634,
+        "state": {
+          "mode": "static",
+          "active_path": "b",
+          "preferred_path": "a",
+          "reason": "hard_failover",
+          "business_paths": {
+            "metadata": "b",
+            "image": "b",
+            "query": "b"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "b",
+              "10.20.30.0/24": "b"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "b",
+              "10.10.50.12/32": "b",
+              "10.10.50.13/32": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "b",
+              "10.20.20.12/32": "b",
+              "10.20.20.13/32": "b"
+            }
+          },
+          "bfd": {
+            "a": "down",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Connect",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 0,
+              "rtt_ms": null,
+              "loss_pct": 100,
+              "bfd": "down",
+              "bgp": "Connect"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.5,
+              "loss_pct": 0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213529.2553482,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      }
+    },
+    {
+      "at": 1796213535436,
+      "station": "branch",
+      "title": "分部提交独立样本",
+      "explanation": "第二幅 JPEG 使用对应折外模型运行。加抽工单、样本和复核结果进入同一时间线。",
+      "image": "stage-06.png",
+      "state": {
+        "lots": [
+          {
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "lot": "MVQShow01-LOT",
+            "sample_command": "MVQShow01-EXTRA",
+            "sample_ok": true,
+            "site": "B",
+            "status": "held",
+            "supplier_lot": "MVQShow01-SUP",
+            "version": 1
+          }
+        ],
+        "inspections": [
+          {
+            "at": 1796213512.7640102,
+            "hq_confirmed": true,
+            "id": "B/CAM01/MVQShow01-LOT/1",
+            "image_archived": true,
+            "image_available": true,
+            "latency_ms": 61.1555,
+            "local_saved": true,
+            "lot": "MVQShow01-LOT",
+            "model_version": "tiny-unet-f3-2953eed2e3a5",
+            "predicted_bbox": [
+              154,
+              674,
+              500,
+              705
+            ],
+            "predicted_verdict": "NG",
+            "review_verdict": "NG",
+            "sample_for": null,
+            "score": 0.9999961853027344,
+            "site": "B",
+            "source_id": "kos37/Part0",
+            "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+            "source_verification": "catalog_sha256",
+            "supplier_lot": "MVQShow01-SUP"
+          },
+          {
+            "at": 1796213530.8479583,
+            "hq_confirmed": true,
+            "id": "B/CAM02/MVQShow01-LOT/2",
+            "image_archived": true,
+            "image_available": true,
+            "latency_ms": 23.1874,
+            "local_saved": true,
+            "lot": "MVQShow01-LOT",
+            "model_version": "tiny-unet-f3-2953eed2e3a5",
+            "predicted_bbox": null,
+            "predicted_verdict": "OK",
+            "review_verdict": "OK",
+            "sample_for": "MVQShow01-EXTRA",
+            "score": 0.9820777773857117,
+            "site": "B",
+            "source_id": "kos03/Part0",
+            "source_sha256": "2b2b220f17933bf13127d2850bbcaca04e9ad6b42ad623f63895982606a5ecb8",
+            "source_verification": "catalog_sha256",
+            "supplier_lot": "MVQShow01-SUP"
+          }
+        ],
+        "commands": [
+          {
+            "action": "sample",
+            "at": 1796213528.0225642,
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-EXTRA",
+            "lot": "MVQShow01-LOT",
+            "note": "对同批另一独立工件视图加抽一次",
+            "site": "B",
+            "version": 1
+          }
+        ],
+        "reviews": [
+          {
+            "at": 1796213513.5618844,
+            "id": "MVQShow01-REVIEW",
+            "lot": "MVQShow01-LOT",
+            "note": "现场复核见表面裂纹，登记本地隔离",
+            "record_id": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B",
+            "verdict": "NG"
+          },
+          {
+            "at": 1796213531.6380706,
+            "id": "MVQShow01-SAMPLEOK",
+            "lot": "MVQShow01-LOT",
+            "note": "独立加抽样本复核通过",
+            "record_id": "B/CAM02/MVQShow01-LOT/2",
+            "site": "B",
+            "verdict": "OK"
+          }
+        ],
+        "receipts": [
+          {
+            "action": "sample",
+            "at": 1796213528.0226235,
+            "command_id": "MVQShow01-EXTRA",
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-EXTRA:awaiting_sample",
+            "lot": "MVQShow01-LOT",
+            "record_id": null,
+            "site": "B",
+            "status": "awaiting_sample",
+            "version": 1
+          },
+          {
+            "action": "sample",
+            "at": 1796213531.6381984,
+            "command_id": "MVQShow01-EXTRA",
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-EXTRA:sample_ok",
+            "lot": "MVQShow01-LOT",
+            "record_id": "B/CAM02/MVQShow01-LOT/2",
+            "site": "B",
+            "status": "sample_ok",
+            "version": 1
+          }
+        ],
+        "shipments": [
+          {
+            "at": 1796213516.4771864,
+            "destination": "模拟出库口",
+            "id": "MVQShow01-BLOCKED",
+            "lot": "MVQShow01-LOT",
+            "site": "B",
+            "status": "blocked"
+          }
+        ],
+        "returns": [],
+        "events": [
+          {
+            "at": 1796213512.7640102,
+            "detail": {
+              "id": "B/CAM01/MVQShow01-LOT/1",
+              "latency_ms": 61.1555,
+              "lot": "MVQShow01-LOT",
+              "model_version": "tiny-unet-f3-2953eed2e3a5",
+              "predicted_bbox": [
+                154,
+                674,
+                500,
+                705
+              ],
+              "predicted_verdict": "NG",
+              "sample_for": null,
+              "score": 0.9999961853027344,
+              "site": "B",
+              "source_id": "kos37/Part0",
+              "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+              "source_verification": "catalog_sha256",
+              "supplier_lot": "MVQShow01-SUP"
+            },
+            "id": "3f878aed80da0b43b687928a426ade8643772ad19a5608ae705c710c9fba3ce4",
+            "kind": "inspection",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B"
+          },
+          {
+            "at": 1796213513.5618844,
+            "detail": {
+              "id": "MVQShow01-REVIEW",
+              "lot": "MVQShow01-LOT",
+              "note": "现场复核见表面裂纹，登记本地隔离",
+              "record_id": "B/CAM01/MVQShow01-LOT/1",
+              "site": "B",
+              "verdict": "NG"
+            },
+            "id": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "kind": "review",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-REVIEW",
+            "site": "B"
+          },
+          {
+            "at": 1796213516.4771864,
+            "detail": {
+              "destination": "模拟出库口",
+              "id": "MVQShow01-BLOCKED",
+              "lot": "MVQShow01-LOT",
+              "site": "B",
+              "status": "blocked"
+            },
+            "id": "456c3b3176b7b5156461ffc6f122608b872d40e5aa48e205fdbc04d6e9780ed9",
+            "kind": "shipment_blocked",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-BLOCKED",
+            "site": "B"
+          },
+          {
+            "at": 1796213528.0225642,
+            "detail": {
+              "action": "sample",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-EXTRA",
+              "lot": "MVQShow01-LOT",
+              "note": "对同批另一独立工件视图加抽一次",
+              "site": "B",
+              "version": 1
+            },
+            "id": "1b90b109fb54f03efe70d3a3a2757a0ab31f3d62261ad51b64b72fa459869b16",
+            "kind": "command",
+            "lot": "MVQShow01-LOT",
+            "origin": "hq",
+            "ref": "MVQShow01-EXTRA",
+            "site": "B"
+          },
+          {
+            "at": 1796213528.0226235,
+            "detail": {
+              "action": "sample",
+              "command_id": "MVQShow01-EXTRA",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-EXTRA:awaiting_sample",
+              "lot": "MVQShow01-LOT",
+              "record_id": null,
+              "site": "B",
+              "status": "awaiting_sample",
+              "version": 1
+            },
+            "id": "3d10d5a874b8da0ec21c4fe5261cb346738f7efa1a669695887272357e2d494c",
+            "kind": "receipt",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-EXTRA:awaiting_sample",
+            "site": "B"
+          },
+          {
+            "at": 1796213530.8479583,
+            "detail": {
+              "id": "B/CAM02/MVQShow01-LOT/2",
+              "latency_ms": 23.1874,
+              "lot": "MVQShow01-LOT",
+              "model_version": "tiny-unet-f3-2953eed2e3a5",
+              "predicted_bbox": null,
+              "predicted_verdict": "OK",
+              "sample_for": "MVQShow01-EXTRA",
+              "score": 0.9820777773857117,
+              "site": "B",
+              "source_id": "kos03/Part0",
+              "source_sha256": "2b2b220f17933bf13127d2850bbcaca04e9ad6b42ad623f63895982606a5ecb8",
+              "source_verification": "catalog_sha256",
+              "supplier_lot": "MVQShow01-SUP"
+            },
+            "id": "76de63709edebd263eee75d883fb175811cd2cf77ad7d8c4af7dd4fa6a7f2f1e",
+            "kind": "inspection",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "B/CAM02/MVQShow01-LOT/2",
+            "site": "B"
+          },
+          {
+            "at": 1796213531.6380706,
+            "detail": {
+              "id": "MVQShow01-SAMPLEOK",
+              "lot": "MVQShow01-LOT",
+              "note": "独立加抽样本复核通过",
+              "record_id": "B/CAM02/MVQShow01-LOT/2",
+              "site": "B",
+              "verdict": "OK"
+            },
+            "id": "f2107250e1d85bdaceef2cb9524be854cee78d720a40acd201530bf357699abd",
+            "kind": "review",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-SAMPLEOK",
+            "site": "B"
+          },
+          {
+            "at": 1796213531.6381984,
+            "detail": {
+              "action": "sample",
+              "command_id": "MVQShow01-EXTRA",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-EXTRA:sample_ok",
+              "lot": "MVQShow01-LOT",
+              "record_id": "B/CAM02/MVQShow01-LOT/2",
+              "site": "B",
+              "status": "sample_ok",
+              "version": 1
+            },
+            "id": "ea93e43f08f0510916f4cfb65c6008e7a76aa4d5f193a7296f63bb0573b3cf9c",
+            "kind": "receipt",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-EXTRA:sample_ok",
+            "site": "B"
+          }
+        ]
+      },
+      "telemetry": {
+        "available": true,
+        "mtime": 1796213535.2575405,
+        "state": {
+          "mode": "static",
+          "active_path": "b",
+          "preferred_path": "a",
+          "reason": "hard_failover",
+          "business_paths": {
+            "metadata": "b",
+            "image": "b",
+            "query": "b"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "b",
+              "10.20.30.0/24": "b"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "b",
+              "10.10.50.12/32": "b",
+              "10.10.50.13/32": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "b",
+              "10.20.20.12/32": "b",
+              "10.20.20.13/32": "b"
+            }
+          },
+          "bfd": {
+            "a": "down",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Connect",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 0,
+              "rtt_ms": null,
+              "loss_pct": 100,
+              "bfd": "down",
+              "bgp": "Connect"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 41,
+              "loss_pct": 0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213535.2574096,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      }
+    },
+    {
+      "at": 1796213542967,
+      "station": "hq",
+      "title": "结案后从退货单反查",
+      "explanation": "已登记的退货单可定位发货单、生产批、加抽回执和两幅原图。",
+      "image": "stage-07.png",
+      "state": {
+        "lots": [
+          {
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "lot": "MVQShow01-LOT",
+            "sample_command": null,
+            "sample_ok": false,
+            "site": "B",
+            "status": "open",
+            "supplier_lot": "MVQShow01-SUP",
+            "version": 2
+          }
+        ],
+        "inspections": [
+          {
+            "at": 1796213512.7640102,
+            "hq_confirmed": true,
+            "id": "B/CAM01/MVQShow01-LOT/1",
+            "image_archived": true,
+            "image_available": true,
+            "latency_ms": 61.1555,
+            "local_saved": true,
+            "lot": "MVQShow01-LOT",
+            "model_version": "tiny-unet-f3-2953eed2e3a5",
+            "predicted_bbox": [
+              154,
+              674,
+              500,
+              705
+            ],
+            "predicted_verdict": "NG",
+            "review_verdict": "NG",
+            "sample_for": null,
+            "score": 0.9999961853027344,
+            "site": "B",
+            "source_id": "kos37/Part0",
+            "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+            "source_verification": "catalog_sha256",
+            "supplier_lot": "MVQShow01-SUP"
+          },
+          {
+            "at": 1796213530.8479583,
+            "hq_confirmed": true,
+            "id": "B/CAM02/MVQShow01-LOT/2",
+            "image_archived": true,
+            "image_available": true,
+            "latency_ms": 23.1874,
+            "local_saved": true,
+            "lot": "MVQShow01-LOT",
+            "model_version": "tiny-unet-f3-2953eed2e3a5",
+            "predicted_bbox": null,
+            "predicted_verdict": "OK",
+            "review_verdict": "OK",
+            "sample_for": "MVQShow01-EXTRA",
+            "score": 0.9820777773857117,
+            "site": "B",
+            "source_id": "kos03/Part0",
+            "source_sha256": "2b2b220f17933bf13127d2850bbcaca04e9ad6b42ad623f63895982606a5ecb8",
+            "source_verification": "catalog_sha256",
+            "supplier_lot": "MVQShow01-SUP"
+          }
+        ],
+        "commands": [
+          {
+            "action": "sample",
+            "at": 1796213525.718955,
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-EXTRA",
+            "lot": "MVQShow01-LOT",
+            "note": "对同批另一独立工件视图加抽一次",
+            "site": "B",
+            "version": 1
+          },
+          {
+            "action": "release",
+            "at": 1796213535.6759276,
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-RELEASE",
+            "lot": "MVQShow01-LOT",
+            "note": "已核实独立加抽图像和回执，授权放行",
+            "site": "B",
+            "version": 2
+          }
+        ],
+        "reviews": [
+          {
+            "at": 1796213513.5618844,
+            "id": "MVQShow01-REVIEW",
+            "lot": "MVQShow01-LOT",
+            "note": "现场复核见表面裂纹，登记本地隔离",
+            "record_id": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B",
+            "verdict": "NG"
+          },
+          {
+            "at": 1796213531.6380706,
+            "id": "MVQShow01-SAMPLEOK",
+            "lot": "MVQShow01-LOT",
+            "note": "独立加抽样本复核通过",
+            "record_id": "B/CAM02/MVQShow01-LOT/2",
+            "site": "B",
+            "verdict": "OK"
+          }
+        ],
+        "receipts": [
+          {
+            "action": "sample",
+            "at": 1796213528.0226235,
+            "command_id": "MVQShow01-EXTRA",
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-EXTRA:awaiting_sample",
+            "lot": "MVQShow01-LOT",
+            "record_id": null,
+            "site": "B",
+            "status": "awaiting_sample",
+            "version": 1
+          },
+          {
+            "action": "sample",
+            "at": 1796213531.6381984,
+            "command_id": "MVQShow01-EXTRA",
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-EXTRA:sample_ok",
+            "lot": "MVQShow01-LOT",
+            "record_id": "B/CAM02/MVQShow01-LOT/2",
+            "site": "B",
+            "status": "sample_ok",
+            "version": 1
+          },
+          {
+            "action": "release",
+            "at": 1796213537.964347,
+            "command_id": "MVQShow01-RELEASE",
+            "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "id": "MVQShow01-RELEASE:applied",
+            "lot": "MVQShow01-LOT",
+            "record_id": null,
+            "site": "B",
+            "status": "applied",
+            "version": 2
+          }
+        ],
+        "shipments": [
+          {
+            "at": 1796213516.4771864,
+            "destination": "模拟出库口",
+            "id": "MVQShow01-BLOCKED",
+            "lot": "MVQShow01-LOT",
+            "site": "B",
+            "status": "blocked"
+          },
+          {
+            "at": 1796213538.7391608,
+            "destination": "实验客户 A",
+            "id": "MVQShow01-SHIP",
+            "lot": "MVQShow01-LOT",
+            "site": "B",
+            "status": "shipped"
+          }
+        ],
+        "returns": [
+          {
+            "at": 1796213539.44221,
+            "id": "MVQShow01-RETURN",
+            "lot": "MVQShow01-LOT",
+            "note": "客户退货教学反查",
+            "shipment_id": "MVQShow01-SHIP",
+            "site": "B"
+          }
+        ],
+        "events": [
+          {
+            "at": 1796213512.7640102,
+            "detail": {
+              "id": "B/CAM01/MVQShow01-LOT/1",
+              "latency_ms": 61.1555,
+              "lot": "MVQShow01-LOT",
+              "model_version": "tiny-unet-f3-2953eed2e3a5",
+              "predicted_bbox": [
+                154,
+                674,
+                500,
+                705
+              ],
+              "predicted_verdict": "NG",
+              "sample_for": null,
+              "score": 0.9999961853027344,
+              "site": "B",
+              "source_id": "kos37/Part0",
+              "source_sha256": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+              "source_verification": "catalog_sha256",
+              "supplier_lot": "MVQShow01-SUP"
+            },
+            "id": "3f878aed80da0b43b687928a426ade8643772ad19a5608ae705c710c9fba3ce4",
+            "kind": "inspection",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B"
+          },
+          {
+            "at": 1796213513.5618844,
+            "detail": {
+              "id": "MVQShow01-REVIEW",
+              "lot": "MVQShow01-LOT",
+              "note": "现场复核见表面裂纹，登记本地隔离",
+              "record_id": "B/CAM01/MVQShow01-LOT/1",
+              "site": "B",
+              "verdict": "NG"
+            },
+            "id": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+            "kind": "review",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-REVIEW",
+            "site": "B"
+          },
+          {
+            "at": 1796213516.4771864,
+            "detail": {
+              "destination": "模拟出库口",
+              "id": "MVQShow01-BLOCKED",
+              "lot": "MVQShow01-LOT",
+              "site": "B",
+              "status": "blocked"
+            },
+            "id": "456c3b3176b7b5156461ffc6f122608b872d40e5aa48e205fdbc04d6e9780ed9",
+            "kind": "shipment_blocked",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-BLOCKED",
+            "site": "B"
+          },
+          {
+            "at": 1796213522.652409,
+            "detail": {
+              "id": "B/CAM01/MVQShow01-LOT/1",
+              "sha": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf"
+            },
+            "id": "fa9943ca83f9339dbe0edd11728248011525fc399773b20a5319e1252118ef42",
+            "kind": "blob_saved",
+            "lot": "MVQShow01-LOT",
+            "origin": "archive:B",
+            "ref": "B/CAM01/MVQShow01-LOT/1",
+            "site": "B"
+          },
+          {
+            "at": 1796213525.718955,
+            "detail": {
+              "action": "sample",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-EXTRA",
+              "lot": "MVQShow01-LOT",
+              "note": "对同批另一独立工件视图加抽一次",
+              "site": "B",
+              "version": 1
+            },
+            "id": "1b90b109fb54f03efe70d3a3a2757a0ab31f3d62261ad51b64b72fa459869b16",
+            "kind": "command",
+            "lot": "MVQShow01-LOT",
+            "origin": "hq",
+            "ref": "MVQShow01-EXTRA",
+            "site": "B"
+          },
+          {
+            "at": 1796213528.0226235,
+            "detail": {
+              "action": "sample",
+              "command_id": "MVQShow01-EXTRA",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-EXTRA:awaiting_sample",
+              "lot": "MVQShow01-LOT",
+              "record_id": null,
+              "site": "B",
+              "status": "awaiting_sample",
+              "version": 1
+            },
+            "id": "3d10d5a874b8da0ec21c4fe5261cb346738f7efa1a669695887272357e2d494c",
+            "kind": "receipt",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-EXTRA:awaiting_sample",
+            "site": "B"
+          },
+          {
+            "at": 1796213530.8479583,
+            "detail": {
+              "id": "B/CAM02/MVQShow01-LOT/2",
+              "latency_ms": 23.1874,
+              "lot": "MVQShow01-LOT",
+              "model_version": "tiny-unet-f3-2953eed2e3a5",
+              "predicted_bbox": null,
+              "predicted_verdict": "OK",
+              "sample_for": "MVQShow01-EXTRA",
+              "score": 0.9820777773857117,
+              "site": "B",
+              "source_id": "kos03/Part0",
+              "source_sha256": "2b2b220f17933bf13127d2850bbcaca04e9ad6b42ad623f63895982606a5ecb8",
+              "source_verification": "catalog_sha256",
+              "supplier_lot": "MVQShow01-SUP"
+            },
+            "id": "76de63709edebd263eee75d883fb175811cd2cf77ad7d8c4af7dd4fa6a7f2f1e",
+            "kind": "inspection",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "B/CAM02/MVQShow01-LOT/2",
+            "site": "B"
+          },
+          {
+            "at": 1796213530.9941945,
+            "detail": {
+              "id": "B/CAM02/MVQShow01-LOT/2",
+              "sha": "2b2b220f17933bf13127d2850bbcaca04e9ad6b42ad623f63895982606a5ecb8"
+            },
+            "id": "29b47db8140ec66adcac4a14319c276979235ff84a575540e6377b2fcf987b8e",
+            "kind": "blob_saved",
+            "lot": "MVQShow01-LOT",
+            "origin": "archive:B",
+            "ref": "B/CAM02/MVQShow01-LOT/2",
+            "site": "B"
+          },
+          {
+            "at": 1796213531.6380706,
+            "detail": {
+              "id": "MVQShow01-SAMPLEOK",
+              "lot": "MVQShow01-LOT",
+              "note": "独立加抽样本复核通过",
+              "record_id": "B/CAM02/MVQShow01-LOT/2",
+              "site": "B",
+              "verdict": "OK"
+            },
+            "id": "f2107250e1d85bdaceef2cb9524be854cee78d720a40acd201530bf357699abd",
+            "kind": "review",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-SAMPLEOK",
+            "site": "B"
+          },
+          {
+            "at": 1796213531.6381984,
+            "detail": {
+              "action": "sample",
+              "command_id": "MVQShow01-EXTRA",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-EXTRA:sample_ok",
+              "lot": "MVQShow01-LOT",
+              "record_id": "B/CAM02/MVQShow01-LOT/2",
+              "site": "B",
+              "status": "sample_ok",
+              "version": 1
+            },
+            "id": "ea93e43f08f0510916f4cfb65c6008e7a76aa4d5f193a7296f63bb0573b3cf9c",
+            "kind": "receipt",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-EXTRA:sample_ok",
+            "site": "B"
+          },
+          {
+            "at": 1796213535.6759276,
+            "detail": {
+              "action": "release",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-RELEASE",
+              "lot": "MVQShow01-LOT",
+              "note": "已核实独立加抽图像和回执，授权放行",
+              "site": "B",
+              "version": 2
+            },
+            "id": "7902f8f837ee87f656044dd6641ae066ecc5053dceb53a609af1b188bc539b75",
+            "kind": "command",
+            "lot": "MVQShow01-LOT",
+            "origin": "hq",
+            "ref": "MVQShow01-RELEASE",
+            "site": "B"
+          },
+          {
+            "at": 1796213537.964347,
+            "detail": {
+              "action": "release",
+              "command_id": "MVQShow01-RELEASE",
+              "hazard": "1be9330cadac2d886d052536a12a97cf2c243725f28978cfefa7ad11b38c2b87",
+              "id": "MVQShow01-RELEASE:applied",
+              "lot": "MVQShow01-LOT",
+              "record_id": null,
+              "site": "B",
+              "status": "applied",
+              "version": 2
+            },
+            "id": "19ff9e4a3878523290226602e293a5322fc2463c189207568eebf38b8113b4b9",
+            "kind": "receipt",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-RELEASE:applied",
+            "site": "B"
+          },
+          {
+            "at": 1796213538.7391608,
+            "detail": {
+              "destination": "实验客户 A",
+              "id": "MVQShow01-SHIP",
+              "lot": "MVQShow01-LOT",
+              "site": "B",
+              "status": "shipped"
+            },
+            "id": "49c49498b0b9d3e45cd13b17ba430776ceb528a306b18f7f6638bd9f83419401",
+            "kind": "shipped",
+            "lot": "MVQShow01-LOT",
+            "origin": "edge:B",
+            "ref": "MVQShow01-SHIP",
+            "site": "B"
+          },
+          {
+            "at": 1796213539.44221,
+            "detail": {
+              "id": "MVQShow01-RETURN",
+              "lot": "MVQShow01-LOT",
+              "note": "客户退货教学反查",
+              "shipment_id": "MVQShow01-SHIP",
+              "site": "B"
+            },
+            "id": "2e284ba5811a9e3050ad6d31b680d3285421770e32b93b6aa5b137da397fe3b8",
+            "kind": "return",
+            "lot": "MVQShow01-LOT",
+            "origin": "hq",
+            "ref": "MVQShow01-RETURN",
+            "site": "B"
+          }
+        ]
+      },
+      "telemetry": {
+        "available": true,
+        "mtime": 1796213542.777423,
+        "state": {
+          "mode": "static",
+          "active_path": "b",
+          "preferred_path": "a",
+          "reason": "hard_failover",
+          "business_paths": {
+            "metadata": "b",
+            "image": "b",
+            "query": "b"
+          },
+          "preferred_business_paths": {
+            "metadata": "a",
+            "image": "a",
+            "query": "a"
+          },
+          "fib": {
+            "mvq-br": {
+              "10.10.50.0/24": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.0/24": "b",
+              "10.20.30.0/24": "b"
+            }
+          },
+          "service_fib": {
+            "mvq-br": {
+              "10.10.50.11/32": "b",
+              "10.10.50.12/32": "b",
+              "10.10.50.13/32": "b"
+            },
+            "mvq-hq": {
+              "10.20.20.11/32": "b",
+              "10.20.20.12/32": "b",
+              "10.20.20.13/32": "b"
+            }
+          },
+          "bfd": {
+            "a": "down",
+            "b": "up"
+          },
+          "bgp": {
+            "a": "Connect",
+            "b": "Established"
+          },
+          "error": null,
+          "metadata_recovered_at": 1796213522.2547162,
+          "metadata_fib_outage": false,
+          "paths": {
+            "a": {
+              "samples": 5,
+              "received": 0,
+              "rtt_ms": null,
+              "loss_pct": 100,
+              "bfd": "down",
+              "bgp": "Connect"
+            },
+            "b": {
+              "samples": 5,
+              "received": 5,
+              "rtt_ms": 40.6,
+              "loss_pct": 0,
+              "bfd": "up",
+              "bgp": "Established"
+            }
+          },
+          "updated_at": 1796213542.7772226,
+          "last_switch_at": null,
+          "bad_cycles": 0,
+          "business_observation": {},
+          "business_bad_cycles": 0
+        }
+      }
+    }
+  ],
+  "checks": {
+    "live_cpu": true,
+    "offline_local_only": true,
+    "shipment_blocked": true,
+    "independent_sample": true,
+    "release_receipt": true,
+    "return_trace": true
+  },
+  "completed": "2026-12-02T12:12:25.703Z"
+}

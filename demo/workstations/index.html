@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双基地质检工作站</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><div class="brand"><i></i><b>双基地质检</b></div><span id="station"></span><span class="right" id="source"></span></header>
+<main><div class="heading"><div><p id="run"></p><h1 id="title">质检工作站</h1></div><button id="refresh">刷新数据</button></div><output id="notice" role="status" aria-live="polite"></output>
+<div id="kpis"></div>
+<section id="net" hidden><h2>出口与隧道</h2><div id="paths"></div></section>
+<div id="desk" class="layout"><section class="ledger"><h2>批次检验记录</h2><label>生产批次<select id="lots"></select></label><div id="records"></div><h2>工件影像</h2><div id="imagebox"><canvas id="photo"></canvas><p id="empty">选取已保存的记录，可在此查看原图与预测区域。</p></div><div id="imagedetail"></div><p id="masknote" class="muted"></p></section>
+<section class="workflow"><h2>岗位操作</h2><div id="actions"></div><h2>处置与回执</h2><div id="commands"></div></section></div>
+<section><h2>业务追溯</h2><form id="traceform" class="inline"><label>记录、批次、发货或退货编号<input id="query" placeholder="输入实际登记的编号" required></label><button>查询</button></form><div id="trace"></div></section>
+<section><h2>最近事件</h2><div id="events"></div></section></main></body></html>

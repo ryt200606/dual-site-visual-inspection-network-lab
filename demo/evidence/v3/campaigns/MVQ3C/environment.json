@@ -1,0 +1,57 @@
+{
+  "source": {
+    "industrial_workload.py": "a116e763636619d668cb8f5377216dc22e19f308fd0c2404f879acc6dd758750",
+    "verify_split.py": "97524d19bd50d5f4a8973a2d5a915dbf9bc64f53b43daf7ef349c7f64d0385e6",
+    "quality.py": "f36c5963363cda89e0375b4ecf95a0cbd7091a35f6b91d441705465340b5da2d",
+    "wan_policy.py": "926cad4555f6c355d7c0a77c6f75d2722e19f6a7c521028e7a1951e7709a7c13",
+    "network.sh": "1c8ec07a774dcc46f3acaa4da12ad8e86a1a300d0c1bce0e6391a4075b21be78",
+    "trials_v3/protocol.json": "adf401e769c591037cfae31c27db9898f421400680ed3771f9ae691b07b05b8f",
+    "trials_v3/campaign.py": "36cdd210ee44f88018af262167489232afa034e1ccfed0250de84040745076b7"
+  },
+  "kernel": "Linux course-host 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "packages": "frr\t8.4.4-1.1ubuntu6.8\niproute2\t6.1.0-1ubuntu6.4\nnftables\t1.0.9-1ubuntu0.1\nqemu-system-x86\t1:8.2.2+ds-0ubuntu1.18\nwireguard-tools\t1.0.20210914-1ubuntu4\n",
+  "dataset": "4d6e218e8dbfba22f796fc4c175bfe94f9a7f3a6adec99b93794f1155e0a3a3d",
+  "ingress": {
+    "schema_sha256": "98cb546659c83638dd5a12059cd2990562ea45c2df3177c392fb30cc01ccb269",
+    "records_schema": [
+      [
+        "index",
+        "by_batch",
+        "CREATE INDEX by_batch ON records(batch, id)"
+      ],
+      [
+        "index",
+        "pending_images_by_time",
+        "CREATE INDEX pending_images_by_time ON records(created,LENGTH(image))\n                WHERE sha IS NOT NULL AND image_ack IS NULL"
+      ],
+      [
+        "index",
+        "pending_metadata_by_time",
+        "CREATE INDEX pending_metadata_by_time ON records(created,id)\n                WHERE metadata_ack IS NULL"
+      ],
+      [
+        "index",
+        "queue_order",
+        "CREATE INDEX queue_order ON records(metadata_ack, image_ack, created)"
+      ],
+      [
+        "table",
+        "records",
+        "CREATE TABLE records (\n            id TEXT PRIMARY KEY, batch TEXT NOT NULL, metadata TEXT NOT NULL,\n            image BLOB, sha TEXT, created REAL NOT NULL,\n            metadata_ack REAL, image_ack REAL, attempts INTEGER NOT NULL DEFAULT 0\n        )"
+      ]
+    ],
+    "pending_bytes_plan": [
+      [
+        4,
+        0,
+        0,
+        "SCAN records USING INDEX pending_images_by_time"
+      ]
+    ],
+    "source_slots": {
+      "normal": 16,
+      "stress": 32
+    },
+    "warm_up": "both BFD sessions up; paired service FIBs on A; empty edge outbox; image budget settled at 8 Mb/s; 2.6 s quiet period; both QA readers complete HTTPS before first scheduled frame"
+  }
+}

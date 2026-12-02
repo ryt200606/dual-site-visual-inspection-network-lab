@@ -1,0 +1,25 @@
+{
+  "batch": "MVQ3C-205-1-fifo",
+  "seed": 205,
+  "arm": "fifo",
+  "started": 1796214539.89126,
+  "pass": true,
+  "input_hash": "4e0306f0d44e262e00a32376508a3cd15b0a8484855d8cd987fdd8bbeb4eb6a8",
+  "records": 399,
+  "hashes": 43,
+  "metrics": {
+    "branch_p95_s": 0.598193883895874,
+    "late_pct": 0.0,
+    "soft_image_mbps": 1.053,
+    "old_clear_s": 0.8711163997650146,
+    "max_old_wait_s": 8.920864582061768,
+    "total_drain_s": 0.141,
+    "starting_backlog": 50,
+    "single_b_arrivals_per_s": 5.547229426100429,
+    "single_b_acks_per_s": 9.375599030028894,
+    "returned_branch_p95_s": 0.3098,
+    "old_pending_at_primary_return": 0,
+    "all_images_verified": true
+  },
+  "ended": 1796214621.1531343
+}

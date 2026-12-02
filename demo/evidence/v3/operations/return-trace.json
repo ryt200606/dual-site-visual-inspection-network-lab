@@ -1,0 +1,984 @@
+{
+  "commands": [
+    {
+      "action": "hold",
+      "at": 1796213761.4368024,
+      "hazard": "ba1f31964f2eadc74caaca72e4e8e2d155330e84870e0b7089751542d39283bd",
+      "id": "hold-while-image-busy",
+      "lot": "LOT-B",
+      "note": "quality disposition",
+      "site": "B",
+      "version": 1
+    },
+    {
+      "action": "sample",
+      "at": 1796213762.3058295,
+      "hazard": "00b0dd28c3c391099af7d98c720555b38477143449286bedb557f4cf349e7dde",
+      "id": "sample-B",
+      "lot": "LOT-B",
+      "note": "quality disposition",
+      "site": "B",
+      "version": 2
+    },
+    {
+      "action": "release",
+      "at": 1796213764.0288827,
+      "hazard": "00b0dd28c3c391099af7d98c720555b38477143449286bedb557f4cf349e7dde",
+      "id": "release-stale",
+      "lot": "LOT-B",
+      "note": "quality disposition",
+      "site": "B",
+      "version": 3
+    },
+    {
+      "action": "maintain",
+      "at": 1796213764.5597532,
+      "hazard": "b195fd63cb6a57910f13d54db88f8d186d47ba91fd3a94b203c40f50f06acbca",
+      "id": "maintain-B",
+      "lot": "LOT-B",
+      "note": "quality disposition",
+      "site": "B",
+      "version": 4
+    },
+    {
+      "action": "sample",
+      "at": 1796213764.7316852,
+      "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+      "id": "sample-B2",
+      "lot": "LOT-B",
+      "note": "quality disposition",
+      "site": "B",
+      "version": 5
+    },
+    {
+      "action": "release",
+      "at": 1796213765.1682615,
+      "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+      "id": "release-B",
+      "lot": "LOT-B",
+      "note": "quality disposition",
+      "site": "B",
+      "version": 6
+    }
+  ],
+  "events": [
+    {
+      "at": 1796213758.806925,
+      "detail": {
+        "id": "A/CAM01/OPS/1",
+        "latency_ms": 120.0149,
+        "lot": "LOT-A",
+        "model_version": "tiny-unet-f2-53d7357d5f13",
+        "predicted_bbox": null,
+        "predicted_verdict": "OK",
+        "sample_for": null,
+        "score": 0.995573103427887,
+        "site": "A",
+        "source_id": "kos01/Part0",
+        "source_sha256": "c56bc31a04a9479afc0b043449a10121eddbe4944185ee771467d6d491543fbd",
+        "source_verification": "catalog_sha256",
+        "supplier_lot": "SUP-EXERCISE-1"
+      },
+      "id": "fd75d7bb18ca1d2368782dbae1b5946bec40f4cbcd900bd7cc0169e69afd65a2",
+      "kind": "inspection",
+      "lot": "LOT-A",
+      "origin": "edge:A",
+      "ref": "A/CAM01/OPS/1",
+      "site": "A"
+    },
+    {
+      "at": 1796213759.9977782,
+      "detail": {
+        "destination": "Customer A",
+        "id": "ship-A",
+        "lot": "LOT-A",
+        "site": "A",
+        "status": "shipped"
+      },
+      "id": "910496abac3aa045adaa87ccedb79f691731648bdc399afbb077bc938c7c0d05",
+      "kind": "shipped",
+      "lot": "LOT-A",
+      "origin": "edge:A",
+      "ref": "ship-A",
+      "site": "A"
+    },
+    {
+      "at": 1796213760.6970503,
+      "detail": {
+        "id": "A/CAM01/OPS/1",
+        "sha": "c56bc31a04a9479afc0b043449a10121eddbe4944185ee771467d6d491543fbd"
+      },
+      "id": "9aed091e6b1261e0177ac1131001f66f1102d4ece23f3d0a082fbaf13386dba8",
+      "kind": "blob_saved",
+      "lot": "LOT-A",
+      "origin": "archive:A",
+      "ref": "A/CAM01/OPS/1",
+      "site": "A"
+    },
+    {
+      "at": 1796213759.6526475,
+      "detail": {
+        "id": "B/CAM01/OPS/1",
+        "latency_ms": 108.1617,
+        "lot": "LOT-B",
+        "model_version": "tiny-unet-f3-2953eed2e3a5",
+        "predicted_bbox": [
+          124,
+          76,
+          500,
+          827
+        ],
+        "predicted_verdict": "NG",
+        "sample_for": null,
+        "score": 0.9974971413612366,
+        "site": "B",
+        "source_id": "kos03/Part2",
+        "source_sha256": "cd5b7c060a957d6f8e9a3816a3d8acf901cfee49aa4d11e86df9b419f79a6132",
+        "source_verification": "catalog_sha256",
+        "supplier_lot": "SUP-EXERCISE-1"
+      },
+      "id": "ba1f31964f2eadc74caaca72e4e8e2d155330e84870e0b7089751542d39283bd",
+      "kind": "inspection",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "B/CAM01/OPS/1",
+      "site": "B"
+    },
+    {
+      "at": 1796213759.6943827,
+      "detail": {
+        "id": "review-B",
+        "lot": "LOT-B",
+        "note": "record reviewed",
+        "record_id": "B/CAM01/OPS/1",
+        "site": "B",
+        "verdict": "OK"
+      },
+      "id": "0d5cdad1af500ab33d3b6e9f4da8cfa5115aed012a9a440e2b37749a66ee84bf",
+      "kind": "review",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "review-B",
+      "site": "B"
+    },
+    {
+      "at": 1796213759.9438431,
+      "detail": {
+        "destination": "dock",
+        "id": "blocked-B",
+        "lot": "LOT-B",
+        "site": "B",
+        "status": "blocked"
+      },
+      "id": "5febd864ddfc8b9c429685d696674d3ecf031eb33f7691d8cbe952ca91f12dab",
+      "kind": "shipment_blocked",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "blocked-B",
+      "site": "B"
+    },
+    {
+      "at": 1796213761.4368024,
+      "detail": {
+        "action": "hold",
+        "hazard": "ba1f31964f2eadc74caaca72e4e8e2d155330e84870e0b7089751542d39283bd",
+        "id": "hold-while-image-busy",
+        "lot": "LOT-B",
+        "note": "quality disposition",
+        "site": "B",
+        "version": 1
+      },
+      "id": "c85c27055565387bea8231673e2fbfa88c324927491fb31a88ac2016b6fe62e8",
+      "kind": "command",
+      "lot": "LOT-B",
+      "origin": "hq",
+      "ref": "hold-while-image-busy",
+      "site": "B"
+    },
+    {
+      "at": 1796213761.5790265,
+      "detail": {
+        "action": "hold",
+        "command_id": "hold-while-image-busy",
+        "hazard": "ba1f31964f2eadc74caaca72e4e8e2d155330e84870e0b7089751542d39283bd",
+        "id": "hold-while-image-busy:applied",
+        "lot": "LOT-B",
+        "record_id": null,
+        "site": "B",
+        "status": "applied",
+        "version": 1
+      },
+      "id": "00b0dd28c3c391099af7d98c720555b38477143449286bedb557f4cf349e7dde",
+      "kind": "receipt",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "hold-while-image-busy:applied",
+      "site": "B"
+    },
+    {
+      "at": 1796213762.042148,
+      "detail": {
+        "id": "B/CAM01/OPS/1",
+        "sha": "cd5b7c060a957d6f8e9a3816a3d8acf901cfee49aa4d11e86df9b419f79a6132"
+      },
+      "id": "85938ff99f39c14c1922d8f69e6613ae8e43496a3df40ccae98ae9dd29d28968",
+      "kind": "blob_saved",
+      "lot": "LOT-B",
+      "origin": "archive:B",
+      "ref": "B/CAM01/OPS/1",
+      "site": "B"
+    },
+    {
+      "at": 1796213762.3058295,
+      "detail": {
+        "action": "sample",
+        "hazard": "00b0dd28c3c391099af7d98c720555b38477143449286bedb557f4cf349e7dde",
+        "id": "sample-B",
+        "lot": "LOT-B",
+        "note": "quality disposition",
+        "site": "B",
+        "version": 2
+      },
+      "id": "13846b693688f415e9e10d87fe7362e597e3172dee5a03542807ad0bf5a28232",
+      "kind": "command",
+      "lot": "LOT-B",
+      "origin": "hq",
+      "ref": "sample-B",
+      "site": "B"
+    },
+    {
+      "at": 1796213762.3759413,
+      "detail": {
+        "action": "sample",
+        "command_id": "sample-B",
+        "hazard": "00b0dd28c3c391099af7d98c720555b38477143449286bedb557f4cf349e7dde",
+        "id": "sample-B:awaiting_sample",
+        "lot": "LOT-B",
+        "record_id": null,
+        "site": "B",
+        "status": "awaiting_sample",
+        "version": 2
+      },
+      "id": "b1eb0af28e986456ae4f322ce8a7b9961e098d9ba58f238eaf42ed241637519d",
+      "kind": "receipt",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "sample-B:awaiting_sample",
+      "site": "B"
+    },
+    {
+      "at": 1796213763.7208467,
+      "detail": {
+        "id": "B/CAM01/OPS/2",
+        "latency_ms": 30.959,
+        "lot": "LOT-B",
+        "model_version": "tiny-unet-f2-53d7357d5f13",
+        "predicted_bbox": null,
+        "predicted_verdict": "OK",
+        "sample_for": "sample-B",
+        "score": 0.9995742440223694,
+        "site": "B",
+        "source_id": "kos01/Part1",
+        "source_sha256": "7790fd2f4c2c215ba90b4b6b1f5dff599facc83e5b66f2d8044b22c79ef8c648",
+        "source_verification": "catalog_sha256",
+        "supplier_lot": "SUP-EXERCISE-1"
+      },
+      "id": "c9d2d68c1956107182a321b6ace0a740658fb91b45317d356ab325a169b26235",
+      "kind": "inspection",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "B/CAM01/OPS/2",
+      "site": "B"
+    },
+    {
+      "at": 1796213763.7577634,
+      "detail": {
+        "id": "review-extra-1",
+        "lot": "LOT-B",
+        "note": "record reviewed",
+        "record_id": "B/CAM01/OPS/2",
+        "site": "B",
+        "verdict": "OK"
+      },
+      "id": "6a095bb4123bbb0c075f8f527da9b649de90384688f8cce47b644ab38659b52d",
+      "kind": "review",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "review-extra-1",
+      "site": "B"
+    },
+    {
+      "at": 1796213763.7579489,
+      "detail": {
+        "action": "sample",
+        "command_id": "sample-B",
+        "hazard": "00b0dd28c3c391099af7d98c720555b38477143449286bedb557f4cf349e7dde",
+        "id": "sample-B:sample_ok",
+        "lot": "LOT-B",
+        "record_id": "B/CAM01/OPS/2",
+        "site": "B",
+        "status": "sample_ok",
+        "version": 2
+      },
+      "id": "166ecd30c68b3d7a015b224081271c663efa8fe79e20b23c0d3869280f3feda0",
+      "kind": "receipt",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "sample-B:sample_ok",
+      "site": "B"
+    },
+    {
+      "at": 1796213763.9146066,
+      "detail": {
+        "id": "B/CAM01/OPS/2",
+        "sha": "7790fd2f4c2c215ba90b4b6b1f5dff599facc83e5b66f2d8044b22c79ef8c648"
+      },
+      "id": "b3facc878df9a6caf84e4905cda401d90c47e61fa4fc9e921399b88b343f1800",
+      "kind": "blob_saved",
+      "lot": "LOT-B",
+      "origin": "archive:B",
+      "ref": "B/CAM01/OPS/2",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.0288827,
+      "detail": {
+        "action": "release",
+        "hazard": "00b0dd28c3c391099af7d98c720555b38477143449286bedb557f4cf349e7dde",
+        "id": "release-stale",
+        "lot": "LOT-B",
+        "note": "quality disposition",
+        "site": "B",
+        "version": 3
+      },
+      "id": "72682ed43491e8afa042e99558e5d7c5be8a34ac08ffcec4b9ccd81f1b87fe6b",
+      "kind": "command",
+      "lot": "LOT-B",
+      "origin": "hq",
+      "ref": "release-stale",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.1795397,
+      "detail": {
+        "id": "B/CAM01/OPS/3",
+        "latency_ms": 43.7742,
+        "lot": "LOT-B",
+        "model_version": "tiny-unet-f2-53d7357d5f13",
+        "predicted_bbox": [
+          2,
+          27,
+          500,
+          1238
+        ],
+        "predicted_verdict": "NG",
+        "sample_for": null,
+        "score": 0.9999669790267944,
+        "site": "B",
+        "source_id": "kos04/Part3",
+        "source_sha256": "408247d27ddc44b7d520171ac469ffd491baa733e8709977e01cf39337d9c4c8",
+        "source_verification": "catalog_sha256",
+        "supplier_lot": "SUP-EXERCISE-1"
+      },
+      "id": "713d6b7ac78301c15a32e386780278bb9767ca54d9e9f95cfb21406c80520979",
+      "kind": "inspection",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "B/CAM01/OPS/3",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.2352834,
+      "detail": {
+        "id": "review-confirmed-NG",
+        "lot": "LOT-B",
+        "note": "record reviewed",
+        "record_id": "B/CAM01/OPS/3",
+        "site": "B",
+        "verdict": "NG"
+      },
+      "id": "b195fd63cb6a57910f13d54db88f8d186d47ba91fd3a94b203c40f50f06acbca",
+      "kind": "review",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "review-confirmed-NG",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.2907553,
+      "detail": {
+        "action": "release",
+        "command_id": "release-stale",
+        "hazard": "b195fd63cb6a57910f13d54db88f8d186d47ba91fd3a94b203c40f50f06acbca",
+        "id": "release-stale:rejected_stale",
+        "lot": "LOT-B",
+        "record_id": null,
+        "site": "B",
+        "status": "rejected_stale",
+        "version": 3
+      },
+      "id": "9887dd897cf0d0e779bbf7b272bfec56fbfb2a72f28b943c7a93a81403bb7eff",
+      "kind": "receipt",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "release-stale:rejected_stale",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.4496098,
+      "detail": {
+        "id": "B/CAM01/OPS/3",
+        "sha": "408247d27ddc44b7d520171ac469ffd491baa733e8709977e01cf39337d9c4c8"
+      },
+      "id": "3f304de83c985696af5ca138a47b2f8bc37a9a9e64e68217e82ae06f9af456ec",
+      "kind": "blob_saved",
+      "lot": "LOT-B",
+      "origin": "archive:B",
+      "ref": "B/CAM01/OPS/3",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.5597532,
+      "detail": {
+        "action": "maintain",
+        "hazard": "b195fd63cb6a57910f13d54db88f8d186d47ba91fd3a94b203c40f50f06acbca",
+        "id": "maintain-B",
+        "lot": "LOT-B",
+        "note": "quality disposition",
+        "site": "B",
+        "version": 4
+      },
+      "id": "c34534ecc9a062f13716d9c2ce56e74619839fa4197f122689c1bf3643e724e4",
+      "kind": "command",
+      "lot": "LOT-B",
+      "origin": "hq",
+      "ref": "maintain-B",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.6200442,
+      "detail": {
+        "action": "maintain",
+        "command_id": "maintain-B",
+        "hazard": "b195fd63cb6a57910f13d54db88f8d186d47ba91fd3a94b203c40f50f06acbca",
+        "id": "maintain-B:applied",
+        "lot": "LOT-B",
+        "record_id": null,
+        "site": "B",
+        "status": "applied",
+        "version": 4
+      },
+      "id": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+      "kind": "receipt",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "maintain-B:applied",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.7316852,
+      "detail": {
+        "action": "sample",
+        "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+        "id": "sample-B2",
+        "lot": "LOT-B",
+        "note": "quality disposition",
+        "site": "B",
+        "version": 5
+      },
+      "id": "43b030b68af36a4af84ae9e1c7f25702a9e6d3acf958141f7c377d59b921d523",
+      "kind": "command",
+      "lot": "LOT-B",
+      "origin": "hq",
+      "ref": "sample-B2",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.7810836,
+      "detail": {
+        "action": "sample",
+        "command_id": "sample-B2",
+        "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+        "id": "sample-B2:awaiting_sample",
+        "lot": "LOT-B",
+        "record_id": null,
+        "site": "B",
+        "status": "awaiting_sample",
+        "version": 5
+      },
+      "id": "0af9fe45c6da08a2541e0dc475468c27b1a9e572ee6e61128633d1151b12a1c0",
+      "kind": "receipt",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "sample-B2:awaiting_sample",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.9118464,
+      "detail": {
+        "id": "B/CAM01/OPS/4",
+        "latency_ms": 13.1858,
+        "lot": "LOT-B",
+        "model_version": "tiny-unet-f2-53d7357d5f13",
+        "predicted_bbox": null,
+        "predicted_verdict": "OK",
+        "sample_for": "sample-B2",
+        "score": 0.9994127750396729,
+        "site": "B",
+        "source_id": "kos01/Part2",
+        "source_sha256": "2123d9b79fab20bc35a3c1a70ffcf7e8835e86498e4d08b24f22f8b50071190a",
+        "source_verification": "catalog_sha256",
+        "supplier_lot": "SUP-EXERCISE-1"
+      },
+      "id": "5597e550a6fc3cef4dfb4f549c0f9074d44f74032ea0907bcf665abd125e1a8f",
+      "kind": "inspection",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "B/CAM01/OPS/4",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.937942,
+      "detail": {
+        "id": "review-extra-2",
+        "lot": "LOT-B",
+        "note": "record reviewed",
+        "record_id": "B/CAM01/OPS/4",
+        "site": "B",
+        "verdict": "OK"
+      },
+      "id": "cb4f74e9b687896431cb0a537acca5e5195d5f37dfc20f9e1928c9a0137e96f5",
+      "kind": "review",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "review-extra-2",
+      "site": "B"
+    },
+    {
+      "at": 1796213764.9381378,
+      "detail": {
+        "action": "sample",
+        "command_id": "sample-B2",
+        "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+        "id": "sample-B2:sample_ok",
+        "lot": "LOT-B",
+        "record_id": "B/CAM01/OPS/4",
+        "site": "B",
+        "status": "sample_ok",
+        "version": 5
+      },
+      "id": "0371ce6d1e8ef1d3f3176452846135b1aaba082a02e63babf6ccbc1d37f9eb3b",
+      "kind": "receipt",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "sample-B2:sample_ok",
+      "site": "B"
+    },
+    {
+      "at": 1796213765.109007,
+      "detail": {
+        "id": "B/CAM01/OPS/4",
+        "sha": "2123d9b79fab20bc35a3c1a70ffcf7e8835e86498e4d08b24f22f8b50071190a"
+      },
+      "id": "73928dd6e4b1ccc2804d480b699ee15824e34b88b0d49c9959966f57cf8ab35e",
+      "kind": "blob_saved",
+      "lot": "LOT-B",
+      "origin": "archive:B",
+      "ref": "B/CAM01/OPS/4",
+      "site": "B"
+    },
+    {
+      "at": 1796213765.1682615,
+      "detail": {
+        "action": "release",
+        "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+        "id": "release-B",
+        "lot": "LOT-B",
+        "note": "quality disposition",
+        "site": "B",
+        "version": 6
+      },
+      "id": "e772cd315fd64ad5f93d898066b2918b89be1a08226afeab0acf82d51669ab44",
+      "kind": "command",
+      "lot": "LOT-B",
+      "origin": "hq",
+      "ref": "release-B",
+      "site": "B"
+    },
+    {
+      "at": 1796213765.2194238,
+      "detail": {
+        "action": "release",
+        "command_id": "release-B",
+        "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+        "id": "release-B:applied",
+        "lot": "LOT-B",
+        "record_id": null,
+        "site": "B",
+        "status": "applied",
+        "version": 6
+      },
+      "id": "b94dadbc3de0b2da4a4384503896bfc43311c5764447a22f1158ac0665e8402e",
+      "kind": "receipt",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "release-B:applied",
+      "site": "B"
+    },
+    {
+      "at": 1796213765.3887591,
+      "detail": {
+        "destination": "Customer B",
+        "id": "ship-B",
+        "lot": "LOT-B",
+        "site": "B",
+        "status": "shipped"
+      },
+      "id": "b93d94682b41124010da99729ae91c5913c90461aed397e89aa36740484aa028",
+      "kind": "shipped",
+      "lot": "LOT-B",
+      "origin": "edge:B",
+      "ref": "ship-B",
+      "site": "B"
+    },
+    {
+      "at": 1796213766.2202804,
+      "detail": {
+        "id": "return-B",
+        "lot": "LOT-B",
+        "note": "customer quality review",
+        "shipment_id": "ship-B",
+        "site": "B"
+      },
+      "id": "d209e12b519b1fe752024f491369db9cba58be6e0a4bbe6b38a9c9ff8bc2902c",
+      "kind": "return",
+      "lot": "LOT-B",
+      "origin": "hq",
+      "ref": "return-B",
+      "site": "B"
+    }
+  ],
+  "inspections": [
+    {
+      "at": 1796213758.806925,
+      "hq_confirmed": true,
+      "id": "A/CAM01/OPS/1",
+      "image_archived": true,
+      "image_available": true,
+      "latency_ms": 120.0149,
+      "local_saved": true,
+      "lot": "LOT-A",
+      "model_version": "tiny-unet-f2-53d7357d5f13",
+      "predicted_bbox": null,
+      "predicted_verdict": "OK",
+      "review_verdict": null,
+      "sample_for": null,
+      "score": 0.995573103427887,
+      "site": "A",
+      "source_id": "kos01/Part0",
+      "source_sha256": "c56bc31a04a9479afc0b043449a10121eddbe4944185ee771467d6d491543fbd",
+      "source_verification": "catalog_sha256",
+      "supplier_lot": "SUP-EXERCISE-1"
+    },
+    {
+      "at": 1796213759.6526475,
+      "hq_confirmed": true,
+      "id": "B/CAM01/OPS/1",
+      "image_archived": true,
+      "image_available": true,
+      "latency_ms": 108.1617,
+      "local_saved": true,
+      "lot": "LOT-B",
+      "model_version": "tiny-unet-f3-2953eed2e3a5",
+      "predicted_bbox": [
+        124,
+        76,
+        500,
+        827
+      ],
+      "predicted_verdict": "NG",
+      "review_verdict": "OK",
+      "sample_for": null,
+      "score": 0.9974971413612366,
+      "site": "B",
+      "source_id": "kos03/Part2",
+      "source_sha256": "cd5b7c060a957d6f8e9a3816a3d8acf901cfee49aa4d11e86df9b419f79a6132",
+      "source_verification": "catalog_sha256",
+      "supplier_lot": "SUP-EXERCISE-1"
+    },
+    {
+      "at": 1796213763.7208467,
+      "hq_confirmed": true,
+      "id": "B/CAM01/OPS/2",
+      "image_archived": true,
+      "image_available": true,
+      "latency_ms": 30.959,
+      "local_saved": true,
+      "lot": "LOT-B",
+      "model_version": "tiny-unet-f2-53d7357d5f13",
+      "predicted_bbox": null,
+      "predicted_verdict": "OK",
+      "review_verdict": "OK",
+      "sample_for": "sample-B",
+      "score": 0.9995742440223694,
+      "site": "B",
+      "source_id": "kos01/Part1",
+      "source_sha256": "7790fd2f4c2c215ba90b4b6b1f5dff599facc83e5b66f2d8044b22c79ef8c648",
+      "source_verification": "catalog_sha256",
+      "supplier_lot": "SUP-EXERCISE-1"
+    },
+    {
+      "at": 1796213764.1795397,
+      "hq_confirmed": true,
+      "id": "B/CAM01/OPS/3",
+      "image_archived": true,
+      "image_available": true,
+      "latency_ms": 43.7742,
+      "local_saved": true,
+      "lot": "LOT-B",
+      "model_version": "tiny-unet-f2-53d7357d5f13",
+      "predicted_bbox": [
+        2,
+        27,
+        500,
+        1238
+      ],
+      "predicted_verdict": "NG",
+      "review_verdict": "NG",
+      "sample_for": null,
+      "score": 0.9999669790267944,
+      "site": "B",
+      "source_id": "kos04/Part3",
+      "source_sha256": "408247d27ddc44b7d520171ac469ffd491baa733e8709977e01cf39337d9c4c8",
+      "source_verification": "catalog_sha256",
+      "supplier_lot": "SUP-EXERCISE-1"
+    },
+    {
+      "at": 1796213764.9118464,
+      "hq_confirmed": true,
+      "id": "B/CAM01/OPS/4",
+      "image_archived": true,
+      "image_available": true,
+      "latency_ms": 13.1858,
+      "local_saved": true,
+      "lot": "LOT-B",
+      "model_version": "tiny-unet-f2-53d7357d5f13",
+      "predicted_bbox": null,
+      "predicted_verdict": "OK",
+      "review_verdict": "OK",
+      "sample_for": "sample-B2",
+      "score": 0.9994127750396729,
+      "site": "B",
+      "source_id": "kos01/Part2",
+      "source_sha256": "2123d9b79fab20bc35a3c1a70ffcf7e8835e86498e4d08b24f22f8b50071190a",
+      "source_verification": "catalog_sha256",
+      "supplier_lot": "SUP-EXERCISE-1"
+    }
+  ],
+  "key": "return-B",
+  "lots": [
+    {
+      "hazard": null,
+      "lot": "LOT-A",
+      "sample_command": null,
+      "sample_ok": false,
+      "site": "A",
+      "status": "open",
+      "supplier_lot": "SUP-EXERCISE-1",
+      "version": 0
+    },
+    {
+      "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+      "lot": "LOT-B",
+      "sample_command": null,
+      "sample_ok": false,
+      "site": "B",
+      "status": "open",
+      "supplier_lot": "SUP-EXERCISE-1",
+      "version": 6
+    }
+  ],
+  "receipts": [
+    {
+      "action": "hold",
+      "at": 1796213761.5790265,
+      "command_id": "hold-while-image-busy",
+      "hazard": "ba1f31964f2eadc74caaca72e4e8e2d155330e84870e0b7089751542d39283bd",
+      "id": "hold-while-image-busy:applied",
+      "lot": "LOT-B",
+      "record_id": null,
+      "site": "B",
+      "status": "applied",
+      "version": 1
+    },
+    {
+      "action": "sample",
+      "at": 1796213762.3759413,
+      "command_id": "sample-B",
+      "hazard": "00b0dd28c3c391099af7d98c720555b38477143449286bedb557f4cf349e7dde",
+      "id": "sample-B:awaiting_sample",
+      "lot": "LOT-B",
+      "record_id": null,
+      "site": "B",
+      "status": "awaiting_sample",
+      "version": 2
+    },
+    {
+      "action": "sample",
+      "at": 1796213763.7579489,
+      "command_id": "sample-B",
+      "hazard": "00b0dd28c3c391099af7d98c720555b38477143449286bedb557f4cf349e7dde",
+      "id": "sample-B:sample_ok",
+      "lot": "LOT-B",
+      "record_id": "B/CAM01/OPS/2",
+      "site": "B",
+      "status": "sample_ok",
+      "version": 2
+    },
+    {
+      "action": "release",
+      "at": 1796213764.2907553,
+      "command_id": "release-stale",
+      "hazard": "b195fd63cb6a57910f13d54db88f8d186d47ba91fd3a94b203c40f50f06acbca",
+      "id": "release-stale:rejected_stale",
+      "lot": "LOT-B",
+      "record_id": null,
+      "site": "B",
+      "status": "rejected_stale",
+      "version": 3
+    },
+    {
+      "action": "maintain",
+      "at": 1796213764.6200442,
+      "command_id": "maintain-B",
+      "hazard": "b195fd63cb6a57910f13d54db88f8d186d47ba91fd3a94b203c40f50f06acbca",
+      "id": "maintain-B:applied",
+      "lot": "LOT-B",
+      "record_id": null,
+      "site": "B",
+      "status": "applied",
+      "version": 4
+    },
+    {
+      "action": "sample",
+      "at": 1796213764.7810836,
+      "command_id": "sample-B2",
+      "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+      "id": "sample-B2:awaiting_sample",
+      "lot": "LOT-B",
+      "record_id": null,
+      "site": "B",
+      "status": "awaiting_sample",
+      "version": 5
+    },
+    {
+      "action": "sample",
+      "at": 1796213764.9381378,
+      "command_id": "sample-B2",
+      "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+      "id": "sample-B2:sample_ok",
+      "lot": "LOT-B",
+      "record_id": "B/CAM01/OPS/4",
+      "site": "B",
+      "status": "sample_ok",
+      "version": 5
+    },
+    {
+      "action": "release",
+      "at": 1796213765.2194238,
+      "command_id": "release-B",
+      "hazard": "d59b75504b2d93d939554fc7b134eb045ce354620484a1eb1e6c542333343d8f",
+      "id": "release-B:applied",
+      "lot": "LOT-B",
+      "record_id": null,
+      "site": "B",
+      "status": "applied",
+      "version": 6
+    }
+  ],
+  "related_supplier_lots": [
+    "SUP-EXERCISE-1"
+  ],
+  "returns": [
+    {
+      "at": 1796213766.2202804,
+      "id": "return-B",
+      "lot": "LOT-B",
+      "note": "customer quality review",
+      "shipment_id": "ship-B",
+      "site": "B"
+    }
+  ],
+  "reviews": [
+    {
+      "at": 1796213759.6943827,
+      "id": "review-B",
+      "lot": "LOT-B",
+      "note": "record reviewed",
+      "record_id": "B/CAM01/OPS/1",
+      "site": "B",
+      "verdict": "OK"
+    },
+    {
+      "at": 1796213763.7577634,
+      "id": "review-extra-1",
+      "lot": "LOT-B",
+      "note": "record reviewed",
+      "record_id": "B/CAM01/OPS/2",
+      "site": "B",
+      "verdict": "OK"
+    },
+    {
+      "at": 1796213764.2352834,
+      "id": "review-confirmed-NG",
+      "lot": "LOT-B",
+      "note": "record reviewed",
+      "record_id": "B/CAM01/OPS/3",
+      "site": "B",
+      "verdict": "NG"
+    },
+    {
+      "at": 1796213764.937942,
+      "id": "review-extra-2",
+      "lot": "LOT-B",
+      "note": "record reviewed",
+      "record_id": "B/CAM01/OPS/4",
+      "site": "B",
+      "verdict": "OK"
+    }
+  ],
+  "role": null,
+  "root_lots": [
+    {
+      "lot": "LOT-B",
+      "site": "B"
+    }
+  ],
+  "shipments": [
+    {
+      "at": 1796213759.9977782,
+      "destination": "Customer A",
+      "id": "ship-A",
+      "lot": "LOT-A",
+      "site": "A",
+      "status": "shipped"
+    },
+    {
+      "at": 1796213759.9438431,
+      "destination": "dock",
+      "id": "blocked-B",
+      "lot": "LOT-B",
+      "site": "B",
+      "status": "blocked"
+    },
+    {
+      "at": 1796213765.3887591,
+      "destination": "Customer B",
+      "id": "ship-B",
+      "lot": "LOT-B",
+      "site": "B",
+      "status": "shipped"
+    }
+  ],
+  "site": null
+}
