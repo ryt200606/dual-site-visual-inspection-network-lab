@@ -11,7 +11,7 @@ B 厂的检查记录 `B/CAM01/MVQShow01-LOT/1` 来自换向器图像 `kos37/Part
 | 总部工单与边缘回执 | [HTTPS 接口、控制与图像同步](operations/service.py) · [工单签发与执行](operations/actions.py) | `sync_control()` 同步事件、指令和回执，`sync_images()` 另行确认原图。总部用 `issue()` 签发指令，边缘用 `apply_command()` 核对当前风险。相同指令重试复用既有结果，同键改内容返回冲突。 |
 | 发货与退货 | [发货、退货登记和追溯](operations/actions.py) | 成功发货后，`return_shipment()` 将退货单关联到已发货记录。`trace()` 给出直接关联的生产批，再按供应批找出两厂可能受影响的其他生产批。 |
 
-**独立加抽通过后，批次仍处于隔离。** 边缘收到加抽单先回 `awaiting_sample`。另一条检查须绑定该工单，沿用同一 JPEG 会返回 409。操作员复核通过且风险记录仍匹配，才产生 `sample_ok`。总部随后签发放行，边缘再次核对，执行后返回 `applied`，此时批次才恢复为 `open`。若分部离线期间又发现缺陷，边缘会返回 `rejected_stale`，继续拦截出库。[状态计算](operations/store.py) · [实际回执与退货反查](evidence/v3/operations/return-trace.json)
+**独立加抽通过后，批次仍处于隔离。** 边缘收到加抽单先回 `awaiting_sample`。另一条检查须绑定该工单，沿用同一 JPEG 会返回 409。演示的两次采集来自不同工件 `kos37` 和 `kos03`。接口按同站、同批、工单关联及原图摘要检验加抽输入；现场的实体工件身份还需岗位核对。操作员复核通过且风险记录仍匹配，才产生 `sample_ok`。总部随后签发放行，边缘再次核对，执行后返回 `applied`，此时批次才恢复为 `open`。若分部离线期间又发现缺陷，边缘会返回 `rejected_stale`，继续拦截出库。[状态计算](operations/store.py) · [实际回执与退货反查](evidence/v3/operations/return-trace.json)
 
 ## 网络、传输和存储在哪里
 

@@ -59,7 +59,7 @@ sudo bash v3.sh status
 | 3. 拒绝出库 | 分部提交 `Lab42-BLOCK`、同批次和模拟去向 | 请求收到 409，拒绝事件留在本地，同一批次可继续检验 |
 | 4. 总部接手 | 只执行 `bash network.sh wan b up`，保持 A 断开。等判定和图像路径为 B，在总部选 B 基地，刷新至同一工件原图已归档并能打开，再签发加抽 `Lab42-EXTRA` | 总部已确认与原图已归档分别变化。核对原图摘要；等分部工单显示“已领取，待加抽”再拍第二件 |
 | 5. 分部加抽 | 对同生产批采集 `B/CAM02/Lab42-LOT/2`，上传独立的 `kos03/Part0.jpg`，来源 `kos03/Part0`，关联工单 `Lab42-EXTRA`。登记 `Lab42-R2` 为复核 OK | 第二幅图实际推理，回执和原图回到总部。若使用其他样本，应按实际结论维持隔离或继续加抽 |
-| 6. 结案 | 总部等加抽单显示“加抽复核通过”且第二张原图已归档，签发 `Lab42-REL` 授权解禁。分部该单显示“已执行”后，用新单号 `Lab42-SHIP` 出库；总部查到发货单后再登记退货 | 此次新出库返回 201；重复提交曾被拦截的 `Lab42-BLOCK` 仍返回原拒绝结果 409 |
+| 6. 结案 | 总部等加抽单显示“加抽复核通过”，主管打开第二张归档原图核对样本，再签发 `Lab42-REL` 授权解禁。分部该单显示“已执行”后，用新单号 `Lab42-SHIP` 出库；总部查到发货单后再登记退货 | 此次新出库返回 201；重复提交曾被拦截的 `Lab42-BLOCK` 仍返回原拒绝结果 409 |
 | 7. 退货反查 | 总部登记 `Lab42-RET`，关联 `Lab42-SHIP`。在业务追溯查询该退货编号或供应批号 | 找回发货、生产批、工件、复核与处置；点击相应批次下的工件查看原图。如需双基地追溯，在 A 厂复检台另采一条 A 厂工件，登记同一供应批，到总部按供应批查两厂；主管顶部可切换基地。最后执行 `bash network.sh wan a up` 和 `bash network.sh wan b up` |
 
 在 [双基地实测 SupplierABRelease01](../demo/evidence/v3/network/release/supplier.json) 中，A、B 岗位对同一供应批的两个现场样本分别给出 OK、NG，总部能查回两厂各自的原 JPEG。
@@ -74,7 +74,7 @@ sudo bash v3.sh status
 
 新版每个种子重放 399 幅原 JPEG、固定折外预测和到达计划，43 条模型预测 NG。每个比较块核对同种子的输入 SHA。主方案覆盖 201–205 和留出 301–305。只在 201、205 插入三个新版传输或调度消融，即共 16 个用例。最近秩 P95 取双端 FIB 收敛后最早到达的 30 个工件，在分部岗位首次读到总部记录的延迟；本地离线读单列。辅助 HQ 计时沿用宿主端旧查询观察者；新版主管操作和权限另从总部真实岗位命名空间验证。旧件清空指进入该窗口之前未 ACK 工件的最后确认，还须核对切回主线时剩余的旧件数。响应未达、路径异常、供电窗口缺失和性能超标应随批次披露。
 
-在 WSL 的 demo 目录执行 `python3 trials_v3/campaign.py summary MVQ3C` 可从所封存的 trial 表重算分组。有需要时，在工程根运行 `python -X utf8 demo/trials_v3/audit.py --lab-only`，可从逐条 trace 再计算并比对。每个样本的 `manifest.json` 含输入，`trace.json` 含边缘、两个查询端、队列与路由采样，`result.json` 保存阶段结果。机制和路径专项的 PCAP、逐接口 qdisc、TLS 探针与失败诊断都在 `demo/evidence/v3/network/`。
+在 WSL 的 demo 目录执行 `python3 trials_v3/campaign.py summary MVQ3C` 可从所封存的 trial 表重算分组。有需要时，在工程根运行 `python -X utf8 demo/trials_v3/audit.py --lab-only`，可从逐条 trace 再计算并比对。每个样本的 `manifest.json` 含输入，`trace.json` 含边缘、两个查询端、队列与路由采样，`result.json` 保存阶段结果。已公开的专项观测、抓包和队列记录见[网络实验目录](../demo/evidence/v3/network/)。
 
 今后若改动传输、策略或到达调度，才启动相应长测。在 Windows 的 demo 目录，一终端运行 `python trials_v3/host.py evidence/v3/campaigns/NewV3`，另一终端运行以下命令。只测特定种子可追加 `--seed 201`。同一实验网络同一时刻只运行一套故障注入。结束后在 Windows 创建 `evidence/v3/campaigns/NewV3/host/finish` 停止供电采样。保持原始目录可以逐轮追溯。
 

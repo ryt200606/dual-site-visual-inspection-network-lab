@@ -39,7 +39,7 @@ python tools/quickstart.py replay
 | 设计组 201–205 | 5/5 | 0.559 s | 0.752 s | 1.072 s | 达到 |
 | 留出组 301–305 | 5/5 | 0.581 s | 0.665 s | 1.032 s | 达到 |
 
-站点、物流和故障为教学场景。网络报文、CPU 推理和存储事务在一台 Windows 宿主的缩比系统上实测。原始 JPEG 与掩膜来自 Kolektor Group 与 ViCoS 的 KolektorSDD，按 CC BY-NC-SA 4.0 分发。公开仓库提供三折模型与数据清单，快速开始命令会按需从作者发布处取回原始数据。[数据集与许可](https://www.vicos.si/resources/kolektorsdd/) · [原始研究论文](https://doi.org/10.1007/s10845-019-01476-x) · [逐图来源](demo/data/kolektorsdd/manifest.json)
+站点、物流和故障为教学场景。网络报文、CPU 推理和存储事务在一台 Windows 宿主的缩比系统上实测。原始 JPEG 与掩膜来自 Kolektor Group 与 ViCoS 的 KolektorSDD，按 CC BY-NC-SA 4.0 分发。数据集作者为 Domen Tabernik、Samo Šela、Jure Skvarč 和 Danijel Skočaj。公开仓库提供三折模型与数据清单，快速开始命令会按需从作者发布处取回原始数据。[数据集与许可](https://www.vicos.si/resources/kolektorsdd/) · [原始研究论文](https://doi.org/10.1007/s10845-019-01476-x) · [逐图来源](demo/data/kolektorsdd/manifest.json)
 
 ## 目录
 
