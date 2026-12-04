@@ -1,11 +1,11 @@
 # 复现实验的技术依据与证据索引
 
-这份说明供检查源码、重建环境或复算数字时查阅。先按 [README](../README.md) 准备原始数据，随后可按下表选择验证深度。归档实验号为 `MVQ3C`，现场实操批次为 `MVQShow01`。
+这份说明供检查源码、重建环境或复算数字时查阅。先按 [本机快速开始](quickstart.md) 准备原始数据，随后可按下表选择验证深度。归档实验号为 `MVQ3C`，现场实操批次为 `MVQShow01`。
 
 | 要回答的问题 | 从哪里入手 | 复核终点 |
 |---|---|---|
 | 报告的数字是否可复算 | `python demo/trials_v3/audit.py --lab-only` | 核对原图、掩膜、模型、两端路由和逐条时间戳，已封存的 16 轮全部参与 |
-| 换一台电脑能否得到同一裂纹判定 | 依 [数据导入器](../demo/data/fetch_kolektorsdd.py) 下载原始 ZIP，再按 README 运行单图 CPU 推理 | `kos37/Part0` 对应留出折 3、判定 NG，与现场 JPEG 的 SHA-256 完全相同 |
+| 换一台电脑能否得到同一裂纹判定 | 依 [数据导入器](../demo/data/fetch_kolektorsdd.py) 下载原始 ZIP，再按[单图推理步骤](quickstart.md)运行 CPU 模型 | `kos37/Part0` 对应留出折 3、判定 NG，与现场 JPEG 的 SHA-256 完全相同 |
 | 双站业务在什么网络位置运行 | 查 [站内与跨站部署](../demo/net_v3/README.md) 和 [业务状态契约](../demo/operations/README.md) | A、B 操作员分别访问本厂，主管从总部查询两厂；复检记录和原图可由同一键找回 |
 | 交换机、阵列等是否为真实测量设备 | 对照下文硬件选型和 [已记录的软件与来宾环境](../demo/evidence/v3/network/environment-lock.json) | 区分生产设计、虚拟设备配置与实际测得的时延、吞吐和恢复行为 |
 
@@ -65,5 +65,4 @@ iSCSI 把 SCSI 命令与数据承载在 TCP/IP 上。本课设用应用来宾充
 | PowerEdge R760xs | 核对拟配机型支持的网络适配方式，生产方案据此区分采集、业务、存储口 | 边缘 CPU 推理、应用来宾业务与 iSCSI 口隔离。实际 CPU、内存和来宾版本可查看环境清单。[Dell R760xs 手册](https://www.dell.com/support/manuals/en-uk/poweredge-r760xs/r760xs_ism_pub/nic-port-specifications?guid=guid-f6c38588-4b10-49d0-a401-bf43a9709d6c) |
 | PowerStore 1200T、S5212F-ON、SFP28 DAC | 存储前端与发起端应经独立交换平面接入；S5212F-ON 有 12 个 SFP28 端口，需另核对适配器、线缆、阵列端口与配对方式 | 两个虚拟数据平面访问同一 LUN，另一 virtio 设备保存独立副本。实测不代表实体阵列的控制器故障能力。[Dell PowerStore 独立 iSCSI 交换机布线说明](https://www.dell.com/support/kbdoc/en-us/000195923/powerstore-appliance-port-pairs-are-connected-to-the-same-data-switch-error-when-multiple-independent-iscsi-switches-are-used) · [Dell S5200 系列端口表](https://i.dell.com/sites/csdocuments/product_docs/en/dell-emc-networking-s5200-series-specsheet.pdf) |
 
-如需精确复原软件包，可在 `demo` 下执行 `python net_v3/environment.py --install-args host --from-lock evidence/v3/network/environment-lock.json` 打印带版本的安装命令。将 `host` 换成 `app` 或 `san` 得到各自角色的命令。镜像版本与完整 SHA-256 固定在部署脚本内；已配置的旧实例应按网络手册的升级入口先备份并迁移。[环境版本](../demo/evidence/v3/network/environment-lock.json) · [QEMU 启动脚本](../demo/storage.sh) · [操作指南](../deliverables/复现实验手册.md)
-
+如需精确复原软件包，可在 `demo` 下执行 `python net_v3/environment.py --install-args host --from-lock evidence/v3/network/environment-lock.json` 打印带版本的安装命令。将 `host` 换成 `app` 或 `san` 得到各自角色的命令。镜像版本与完整 SHA-256 固定在部署脚本内；已配置的旧实例应按网络手册的升级入口先备份并迁移。[环境版本](../demo/evidence/v3/network/environment-lock.json) · [QEMU 启动脚本](../demo/storage.sh) · [完整实验手册](lab-manual.md)
