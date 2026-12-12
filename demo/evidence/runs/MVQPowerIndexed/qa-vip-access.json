@@ -1,0 +1,108 @@
+{
+  "pass": true,
+  "checks": {
+    "query": {
+      "pass": true,
+      "url": "https://10.10.50.11:8445/v2/batch?batch=MVQPowerIndexed&after_rowid=0",
+      "curl": {
+        "url": "https://10.10.50.11:8445/v2/batch?batch=MVQPowerIndexed&after_rowid=0",
+        "code": 0,
+        "stdout": "{\"batch\":\"MVQPowerIndexed\",\"next_cursor\":0,\"records\":[]}",
+        "stderr": ""
+      },
+      "before": {
+        "camera": 4,
+        "san": 4,
+        "other": 8
+      },
+      "after": {
+        "camera": 4,
+        "san": 4,
+        "other": 8
+      }
+    },
+    "metadata": {
+      "pass": true,
+      "url": "https://10.10.50.11:8443/health",
+      "curl": {
+        "url": "https://10.10.50.11:8443/health",
+        "code": 28,
+        "stdout": "",
+        "stderr": "curl: (28) Connection timed out after 1501 milliseconds\n"
+      },
+      "before": {
+        "camera": 4,
+        "san": 4,
+        "other": 8
+      },
+      "after": {
+        "camera": 4,
+        "san": 4,
+        "other": 10
+      }
+    },
+    "image": {
+      "pass": true,
+      "url": "https://10.10.50.12:8444/health",
+      "curl": {
+        "url": "https://10.10.50.12:8444/health",
+        "code": 28,
+        "stdout": "",
+        "stderr": "curl: (28) Connection timed out after 1500 milliseconds\n"
+      },
+      "before": {
+        "camera": 4,
+        "san": 4,
+        "other": 10
+      },
+      "after": {
+        "camera": 4,
+        "san": 4,
+        "other": 12
+      }
+    },
+    "camera": {
+      "pass": true,
+      "url": "http://10.20.10.10:8090/health",
+      "curl": {
+        "url": "http://10.20.10.10:8090/health",
+        "code": 28,
+        "stdout": "",
+        "stderr": "curl: (28) Connection timed out after 1501 milliseconds\n"
+      },
+      "before": {
+        "camera": 4,
+        "san": 4,
+        "other": 12
+      },
+      "after": {
+        "camera": 6,
+        "san": 4,
+        "other": 12
+      }
+    },
+    "storage": {
+      "pass": true,
+      "url": "http://10.110.10.20:3260/",
+      "curl": {
+        "url": "http://10.110.10.20:3260/",
+        "code": 28,
+        "stdout": "",
+        "stderr": "curl: (28) Connection timed out after 1502 milliseconds\n"
+      },
+      "before": {
+        "camera": 6,
+        "san": 4,
+        "other": 12
+      },
+      "after": {
+        "camera": 6,
+        "san": 6,
+        "other": 12
+      }
+    }
+  },
+  "pcap": "lan-power-recheck-01/qa-vip-access.pcap",
+  "start": 1795449214.3641772,
+  "end": 1795449222.3826852
+}
