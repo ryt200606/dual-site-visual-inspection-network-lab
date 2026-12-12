@@ -1,0 +1,18 @@
+{
+  "experiment": "Supplementary paired application-queue test. Separate from MVQ3C. No replacement of failures.",
+  "orders": {"401": ["split", "slo"], "402": ["slo", "split"], "403": ["split", "slo"]},
+  "input": "Seeded original KolektorSDD views, frozen OOF decisions, recovery profile selects NG/OK at planned positions. Pressure mix, not estimated prevalence. Only batch IDs differ between paired arms.",
+  "interval_s": 0.14,
+  "transport": "batch",
+  "scheduler": "weighted",
+  "image_budget_Mbps": 8,
+  "wan_Mbps": [20, 5],
+  "tests": {
+    "queue": {"offset_s": 3, "duration_s": 11, "count": 120, "every": 3, "fault": "Both wg-a egress directions: classes 1:20 and 1:30 +245 ms, 1:30 rate 2 Mbit/s. ICMP/BFD/BGP unaffected."},
+    "pause": {"offset_s": 2, "duration_s": 5, "count": 60, "every": 6, "fault": "Only mvq-archive inside isolated guest, STOP then CONT. No link impairment."}
+  },
+  "boundary": "New rows created between completion of activation command and start of recovery command. Action latency from activation start to first observed bidirectional B metadata path. P95 nearest-rank from edge creation to durable ACK or to first observation by branch 8445. Expose missing observations as incomplete trials.",
+  "drain": "At recovery command start, freeze IDs of unacknowledged metadata. Time to their last ACK. Report image+metadata backlog separately.",
+  "control": "Log FIB and packet evidence; count A-to-B transitions during archive pause as mis-switches. No selection by performance.",
+  "timeout_s_per_arm": 300
+}

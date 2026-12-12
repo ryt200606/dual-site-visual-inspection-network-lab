@@ -1,0 +1,17 @@
+{
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "source": {
+    "net_v3/paired_policy.py": "c6d4547c4fda3abf79bc468c5dc9f0d170c19621d3d954830b4d616df7bb1288",
+    "net_v3/check_business_policy.py": "14094c00fa85f941599a61d070acd05ba746a49eebe16758134c063e142eb421",
+    "quality.py": "f36c5963363cda89e0375b4ecf95a0cbd7091a35f6b91d441705465340b5da2d",
+    "wan_policy.py": "926cad4555f6c355d7c0a77c6f75d2722e19f6a7c521028e7a1951e7709a7c13",
+    "network.sh": "1c8ec07a774dcc46f3acaa4da12ad8e86a1a300d0c1bce0e6391a4075b21be78",
+    "verify_split.py": "97524d19bd50d5f4a8973a2d5a915dbf9bc64f53b43daf7ef349c7f64d0385e6",
+    "industrial_workload.py": "a116e763636619d668cb8f5377216dc22e19f308fd0c2404f879acc6dd758750",
+    "acceptance.py": "0b5b2d5479034762f2578bb4690cd9d70d2ccdfee7b089c6b1c99e2ee620b708",
+    "net_v3/paired_lab.sh": "91ad6e8976e3830167df9053b008232692097df5831a1268d85f5c2be27b23a3"
+  },
+  "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)\nacceleration=kvm\nimage_sha256=04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94\nmvq-san\n6.8.0-147-generic\nmultipath-tools\t0.9.4-5ubuntu8.2\nopen-iscsi\t2.1.9-3ubuntu5.5\ntargetcli-fb\t1:2.1.53-1ubuntu3\nmvq-app\n6.8.0-147-generic\nmultipath-tools\t0.9.4-5ubuntu8.2\nopen-iscsi\t2.1.9-3ubuntu5.5\n",
+  "started": 1797073842.821728,
+  "deployment": "Private mount + network namespaces, disposable QEMU disk and empty edge outbox"
+}

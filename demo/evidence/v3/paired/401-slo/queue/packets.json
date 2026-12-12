@@ -1,0 +1,100 @@
+{
+  "start": 1797073603.787711,
+  "end": 1797073607.7175107,
+  "tunnels": {
+    "a": {
+      "metadata": {
+        "out": {
+          "frames": 8,
+          "first": {
+            "number": 1995,
+            "at": 1797073603.879737
+          }
+        },
+        "back": {
+          "frames": 8,
+          "first": {
+            "number": 2025,
+            "at": 1797073604.164545
+          }
+        }
+      },
+      "image": {
+        "out": {
+          "frames": 243,
+          "first": {
+            "number": 1988,
+            "at": 1797073603.81391
+          }
+        },
+        "back": {
+          "frames": 11,
+          "first": {
+            "number": 2011,
+            "at": 1797073604.078695
+          }
+        }
+      },
+      "query": {
+        "out": {
+          "frames": 6,
+          "first": {
+            "number": 2028,
+            "at": 1797073604.174879
+          }
+        },
+        "back": {
+          "frames": 5,
+          "first": {
+            "number": 1998,
+            "at": 1797073603.928601
+          }
+        }
+      }
+    },
+    "b": {
+      "metadata": {
+        "out": {
+          "frames": 42,
+          "first": {
+            "number": 23,
+            "at": 1797073605.930028
+          }
+        },
+        "back": {
+          "frames": 42,
+          "first": {
+            "number": 34,
+            "at": 1797073605.990559
+          }
+        }
+      },
+      "image": {
+        "out": {
+          "frames": 0,
+          "first": null
+        },
+        "back": {
+          "frames": 0,
+          "first": null
+        }
+      },
+      "query": {
+        "out": {
+          "frames": 60,
+          "first": {
+            "number": 1,
+            "at": 1797073605.803014
+          }
+        },
+        "back": {
+          "frames": 49,
+          "first": {
+            "number": 4,
+            "at": 1797073605.834859
+          }
+        }
+      }
+    }
+  }
+}

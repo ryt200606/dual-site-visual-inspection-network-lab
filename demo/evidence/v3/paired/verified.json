@@ -1,0 +1,1923 @@
+{
+  "clock": {
+    "samples": 6007,
+    "max_gap_s": 0.059955,
+    "wall_backsteps": 8,
+    "largest_wall_minus_monotonic_step_s": -2.1454
+  },
+  "inputs": {
+    "401-queue": "a95440aa051a0f283de574dd01f42aacbd9ca975bb2975d5dec4b32a2d87a0de",
+    "401-pause": "2fd0e3e950795c09eeaf86e6f73fcde3d9734ab1552dfdc89d390534a342350f",
+    "402-queue": "d805e3558696ce84c4cc0e58d1f8ea2d601c7d6fadb20dd050347b5b259e749c",
+    "402-pause": "8e50ea4e4d9b1742e66a1d669efbc4f7c0cdcbc95a3536538ff6acdd6484768f",
+    "403-queue": "2585ba6f2fbb30f6a1127f844aeb95c82bb07407fc40fd5f492dbb7071c24ce7",
+    "403-pause": "102bde19ec7da6781a8eb575dbbef5f903e18367721018a91b78c4e17685570b"
+  },
+  "excluded_wall_clock_campaign": {
+    "401-split/queue": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.20062,
+        "policy": 0.536748,
+        "poll": 1.5267,
+        "producer": 0.148757
+      },
+      "max_poll_clock_disagreement_s": 2e-06,
+      "poll_codes": {
+        "0": 61,
+        "28": 8
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 128,
+            "back": 129
+          },
+          "query": {
+            "out": 251,
+            "back": 205
+          },
+          "image": {
+            "out": 3075,
+            "back": 190
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "401-split/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.202011,
+        "policy": 0.533,
+        "poll": 1.460782,
+        "producer": 0.140655
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 30,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 58
+          },
+          "query": {
+            "out": 103,
+            "back": 82
+          },
+          "image": {
+            "out": 659,
+            "back": 33
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "401-slo/queue": {
+      "negative_durations": {
+        "metadata": 1,
+        "image": 0,
+        "first_seen": 2,
+        "producer": 0,
+        "poll": 1
+      },
+      "backsteps": {
+        "sampling": 1,
+        "policy": 1,
+        "poll": 1,
+        "producer": 1
+      },
+      "max_gap_s": {
+        "sampling": 0.206067,
+        "policy": 1.220719,
+        "poll": 1.462576,
+        "producer": 0.143348
+      },
+      "max_poll_clock_disagreement_s": 1.020369,
+      "poll_codes": {
+        "0": 75,
+        "28": 5
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 69,
+            "back": 68
+          },
+          "query": {
+            "out": 107,
+            "back": 87
+          },
+          "image": {
+            "out": 3130,
+            "back": 185
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 78,
+            "back": 78
+          },
+          "query": {
+            "out": 209,
+            "back": 165
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "401-slo/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.201612,
+        "policy": 1.119113,
+        "poll": 1.515261,
+        "producer": 0.14125
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 27,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 52,
+            "back": 54
+          },
+          "query": {
+            "out": 96,
+            "back": 75
+          },
+          "image": {
+            "out": 698,
+            "back": 40
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "402-slo/queue": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 1
+      },
+      "backsteps": {
+        "sampling": 1,
+        "policy": 1,
+        "poll": 1,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.198946,
+        "policy": 1.256593,
+        "poll": 1.441463,
+        "producer": 0.143047
+      },
+      "max_poll_clock_disagreement_s": 1.2197,
+      "poll_codes": {
+        "0": 106,
+        "28": 1
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 56
+          },
+          "query": {
+            "out": 90,
+            "back": 67
+          },
+          "image": {
+            "out": 3268,
+            "back": 186
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 156,
+            "back": 156
+          },
+          "query": {
+            "out": 321,
+            "back": 244
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "402-slo/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 1,
+        "policy": 1,
+        "poll": 0,
+        "producer": 1
+      },
+      "max_gap_s": {
+        "sampling": 0.198384,
+        "policy": 1.077311,
+        "poll": 1.451329,
+        "producer": 0.143099
+      },
+      "max_poll_clock_disagreement_s": 1.112036,
+      "poll_codes": {
+        "0": 28,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 58
+          },
+          "query": {
+            "out": 97,
+            "back": 77
+          },
+          "image": {
+            "out": 682,
+            "back": 40
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "402-split/queue": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 1,
+        "policy": 1,
+        "poll": 1,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.20545,
+        "policy": 0.521401,
+        "poll": 1.533674,
+        "producer": 0.150294
+      },
+      "max_poll_clock_disagreement_s": 3e-06,
+      "poll_codes": {
+        "0": 58,
+        "28": 8
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 117,
+            "back": 117
+          },
+          "query": {
+            "out": 240,
+            "back": 194
+          },
+          "image": {
+            "out": 3316,
+            "back": 187
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "402-split/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.217404,
+        "policy": 0.551775,
+        "poll": 1.483287,
+        "producer": 0.146324
+      },
+      "max_poll_clock_disagreement_s": 2e-06,
+      "poll_codes": {
+        "0": 27,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 58
+          },
+          "query": {
+            "out": 101,
+            "back": 81
+          },
+          "image": {
+            "out": 665,
+            "back": 40
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "403-split/queue": {
+      "negative_durations": {
+        "metadata": 8,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 1,
+        "policy": 1,
+        "poll": 0,
+        "producer": 1
+      },
+      "max_gap_s": {
+        "sampling": 0.199431,
+        "policy": 0.523225,
+        "poll": 1.478574,
+        "producer": 0.142461
+      },
+      "max_poll_clock_disagreement_s": 1.265498,
+      "poll_codes": {
+        "0": 56,
+        "28": 7
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 117,
+            "back": 116
+          },
+          "query": {
+            "out": 231,
+            "back": 184
+          },
+          "image": {
+            "out": 3377,
+            "back": 191
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "403-split/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.203228,
+        "policy": 0.519392,
+        "poll": 1.491428,
+        "producer": 0.142129
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 28,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 55,
+            "back": 57
+          },
+          "query": {
+            "out": 102,
+            "back": 81
+          },
+          "image": {
+            "out": 753,
+            "back": 40
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "403-slo/queue": {
+      "negative_durations": {
+        "metadata": 1,
+        "image": 1,
+        "first_seen": 2,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 1,
+        "policy": 1,
+        "poll": 1,
+        "producer": 1
+      },
+      "max_gap_s": {
+        "sampling": 0.199059,
+        "policy": 1.23608,
+        "poll": 1.419042,
+        "producer": 0.14341
+      },
+      "max_poll_clock_disagreement_s": 2e-06,
+      "poll_codes": {
+        "0": 102
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 54
+          },
+          "query": {
+            "out": 84,
+            "back": 62
+          },
+          "image": {
+            "out": 3440,
+            "back": 184
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 154,
+            "back": 156
+          },
+          "query": {
+            "out": 308,
+            "back": 233
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    },
+    "403-slo/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 1,
+        "policy": 1,
+        "poll": 0,
+        "producer": 1
+      },
+      "max_gap_s": {
+        "sampling": 0.199875,
+        "policy": 1.077842,
+        "poll": 1.425557,
+        "producer": 0.143282
+      },
+      "max_poll_clock_disagreement_s": 1.126569,
+      "poll_codes": {
+        "0": 27,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 57
+          },
+          "query": {
+            "out": 90,
+            "back": 71
+          },
+          "image": {
+            "out": 590,
+            "back": 35
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      }
+    }
+  },
+  "monotonic_campaign": {
+    "401-split/queue": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.205177,
+        "policy": 0.571769,
+        "poll": 1.534389,
+        "producer": 0.141063
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 61,
+        "28": 8
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 117,
+            "back": 118
+          },
+          "query": {
+            "out": 253,
+            "back": 205
+          },
+          "image": {
+            "out": 3401,
+            "back": 187
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 53,
+      "policy": {
+        "first_bad_count_s": null,
+        "switch_returned_s": null,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        23,
+        100
+      ]
+    },
+    "401-split/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.199465,
+        "policy": 0.517161,
+        "poll": 1.533837,
+        "producer": 0.15072
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 29,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 57
+          },
+          "query": {
+            "out": 104,
+            "back": 84
+          },
+          "image": {
+            "out": 635,
+            "back": 38
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 22,
+      "policy": {
+        "first_bad_count_s": null,
+        "switch_returned_s": null,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        19,
+        54
+      ]
+    },
+    "401-slo/queue": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.203075,
+        "policy": 1.279546,
+        "poll": 1.523133,
+        "producer": 0.140795
+      },
+      "max_poll_clock_disagreement_s": 2e-06,
+      "poll_codes": {
+        "0": 104,
+        "28": 1
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 44,
+            "back": 42
+          },
+          "query": {
+            "out": 78,
+            "back": 62
+          },
+          "image": {
+            "out": 3161,
+            "back": 188
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 156,
+            "back": 158
+          },
+          "query": {
+            "out": 324,
+            "back": 242
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 53,
+      "policy": {
+        "first_bad_count_s": 1.180176,
+        "switch_returned_s": 2.888324,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        23,
+        100
+      ]
+    },
+    "401-slo/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.198114,
+        "policy": 1.090265,
+        "poll": 1.526036,
+        "producer": 0.146532
+      },
+      "max_poll_clock_disagreement_s": 2e-06,
+      "poll_codes": {
+        "0": 28,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 57
+          },
+          "query": {
+            "out": 93,
+            "back": 74
+          },
+          "image": {
+            "out": 628,
+            "back": 33
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 22,
+      "policy": {
+        "first_bad_count_s": null,
+        "switch_returned_s": null,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        21,
+        55
+      ]
+    },
+    "402-slo/queue": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.201079,
+        "policy": 1.264773,
+        "poll": 1.485895,
+        "producer": 0.14543
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 96,
+        "28": 2
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 62,
+            "back": 62
+          },
+          "query": {
+            "out": 101,
+            "back": 79
+          },
+          "image": {
+            "out": 3309,
+            "back": 186
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 132,
+            "back": 132
+          },
+          "query": {
+            "out": 272,
+            "back": 205
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 53,
+      "policy": {
+        "first_bad_count_s": 0.742661,
+        "switch_returned_s": 4.441141,
+        "counter_resets_before_switch": [
+          {
+            "seconds": 1.783389,
+            "count_before": 2,
+            "ack_ms": 546.344013999942,
+            "queue_bytes": 2391,
+            "hq_health_ms": 8.748000000000001
+          }
+        ],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        23,
+        100
+      ]
+    },
+    "402-slo/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.199121,
+        "policy": 1.118018,
+        "poll": 1.476343,
+        "producer": 0.143456
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 27,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 57
+          },
+          "query": {
+            "out": 94,
+            "back": 74
+          },
+          "image": {
+            "out": 681,
+            "back": 38
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 23,
+      "policy": {
+        "first_bad_count_s": null,
+        "switch_returned_s": null,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        18,
+        53
+      ]
+    },
+    "402-split/queue": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.21549,
+        "policy": 0.523228,
+        "poll": 1.499598,
+        "producer": 0.144792
+      },
+      "max_poll_clock_disagreement_s": 2e-06,
+      "poll_codes": {
+        "0": 61,
+        "28": 8
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 117,
+            "back": 116
+          },
+          "query": {
+            "out": 255,
+            "back": 203
+          },
+          "image": {
+            "out": 3342,
+            "back": 186
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 53,
+      "policy": {
+        "first_bad_count_s": null,
+        "switch_returned_s": null,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        23,
+        100
+      ]
+    },
+    "402-split/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.207137,
+        "policy": 0.534044,
+        "poll": 1.455102,
+        "producer": 0.146394
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 29,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 57
+          },
+          "query": {
+            "out": 103,
+            "back": 83
+          },
+          "image": {
+            "out": 556,
+            "back": 36
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 23,
+      "policy": {
+        "first_bad_count_s": null,
+        "switch_returned_s": null,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        21,
+        56
+      ]
+    },
+    "403-split/queue": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.201197,
+        "policy": 0.529056,
+        "poll": 1.507017,
+        "producer": 0.146153
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 59,
+        "28": 8
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 97,
+            "back": 97
+          },
+          "query": {
+            "out": 248,
+            "back": 203
+          },
+          "image": {
+            "out": 3306,
+            "back": 193
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 53,
+      "policy": {
+        "first_bad_count_s": null,
+        "switch_returned_s": null,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        23,
+        100
+      ]
+    },
+    "403-split/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.199248,
+        "policy": 0.516088,
+        "poll": 1.482702,
+        "producer": 0.145794
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 30,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 51,
+            "back": 53
+          },
+          "query": {
+            "out": 106,
+            "back": 84
+          },
+          "image": {
+            "out": 622,
+            "back": 39
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 23,
+      "policy": {
+        "first_bad_count_s": null,
+        "switch_returned_s": null,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        19,
+        53
+      ]
+    },
+    "403-slo/queue": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.198775,
+        "policy": 1.259356,
+        "poll": 1.470514,
+        "producer": 0.142715
+      },
+      "max_poll_clock_disagreement_s": 2e-06,
+      "poll_codes": {
+        "0": 100,
+        "28": 2
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "b",
+          "query": "b",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 58,
+            "back": 58
+          },
+          "query": {
+            "out": 95,
+            "back": 73
+          },
+          "image": {
+            "out": 3400,
+            "back": 191
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 152,
+            "back": 152
+          },
+          "query": {
+            "out": 296,
+            "back": 222
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 53,
+      "policy": {
+        "first_bad_count_s": 1.321942,
+        "switch_returned_s": 2.997812,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        23,
+        100
+      ]
+    },
+    "403-slo/pause": {
+      "negative_durations": {
+        "metadata": 0,
+        "image": 0,
+        "first_seen": 0,
+        "producer": 0,
+        "poll": 0
+      },
+      "backsteps": {
+        "sampling": 0,
+        "policy": 0,
+        "poll": 0,
+        "producer": 0
+      },
+      "max_gap_s": {
+        "sampling": 0.197253,
+        "policy": 1.126598,
+        "poll": 1.513506,
+        "producer": 0.147359
+      },
+      "max_poll_clock_disagreement_s": 1e-06,
+      "poll_codes": {
+        "0": 26,
+        "28": 3
+      },
+      "fib": {
+        "baseline": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "fault": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        },
+        "finish": {
+          "metadata": "a",
+          "query": "a",
+          "image": "a"
+        }
+      },
+      "tcp_payload_packets": {
+        "a": {
+          "metadata": {
+            "out": 56,
+            "back": 58
+          },
+          "query": {
+            "out": 94,
+            "back": 74
+          },
+          "image": {
+            "out": 727,
+            "back": 38
+          }
+        },
+        "b": {
+          "metadata": {
+            "out": 0,
+            "back": 0
+          },
+          "query": {
+            "out": 0,
+            "back": 0
+          },
+          "image": {
+            "out": 0,
+            "back": 0
+          }
+        }
+      },
+      "queue_samples": 22,
+      "policy": {
+        "first_bad_count_s": null,
+        "switch_returned_s": null,
+        "counter_resets_before_switch": [],
+        "all_bgp_up": true,
+        "max_A_loss_pct": 0.0
+      },
+      "active_seq_inclusive": [
+        20,
+        55
+      ]
+    }
+  }
+}

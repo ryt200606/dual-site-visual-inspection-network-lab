@@ -1,0 +1,1202 @@
+[
+  {
+    "seq": 1,
+    "offset": 0.0,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos18/Part2",
+      "file": "kos18/Part2.jpg",
+      "mask": "kos18/Part2_label.bmp",
+      "sha256": "b42940659101324006d306e7c8e538cba0d9c7372321cbe92b7c533aa7433242",
+      "mask_sha256": "277b4643e447147a86436dd9549b432c253f7e2aa15ed5735bdd0d520830be6d",
+      "bytes": 263682,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1249,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 2,
+    "offset": 0.14,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos32/Part7",
+      "file": "kos32/Part7.jpg",
+      "mask": "kos32/Part7_label.bmp",
+      "sha256": "f01d69306d4773dd0b4c4521f4c8ff239125b350bebbec95eef54e95cc407dd5",
+      "mask_sha256": "ebc70be71f161d900dfed46534114a8c9b24723c1c3cad760f3f8a07158a971e",
+      "bytes": 246977,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1251,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 3,
+    "offset": 0.28,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos16/Part7",
+      "file": "kos16/Part7.jpg",
+      "mask": "kos16/Part7_label.bmp",
+      "sha256": "2c7b916b12895f06dd31a48a226099af54588fc2e2548c3a0d2dc9eb9f152560",
+      "mask_sha256": "4d5e2a481647ceb65b2d5ff6c9d5e7744675fd61ad54c8ee26bd3bc7d20d99a8",
+      "bytes": 258636,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1254,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 4,
+    "offset": 0.42,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos37/Part6",
+      "file": "kos37/Part6.jpg",
+      "mask": "kos37/Part6_label.bmp",
+      "sha256": "8ea5bd46aebcbe589dcae6c4205601b81991e616690af884e97a172b25f07815",
+      "mask_sha256": "08b30e96245f48d223a75583f02b1d4d5a4daa240bf40ade58024b854dd6cea9",
+      "bytes": 243128,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1265,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 5,
+    "offset": 0.56,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos38/Part3",
+      "file": "kos38/Part3.jpg",
+      "mask": "kos38/Part3_label.bmp",
+      "sha256": "6f908194e042cf9284927875e6bab21d04357bbb4c30fab40b4fe020772e18c3",
+      "mask_sha256": "bab9de7bc5219b2000fee932767c0de4f126fd3750f178ff5d89efcbc052dee8",
+      "bytes": 236545,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1260,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 6,
+    "offset": 0.7,
+    "camera": "CAM02",
+    "image": 5,
+    "source": {
+      "id": "kos41/Part7",
+      "file": "kos41/Part7.jpg",
+      "mask": "kos41/Part7_label.bmp",
+      "sha256": "8d5ca4e5c5eaa6cce71bee9bf56291d351caf77012299f31fbb75219ffb2845e",
+      "mask_sha256": "be93cfe25259c308dc61c16b7dcc3e62e2e75ad010283f8d124df28788ba9c31",
+      "bytes": 257566,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1264,
+      "defect_bbox": [
+        208,
+        545,
+        500,
+        642
+      ],
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 7,
+    "offset": 0.84,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos01/Part6",
+      "file": "kos01/Part6.jpg",
+      "mask": "kos01/Part6_label.bmp",
+      "sha256": "15cd0d94416df3021c2cd87231b3b421de343fd09b11a43b0f51d6b613ec1b76",
+      "mask_sha256": "f1b20768e2035d9880a3b8e8def3e06b81d4424c2c49028c1dcd9c3757f1b685",
+      "bytes": 254406,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1263,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 8,
+    "offset": 0.98,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos34/Part1",
+      "file": "kos34/Part1.jpg",
+      "mask": "kos34/Part1_label.bmp",
+      "sha256": "de0ca502deda03852167dfe4af11be163f0a7149089c0b4fffaccdbc163a1280",
+      "mask_sha256": "22b9b40875b2bea7ed1b0d0ced46633220ba003929ed987dc4f297d11252fdab",
+      "bytes": 240254,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1250,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 9,
+    "offset": 1.12,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos46/Part3",
+      "file": "kos46/Part3.jpg",
+      "mask": "kos46/Part3_label.bmp",
+      "sha256": "e315dfec524ce8689d0fa0a845f604a996a9348f861c10c0c597d3ee463d5a49",
+      "mask_sha256": "fe50e4545f33da30474b585184276b39e55e4c7a25adc078810b34d9f97161bd",
+      "bytes": 235790,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1264,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 10,
+    "offset": 1.26,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos28/Part4",
+      "file": "kos28/Part4.jpg",
+      "mask": "kos28/Part4_label.bmp",
+      "sha256": "8b7ac3ad75a389065198d98c5e2c76960b1b3c580433e996d9666ee01106ef71",
+      "mask_sha256": "59996d1e345e10dd50ac3be0e85449b7dda7248bb807adff1c47e4a510107737",
+      "bytes": 259760,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1252,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 11,
+    "offset": 1.4,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos20/Part7",
+      "file": "kos20/Part7.jpg",
+      "mask": "kos20/Part7_label.bmp",
+      "sha256": "fc463811a371869a1bc3ef1fc03b478954d79d22e4448c9fd4952c9febecf984",
+      "mask_sha256": "78c11db90b9ab5ae1431100a5ce2f169f7995e944c79dd6cd5cf0f46ae8eca30",
+      "bytes": 246714,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1261,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 12,
+    "offset": 1.54,
+    "camera": "CAM04",
+    "image": 11,
+    "source": {
+      "id": "kos05/Part5",
+      "file": "kos05/Part5.jpg",
+      "mask": "kos05/Part5_label.bmp",
+      "sha256": "f23d8a6de6188017e5d8090bc12cb2b87e6a263fc936dcec2fb81ea06244d1b1",
+      "mask_sha256": "fa7c0ea48eedf0312e9839f22c211b035abfd566184f518bb01c39e626881d8e",
+      "bytes": 273660,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1270,
+      "defect_bbox": [
+        297,
+        619,
+        500,
+        654
+      ],
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 13,
+    "offset": 1.68,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos15/Part1",
+      "file": "kos15/Part1.jpg",
+      "mask": "kos15/Part1_label.bmp",
+      "sha256": "a572a3ed727531feb19d35c6f2e244b4d4aa462d4cf6b8f1369351f521f497e8",
+      "mask_sha256": "9b40b1f09e80e019120579df45c08adad8ce522a3fbecd96d29c2fcf0af5f68b",
+      "bytes": 263802,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1255,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 14,
+    "offset": 1.82,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos12/Part5",
+      "file": "kos12/Part5.jpg",
+      "mask": "kos12/Part5_label.bmp",
+      "sha256": "3c1d0063e4e92a77dcf377e533314444ea56ed329a74a63a719e00fe1af6e5ae",
+      "mask_sha256": "6d12c2307fd2d270da79ed9ebfedb9cf497e938e14e8033349658a384540c5b4",
+      "bytes": 264398,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1282,
+      "defect_bbox": [
+        342,
+        865,
+        500,
+        930
+      ],
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 15,
+    "offset": 1.96,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos41/Part1",
+      "file": "kos41/Part1.jpg",
+      "mask": "kos41/Part1_label.bmp",
+      "sha256": "b8ef3da98e1be938796333d23d65b3abc7729ce5affd5f02070715200d00e64a",
+      "mask_sha256": "9b5e676fe2b6c369778716de4d11c515a4cffe69b6439684b89fb259069e0ae9",
+      "bytes": 261054,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1247,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 16,
+    "offset": 2.1,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos07/Part7",
+      "file": "kos07/Part7.jpg",
+      "mask": "kos07/Part7_label.bmp",
+      "sha256": "002c2b983a7fc09bd3b27b67dd802384e5d96441a5bafe9b547a2150ff10b190",
+      "mask_sha256": "a6e1f0e64cd3752b8e4498157cb2b2da5bb918e1220d2b654d39a6be24ba6be8",
+      "bytes": 264196,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1270,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 17,
+    "offset": 2.24,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos01/Part7",
+      "file": "kos01/Part7.jpg",
+      "mask": "kos01/Part7_label.bmp",
+      "sha256": "ebec084cdfcd1560213e736c394230ac65a6255bbf537517318eec558106debd",
+      "mask_sha256": "a6e1f0e64cd3752b8e4498157cb2b2da5bb918e1220d2b654d39a6be24ba6be8",
+      "bytes": 249393,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1270,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 18,
+    "offset": 2.38,
+    "camera": "CAM02",
+    "image": 17,
+    "source": {
+      "id": "kos22/Part6",
+      "file": "kos22/Part6.jpg",
+      "mask": "kos22/Part6_label.bmp",
+      "sha256": "0a76bf26abae4797e011f899778ec3af2389e33cc0cbbaaf18445e27a9487005",
+      "mask_sha256": "f3ff7ffa16677806f8650d627ea69ae38aa06d1a00f9a7415a6db95a44985a62",
+      "bytes": 268729,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1259,
+      "defect_bbox": [
+        255,
+        619,
+        500,
+        681
+      ],
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 19,
+    "offset": 2.52,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos31/Part6",
+      "file": "kos31/Part6.jpg",
+      "mask": "kos31/Part6_label.bmp",
+      "sha256": "8a0b4c0097bb0953148c8fd6387d2767f58052a34084dab07401dec30232fe98",
+      "mask_sha256": "ebc70be71f161d900dfed46534114a8c9b24723c1c3cad760f3f8a07158a971e",
+      "bytes": 245541,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1251,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 20,
+    "offset": 2.66,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos28/Part7",
+      "file": "kos28/Part7.jpg",
+      "mask": "kos28/Part7_label.bmp",
+      "sha256": "afa1a506070f5c7632d672335ccdec8afd42dd16130094d567807ccec3d77e4f",
+      "mask_sha256": "9b40b1f09e80e019120579df45c08adad8ce522a3fbecd96d29c2fcf0af5f68b",
+      "bytes": 252901,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1255,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 21,
+    "offset": 2.8,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos03/Part5",
+      "file": "kos03/Part5.jpg",
+      "mask": "kos03/Part5_label.bmp",
+      "sha256": "83c8169214bac3fc58171ef870b29f839186d1423d3da90ed61a91d51d93c9a2",
+      "mask_sha256": "78c11db90b9ab5ae1431100a5ce2f169f7995e944c79dd6cd5cf0f46ae8eca30",
+      "bytes": 265209,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1261,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 22,
+    "offset": 2.94,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos15/Part2",
+      "file": "kos15/Part2.jpg",
+      "mask": "kos15/Part2_label.bmp",
+      "sha256": "08919cc6cb9e11735cb79688c547a827ec0cc8f8628fa2d942ea4b0950bf7e10",
+      "mask_sha256": "277b4643e447147a86436dd9549b432c253f7e2aa15ed5735bdd0d520830be6d",
+      "bytes": 263146,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1249,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 23,
+    "offset": 3.08,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos14/Part3",
+      "file": "kos14/Part3.jpg",
+      "mask": "kos14/Part3_label.bmp",
+      "sha256": "03190fb43553f89fa5ad5d4c3f0ec197a07271870a8699dda307f3269fef6a96",
+      "mask_sha256": "9ea20a8991606b4a93d7a000284e0c77f8fd2802f0a412eab3f62ca20d035610",
+      "bytes": 257047,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1267,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 24,
+    "offset": 3.22,
+    "camera": "CAM04",
+    "image": 23,
+    "source": {
+      "id": "kos33/Part6",
+      "file": "kos33/Part6.jpg",
+      "mask": "kos33/Part6_label.bmp",
+      "sha256": "a3f475397f02b3bdffd81964cb3767b6f102a5524faa969bbcec5402a404e3c3",
+      "mask_sha256": "6a75b97e874d2b5b2f6112e946e701f4699f3a26a8a3305bf23f83d9741de0bc",
+      "bytes": 249622,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1247,
+      "defect_bbox": [
+        202,
+        560,
+        500,
+        605
+      ],
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 25,
+    "offset": 3.36,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos05/Part3",
+      "file": "kos05/Part3.jpg",
+      "mask": "kos05/Part3_label.bmp",
+      "sha256": "bc681619c159a9935964005addcfaf3e12892738cd30758c1a7681363938e13c",
+      "mask_sha256": "bab9de7bc5219b2000fee932767c0de4f126fd3750f178ff5d89efcbc052dee8",
+      "bytes": 266828,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1260,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 26,
+    "offset": 3.5,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos49/Part1",
+      "file": "kos49/Part1.jpg",
+      "mask": "kos49/Part1_label.bmp",
+      "sha256": "91575184b5aa648d6355a909ab4d6b7dff1c0f05c79afa8b1ca7562a51ba5848",
+      "mask_sha256": "f1b20768e2035d9880a3b8e8def3e06b81d4424c2c49028c1dcd9c3757f1b685",
+      "bytes": 233268,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1263,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 27,
+    "offset": 3.64,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos23/Part0",
+      "file": "kos23/Part0.jpg",
+      "mask": "kos23/Part0_label.bmp",
+      "sha256": "e9e241131f3e41877f78dedae0c9296f93b38db1ab63a8f626f658121db29159",
+      "mask_sha256": "bfdef6f4d26e53da397942d3fbde8b1a8fe63a816a989a91b12f4df931d4cbd7",
+      "bytes": 238624,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1256,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 28,
+    "offset": 3.78,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos41/Part5",
+      "file": "kos41/Part5.jpg",
+      "mask": "kos41/Part5_label.bmp",
+      "sha256": "c279ec7a793da6f382079b0fd1c543e097137e70a6c4dbf10e8963aa67fbcdaf",
+      "mask_sha256": "59996d1e345e10dd50ac3be0e85449b7dda7248bb807adff1c47e4a510107737",
+      "bytes": 255234,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1252,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 29,
+    "offset": 3.92,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos24/Part3",
+      "file": "kos24/Part3.jpg",
+      "mask": "kos24/Part3_label.bmp",
+      "sha256": "0ceeadce145775a8d083036a58ed05eb8481978f63e45e2bfe4249d371e12d4c",
+      "mask_sha256": "f1b20768e2035d9880a3b8e8def3e06b81d4424c2c49028c1dcd9c3757f1b685",
+      "bytes": 267139,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1263,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 30,
+    "offset": 4.06,
+    "camera": "CAM02",
+    "image": 29,
+    "source": {
+      "id": "kos35/Part5",
+      "file": "kos35/Part5.jpg",
+      "mask": "kos35/Part5_label.bmp",
+      "sha256": "5b5200cb7d44379605411c4cf50e3a5b3fd462aab4a19633101cb916a48d47bb",
+      "mask_sha256": "d2e9fea2d578ef0bb40dbef2fa8228bf82531779cb8f33df08b7a141703df32a",
+      "bytes": 253155,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1248,
+      "defect_bbox": [
+        292,
+        620,
+        500,
+        685
+      ],
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 31,
+    "offset": 4.2,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos18/Part0",
+      "file": "kos18/Part0.jpg",
+      "mask": "kos18/Part0_label.bmp",
+      "sha256": "74f1280195fdb0eadb8e59012a64de178a477286515075acda16fed0500c3ef5",
+      "mask_sha256": "2b6ce96931f4a89167a5d1df42709072860dffed3e8ad07fac70dd1cf996e3f6",
+      "bytes": 259951,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1269,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 32,
+    "offset": 4.34,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos50/Part7",
+      "file": "kos50/Part7.jpg",
+      "mask": "kos50/Part7_label.bmp",
+      "sha256": "63509fdced257bc45f5f206ac2d8d4ba1778c788d467593200ed45fdeeafc7d4",
+      "mask_sha256": "4d5e2a481647ceb65b2d5ff6c9d5e7744675fd61ad54c8ee26bd3bc7d20d99a8",
+      "bytes": 228308,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1254,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 33,
+    "offset": 4.48,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos27/Part3",
+      "file": "kos27/Part3.jpg",
+      "mask": "kos27/Part3_label.bmp",
+      "sha256": "d5e9d509f8e3c3a45b4d07b96ff36e76ef31d425739262c89f6a72e410746fd1",
+      "mask_sha256": "0e15d2a069ec139f5e63f06c1dae61680de7b5c116ccd3a30926c20160cf5d22",
+      "bytes": 244599,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1257,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 34,
+    "offset": 4.62,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos40/Part0",
+      "file": "kos40/Part0.jpg",
+      "mask": "kos40/Part0_label.bmp",
+      "sha256": "ffc38d43ddffc9b5a1ebb9ce019a1374f98168f5f4389dc249445a6e264c99d7",
+      "mask_sha256": "9f977998014901d55b282f2143e8ed1d63cb32b1a9caf819bbec56e673e1a8ec",
+      "bytes": 246409,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1275,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 35,
+    "offset": 4.76,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos14/Part4",
+      "file": "kos14/Part4.jpg",
+      "mask": "kos14/Part4_label.bmp",
+      "sha256": "8cfc862e6d789a02e2266dce54c6250a300fad01117a56367b6666a4f46f4b7e",
+      "mask_sha256": "3d13f6ab85c3fbaf701a74b50a500e3ba0a58e17562cd1cbb05d5d713885aa20",
+      "bytes": 258265,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1262,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 36,
+    "offset": 4.9,
+    "camera": "CAM04",
+    "image": 35,
+    "source": {
+      "id": "kos42/Part3",
+      "file": "kos42/Part3.jpg",
+      "mask": "kos42/Part3_label.bmp",
+      "sha256": "a855005c1f5412fd253d0e06c44ee7dead414c78adeeb166db87dc227f01a74b",
+      "mask_sha256": "e90eb62410b333e739b8cdd4f0d6c38870387d7c0352624379fb424b70722979",
+      "bytes": 235629,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1267,
+      "defect_bbox": [
+        180,
+        615,
+        500,
+        653
+      ],
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 37,
+    "offset": 5.04,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos19/Part3",
+      "file": "kos19/Part3.jpg",
+      "mask": "kos19/Part3_label.bmp",
+      "sha256": "406da6ed78d4dcb096fc8758e0a20ecb72ab3f294e66fe5ebc8704f72a7e591f",
+      "mask_sha256": "a7033be1751cb7bdeba71ee0d69930ea4d296eb14f8024b80d613940fed728ca",
+      "bytes": 274149,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1259,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 38,
+    "offset": 5.18,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos40/Part4",
+      "file": "kos40/Part4.jpg",
+      "mask": "kos40/Part4_label.bmp",
+      "sha256": "682c3667e46d0b30a505e8a219006c57c24092285009b0e12df0e3222c098a80",
+      "mask_sha256": "122d7598af176d373738473ca6903c6bdc9bae752da8ca228097b4e085fa74ee",
+      "bytes": 252910,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1239,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 39,
+    "offset": 5.32,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos28/Part0",
+      "file": "kos28/Part0.jpg",
+      "mask": "kos28/Part0_label.bmp",
+      "sha256": "daa6682997bb4801939d4b091373fa3aed04f78b26df837d1c5d5fb52de5903a",
+      "mask_sha256": "22b9b40875b2bea7ed1b0d0ced46633220ba003929ed987dc4f297d11252fdab",
+      "bytes": 253122,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1250,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 40,
+    "offset": 5.46,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos45/Part7",
+      "file": "kos45/Part7.jpg",
+      "mask": "kos45/Part7_label.bmp",
+      "sha256": "e8bd065f0ac5c57c914f0dfa4c44539c910aa0949f769c318ef46673e109b905",
+      "mask_sha256": "59996d1e345e10dd50ac3be0e85449b7dda7248bb807adff1c47e4a510107737",
+      "bytes": 243336,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1252,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 41,
+    "offset": 5.6,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos48/Part4",
+      "file": "kos48/Part4.jpg",
+      "mask": "kos48/Part4_label.bmp",
+      "sha256": "84690d24404576dffd6a5f105b1aae5033554076c11d5e377ceaf803313821e2",
+      "mask_sha256": "78c11db90b9ab5ae1431100a5ce2f169f7995e944c79dd6cd5cf0f46ae8eca30",
+      "bytes": 235847,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1261,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 42,
+    "offset": 5.74,
+    "camera": "CAM02",
+    "image": 41,
+    "source": {
+      "id": "kos30/Part0",
+      "file": "kos30/Part0.jpg",
+      "mask": "kos30/Part0_label.bmp",
+      "sha256": "ca95d4e6cdb9eed16e49b16fc15d372dcb5a3830815fd53d6232378676f4404f",
+      "mask_sha256": "cedc766ff29c4fc3e290a33b3e28f29cb4b2cbc5fdf734b7520cc4d3d685a848",
+      "bytes": 246637,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1251,
+      "defect_bbox": [
+        184,
+        760,
+        500,
+        802
+      ],
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 43,
+    "offset": 5.88,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos46/Part5",
+      "file": "kos46/Part5.jpg",
+      "mask": "kos46/Part5_label.bmp",
+      "sha256": "053e8af70d087963958fc6838cce5572695621eb16472d51640d83fb1df8866a",
+      "mask_sha256": "ebc70be71f161d900dfed46534114a8c9b24723c1c3cad760f3f8a07158a971e",
+      "bytes": 246881,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1251,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 44,
+    "offset": 6.02,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos12/Part1",
+      "file": "kos12/Part1.jpg",
+      "mask": "kos12/Part1_label.bmp",
+      "sha256": "fb4932a7eb7f25194574d789090caecbac6be2690d8b39b76f87c1f697393da6",
+      "mask_sha256": "dd27f87182572d5435c79be624bbf8b4f653b420cba312cd3cacb71c072f8c8e",
+      "bytes": 249178,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1253,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 45,
+    "offset": 6.16,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos21/Part2",
+      "file": "kos21/Part2.jpg",
+      "mask": "kos21/Part2_label.bmp",
+      "sha256": "732a435164c8cc81612c6f513767ab21661ac54e7491c03cfd5d5a6bbd6a62f3",
+      "mask_sha256": "bab9de7bc5219b2000fee932767c0de4f126fd3750f178ff5d89efcbc052dee8",
+      "bytes": 271095,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1260,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 46,
+    "offset": 6.3,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos47/Part1",
+      "file": "kos47/Part1.jpg",
+      "mask": "kos47/Part1_label.bmp",
+      "sha256": "82510d4f241638b471c3614df553ae5e3dbe4c2867ef369087764c3e7f1ce636",
+      "mask_sha256": "0f8e6560a815ee79bf8d90873be77b9b84d14c41018a1d0173d220bf7abeeda7",
+      "bytes": 255247,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1272,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 47,
+    "offset": 6.44,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos20/Part0",
+      "file": "kos20/Part0.jpg",
+      "mask": "kos20/Part0_label.bmp",
+      "sha256": "f386def8618041264b64d9a22ed8379527bf6120ff9d9bf7fdaefbae9c1a3bb4",
+      "mask_sha256": "a7033be1751cb7bdeba71ee0d69930ea4d296eb14f8024b80d613940fed728ca",
+      "bytes": 254411,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1259,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 48,
+    "offset": 6.58,
+    "camera": "CAM04",
+    "image": 47,
+    "source": {
+      "id": "kos04/Part3",
+      "file": "kos04/Part3.jpg",
+      "mask": "kos04/Part3_label.bmp",
+      "sha256": "408247d27ddc44b7d520171ac469ffd491baa733e8709977e01cf39337d9c4c8",
+      "mask_sha256": "59afeaef6054f2bd349ff8293abf80a9cdc3349ef68b546afa1d4e20979d0ef1",
+      "bytes": 270771,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1281,
+      "defect_bbox": [
+        379,
+        651,
+        500,
+        672
+      ],
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 49,
+    "offset": 6.72,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos02/Part2",
+      "file": "kos02/Part2.jpg",
+      "mask": "kos02/Part2_label.bmp",
+      "sha256": "274023607ad83c4e56c5d8bb2a057c9daba223b33dc0bde03ce8939646dfdc4e",
+      "mask_sha256": "fe50e4545f33da30474b585184276b39e55e4c7a25adc078810b34d9f97161bd",
+      "bytes": 269728,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1264,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 50,
+    "offset": 6.86,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos10/Part7",
+      "file": "kos10/Part7.jpg",
+      "mask": "kos10/Part7_label.bmp",
+      "sha256": "5c96a95b590ef40f9c1eb0bce13154ff439c89e7cb16f249cebfedd4bd157f8b",
+      "mask_sha256": "bab9de7bc5219b2000fee932767c0de4f126fd3750f178ff5d89efcbc052dee8",
+      "bytes": 230857,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1260,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 51,
+    "offset": 7.0,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos01/Part5",
+      "file": "kos01/Part5.jpg",
+      "mask": "kos01/Part5_label.bmp",
+      "sha256": "eab8b6596d1d0d70303c62ac49d8a6f82ead148ddbe751acafac46020cc375fd",
+      "mask_sha256": "1e81f7f9eb0f1f8782b995894232fc1fbe6c96f4daea76c8ec4e3edcfbb485a0",
+      "bytes": 261495,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1270,
+      "defect_bbox": [
+        224,
+        569,
+        470,
+        615
+      ],
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 52,
+    "offset": 7.14,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos38/Part2",
+      "file": "kos38/Part2.jpg",
+      "mask": "kos38/Part2_label.bmp",
+      "sha256": "8282430b8a93f2fb58f949bd9ce1a18452e72957c5d2ea08f793c6c7561c9def",
+      "mask_sha256": "ebc70be71f161d900dfed46534114a8c9b24723c1c3cad760f3f8a07158a971e",
+      "bytes": 240631,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1251,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 53,
+    "offset": 7.28,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos06/Part4",
+      "file": "kos06/Part4.jpg",
+      "mask": "kos06/Part4_label.bmp",
+      "sha256": "11a44cfbd2c8b46f5356258e2d13189ec8401aa1c7bc284ce48ec340cefb7bda",
+      "mask_sha256": "a7033be1751cb7bdeba71ee0d69930ea4d296eb14f8024b80d613940fed728ca",
+      "bytes": 254162,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1259,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 54,
+    "offset": 7.42,
+    "camera": "CAM02",
+    "image": 53,
+    "source": {
+      "id": "kos29/Part0",
+      "file": "kos29/Part0.jpg",
+      "mask": "kos29/Part0_label.bmp",
+      "sha256": "cba15085b63acbac28b11f45b72b3663652bc0a1b3228e97a9875f4b01c0260f",
+      "mask_sha256": "49999295fb6c49e02b59e0caf530d8ebce74659afb980abfa8c9745b0f1deab3",
+      "bytes": 254588,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1255,
+      "defect_bbox": [
+        161,
+        685,
+        500,
+        816
+      ],
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 55,
+    "offset": 7.56,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos21/Part3",
+      "file": "kos21/Part3.jpg",
+      "mask": "kos21/Part3_label.bmp",
+      "sha256": "85b653fa749d84af6066ebd1cd4600d35a4683a04452fbdbc6ccd66a61263e75",
+      "mask_sha256": "f1b20768e2035d9880a3b8e8def3e06b81d4424c2c49028c1dcd9c3757f1b685",
+      "bytes": 255238,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1263,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 56,
+    "offset": 7.7,
+    "camera": "CAM04",
+    "image": null,
+    "source": {
+      "id": "kos03/Part6",
+      "file": "kos03/Part6.jpg",
+      "mask": "kos03/Part6_label.bmp",
+      "sha256": "582424764dd6add179f3a7a76973271740c948876bf8aff081861c6e9ef5d607",
+      "mask_sha256": "a7033be1751cb7bdeba71ee0d69930ea4d296eb14f8024b80d613940fed728ca",
+      "bytes": 271420,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1259,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f3-2953eed2e3a5"
+    }
+  },
+  {
+    "seq": 57,
+    "offset": 7.84,
+    "camera": "CAM01",
+    "image": null,
+    "source": {
+      "id": "kos15/Part0",
+      "file": "kos15/Part0.jpg",
+      "mask": "kos15/Part0_label.bmp",
+      "sha256": "708af87720d1e4a953eb13eec81fc1649097911417499096c5b6a926a94837f6",
+      "mask_sha256": "0e15d2a069ec139f5e63f06c1dae61680de7b5c116ccd3a30926c20160cf5d22",
+      "bytes": 253749,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1257,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 58,
+    "offset": 7.98,
+    "camera": "CAM02",
+    "image": null,
+    "source": {
+      "id": "kos48/Part6",
+      "file": "kos48/Part6.jpg",
+      "mask": "kos48/Part6_label.bmp",
+      "sha256": "7b410eba0f7f375147f5b44722e005b95f9a30a2cf64602ea7580e5f5fbecc66",
+      "mask_sha256": "4d5e2a481647ceb65b2d5ff6c9d5e7744675fd61ad54c8ee26bd3bc7d20d99a8",
+      "bytes": 238755,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1254,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  },
+  {
+    "seq": 59,
+    "offset": 8.12,
+    "camera": "CAM03",
+    "image": null,
+    "source": {
+      "id": "kos36/Part1",
+      "file": "kos36/Part1.jpg",
+      "mask": "kos36/Part1_label.bmp",
+      "sha256": "d98a3ff8bd44faa03c8a0669f1128d40e4960093a549d28d3985bee481f96bef",
+      "mask_sha256": "78c11db90b9ab5ae1431100a5ce2f169f7995e944c79dd6cd5cf0f46ae8eca30",
+      "bytes": 251660,
+      "verdict": "OK",
+      "width": 500,
+      "height": 1261,
+      "defect_bbox": null,
+      "model_version": "tiny-unet-f2-53d7357d5f13"
+    }
+  },
+  {
+    "seq": 60,
+    "offset": 8.26,
+    "camera": "CAM04",
+    "image": 59,
+    "source": {
+      "id": "kos49/Part2",
+      "file": "kos49/Part2.jpg",
+      "mask": "kos49/Part2_label.bmp",
+      "sha256": "1978c266d2dd6e98a9af553be98648e6761458c4c393a8d0626a364958f8944f",
+      "mask_sha256": "b582c6d190d3eadecf49849894b9091461306035aa44a6b3596975cc1fdf0c9a",
+      "bytes": 233214,
+      "verdict": "NG",
+      "width": 500,
+      "height": 1255,
+      "defect_bbox": [
+        193,
+        493,
+        500,
+        551
+      ],
+      "model_version": "tiny-unet-f1-fbad302440bc"
+    }
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "n": 78,
+  "ack_p95_s": 1.017709,
+  "branch_p95_s": 1.463274,
+  "to_b_s": 2.56075,
+  "transitions": [
+    {
+      "to": "b",
+      "since_injection_s": 2.56075,
+      "reason": "business_queue_congestion",
+      "business": {
+        "ack_ms": 527.983562999907,
+        "ack_at": 1797073765.3143604,
+        "hq_health_ms": 5.468,
+        "oldest_pending_metadata_ms": 1028.119,
+        "image_rate_mbps": 8.0,
+        "primary_queue_bytes": 23012,
+        "fresh": true
+      }
+    }
+  ],
+  "false_switches": null,
+  "initial_old": 0,
+  "clear_old_s": 0.0,
+  "clear_all_old_s": 7.170336,
+  "post_production_drain_s": 5.296134,
+  "samples": 21,
+  "duration_s": 11.0014,
+  "keys": 120,
+  "images": 40,
+  "input_hash": "2585ba6f2fbb30f6a1127f844aeb95c82bb07407fc40fd5f492dbb7071c24ce7",
+  "icmp_max_median_ms": 17.0,
+  "bfd_up": true,
+  "integrity": true
+}

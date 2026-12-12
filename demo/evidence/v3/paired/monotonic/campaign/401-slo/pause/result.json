@@ -1,0 +1,20 @@
+{
+  "n": 35,
+  "ack_p95_s": 5.075077,
+  "branch_p95_s": 5.31115,
+  "to_b_s": null,
+  "transitions": [],
+  "false_switches": 0,
+  "initial_old": 36,
+  "clear_old_s": 0.647151,
+  "clear_all_old_s": 1.880141,
+  "post_production_drain_s": 1.585053,
+  "samples": 8,
+  "duration_s": 5.0005,
+  "keys": 60,
+  "images": 10,
+  "input_hash": "2fd0e3e950795c09eeaf86e6f73fcde3d9734ab1552dfdc89d390534a342350f",
+  "icmp_max_median_ms": 17.5,
+  "bfd_up": true,
+  "integrity": true
+}

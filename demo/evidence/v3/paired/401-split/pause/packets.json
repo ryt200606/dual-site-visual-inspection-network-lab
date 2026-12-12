@@ -1,0 +1,76 @@
+{
+  "start": 1797073583.8619323,
+  "end": 1797073586.1125095,
+  "tunnels": {
+    "a": {
+      "metadata": {
+        "out": {
+          "frames": 1,
+          "first": {
+            "number": 1048,
+            "at": 1797073585.464536
+          }
+        },
+        "back": {
+          "frames": 0,
+          "first": null
+        }
+      },
+      "image": {
+        "out": {
+          "frames": 0,
+          "first": null
+        },
+        "back": {
+          "frames": 0,
+          "first": null
+        }
+      },
+      "query": {
+        "out": {
+          "frames": 2,
+          "first": {
+            "number": 1040,
+            "at": 1797073584.123265
+          }
+        },
+        "back": {
+          "frames": 0,
+          "first": null
+        }
+      }
+    },
+    "b": {
+      "metadata": {
+        "out": {
+          "frames": 0,
+          "first": null
+        },
+        "back": {
+          "frames": 0,
+          "first": null
+        }
+      },
+      "image": {
+        "out": {
+          "frames": 0,
+          "first": null
+        },
+        "back": {
+          "frames": 0,
+          "first": null
+        }
+      },
+      "query": {
+        "out": {
+          "frames": 0,
+          "first": null
+        },
+        "back": {
+          "frames": 0,
+          "first": null
+        }
+      }
+    }
+  }
+}

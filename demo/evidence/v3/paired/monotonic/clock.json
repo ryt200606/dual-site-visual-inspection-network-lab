@@ -1,0 +1,11 @@
+{
+  "source": {
+    "paired_monotonic.py": "3ecd1855f79f7fe4667e51631c881a39cc698a8015249a124c460e6778e93ca6",
+    "sitecustomize.py": "878153050ffe96d9a81f802ab5e450f4c6966b32af147fab2b2cd89c0bf59ae4",
+    "paired_protocol.json": "ed3767610947840fc399fd6f5f9578336ca65b2ed05e01fc6fda69fdead2e855"
+  },
+  "monotonic_epoch_shift_s": 1797073097.467147,
+  "reason": "Full campaign repeated after a WSL wall-clock step caused negative durations. All first-attempt inputs and observations kept separately.",
+  "policy": "Fixed three paired seeds. No selection by performance. Input and fault protocol unchanged. Every timing endpoint except guest metadata_received_at uses the WSL monotonic clock.",
+  "pcap": "Original PCAP kernel timestamps use wall time. Do not compare raw packets.json time windows to monotonic times. audit_paired.py validates packet direction over each separate whole-phase capture."
+}

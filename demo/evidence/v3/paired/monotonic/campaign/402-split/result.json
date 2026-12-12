@@ -1,0 +1,42 @@
+{
+  "queue": {
+    "n": 78,
+    "ack_p95_s": 1.261281,
+    "branch_p95_s": 11.379106,
+    "to_b_s": null,
+    "transitions": [],
+    "false_switches": null,
+    "initial_old": 6,
+    "clear_old_s": 0.917816,
+    "clear_all_old_s": 7.787435,
+    "post_production_drain_s": 5.905864,
+    "samples": 22,
+    "duration_s": 11.0002,
+    "keys": 120,
+    "images": 40,
+    "input_hash": "d805e3558696ce84c4cc0e58d1f8ea2d601c7d6fadb20dd050347b5b259e749c",
+    "icmp_max_median_ms": 17.4,
+    "bfd_up": true,
+    "integrity": true
+  },
+  "pause": {
+    "n": 36,
+    "ack_p95_s": 5.155973,
+    "branch_p95_s": 5.200922,
+    "to_b_s": null,
+    "transitions": [],
+    "false_switches": 0,
+    "initial_old": 36,
+    "clear_old_s": 0.616613,
+    "clear_all_old_s": 1.825625,
+    "post_production_drain_s": 1.587603,
+    "samples": 12,
+    "duration_s": 5.0003,
+    "keys": 60,
+    "images": 10,
+    "input_hash": "8e50ea4e4d9b1742e66a1d669efbc4f7c0cdcbc95a3536538ff6acdd6484768f",
+    "icmp_max_median_ms": 17.1,
+    "bfd_up": true,
+    "integrity": true
+  }
+}
