@@ -9,6 +9,8 @@
 | 双站业务在什么网络位置运行 | 查 [站内与跨站部署](../demo/net_v3/README.md) 和 [业务状态契约](../demo/operations/README.md) | A、B 操作员分别访问本厂，主管从总部查询两厂；复检记录和原图可由同一键找回 |
 | 交换机、阵列等是否为真实测量设备 | 对照下文硬件选型和 [已记录的软件与来宾环境](../demo/evidence/v3/network/environment-lock.json) | 区分生产设计、虚拟设备配置与实际测得的时延、吞吐和恢复行为 |
 
+[报告图表索引](../demo/publication/written/README.md)将正式试验、队列配对补测和离线敏感性分析分开列出，附各自的原始记录和检查命令。
+
 ## 1　摄像源、分割模型与工作负载
 
 KolektorSDD 来自表面缺陷检测研究。教学实验保留原始 JPEG 与像素级官方掩膜，官方 ZIP 的 SHA-256 为 `65dc621693418585de9c4467d1340ea7958a6181816f0dc2883a1e8b61f9d4dc`。同一工件或相同 JPEG 哈希产生的样本放在同一隔离组；训练、选阈值、折外测试分别有成员清单。399 个视图身份对应 383 个不同 JPEG、48 个隔离组。折外预测、人工意见与官方标注分栏存储，避免用标注代替现场推理。[ViCoS 数据集及许可](https://www.vicos.si/resources/kolektorsdd/) · [原始论文](https://doi.org/10.1007/s10845-019-01476-x) · [三折清单](../demo/evidence/v3/vision/splits.json)
@@ -57,6 +59,12 @@ iSCSI 把 SCSI 命令与数据承载在 TCP/IP 上。本课设用应用来宾充
 快照与写者仲裁记录用途不同。SQLite 的备份 API 提供一致的数据库副本；课程系统还检查事件链水位、原图摘要和原实例的写入权。过期快照通过独立增量恢复，并从保留副本补取缺失原图。原 VIP 实验中，QA 在 1.075 秒后查回工单与退货，1.498 秒时主管原图和岗位查询均可用，2.079 秒时新写退货在 QA 岗可见。该故障前已确认事件损失为 0，旧写者在线写入收到 HTTP 503。两台 QEMU 来宾共用物理宿主。[SQLite 备份机制](https://sqlite.org/backup.html) · [SQLite 原子提交](https://sqlite.org/atomiccommit.html) · [快照补账](../demo/evidence/v3/operations/stale-snapshot-reconciliation.json) · [原 VIP 接管与抓包](../demo/evidence/v3/operations/role-failover/summary.json)
 
 ## 6　生产选型如何对应实验
+
+单站 4 台相机各按 15.4 W 预留，另计 30% 余量共 80.08 W，低于该配置默认的 370 W。[Cisco 交换机 PoE 预算](https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000/nb-06-cat9k-swit-plat-faq-cte-en.html)
+
+生产相机只在本地采集网内通信，使用静态地址且不设网关。[实验脚本](../demo/network.sh)为每站的相机节点配置了 .1 网关，跨网段访问由转发规则限制。现场按 256 GB 可用缓存预留，实验程序的 128 GB 待传图像上限和 128 MiB 磁盘余量保持不变。[容量计算](../demo/publication/written/reanalysis.json) · [队列实现](../demo/quality.py)
+
+[图 9 的生产设计](../demo/publication/written/san.png)用双平面、双控制器，共四条路径。两个控制器同号端口接入同一个交换平面。缩比环境只验证到单个 LIO 目标的两条虚拟路径。
 
 | 设计对象 | 在生产设计中核对什么 | 实验中的对应 |
 |---|---|---|

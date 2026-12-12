@@ -1,52 +1,49 @@
-# 面向双基地制造的视觉质检、批次处置与网络故障恢复设计
+# 双基地制造的视觉质检与网络故障恢复
 
-B 厂发现一件疑似裂纹工件时，两条广域网同时中断。操作员仍能在本地查原图、复核并隔离整批产品。备线恢复后，A 厂总部收到原图，要求抽检另一件工件，核对回执后才能放行。仓库用实操班次 `MVQShow01` 中的同一批产品 展示从离线拦货到客户退货反查的全过程。
+B 厂复检员发现一件换向器疑似有裂纹时，两条广域线路恰好都断了。这批产品还能出库吗？在实操班次 `MVQShow01` 中，分部先在本站隔离整批产品，出库请求返回 409。备线恢复后，总部调阅原图、要求另抽一件，核对复检回执后才授权放行。退货单可以反查这两件工件的原图和处置记录。
 
-| 想先做什么 | 从这里开始 | 可以看到什么 |
+[七步实操与录像](deliverables/README.md)　·　[按报告图表查证](demo/publication/written/README.md)　·　[源码导读](demo/README.md)　·　[本机复算](docs/quickstart.md)　·　[搭建实验网](docs/live-lab.md)
+
+## 从相机到总部
+
+![双基地的岗位 VLAN、VRRP、双 WAN 和总部独立存储与备份路径](demo/publication/written/topology.png)
+
+相机原图在本站 VLAN 10 送到边缘，判定和留图从 VLAN 20 发出。两厂的边界路由器通过两家运营商互联。总部归档主机终止 HTTPS，再从两块独立网卡访问同一逻辑卷。图中标注的是生产设计，实验在一台宿主机上用 WSL2、网络命名空间和 QEMU 实现。[设备与缩比条件](docs/reproduction-evidence.md) · [存储接线](demo/publication/written/san.png)
+
+## 从报告查实验
+
+| 报告位置 | 观察结果 | 记录 |
 |---|---|---|
-| **直接看演示** | [39 秒连续录像与七个现场画面](deliverables/README.md) | 比较断网时出库返回的 409 与放行后的 201，从退货单追回两幅原图。浏览网页即可看各步截图。 |
-| **读架构和源码** | [沿一件工件读六个模块](demo/README.md) | 从分部图像推理读到工单事务，再沿双 WAN 到总部归档和双平面 SAN。 |
-| **亲手复算或推理** | [本机快速开始](docs/quickstart.md) | 打开离线回放、复算正式实验，或让 CPU 对一张原图重新判定。可在 Windows、Linux 或 macOS 的相应 Python 环境操作。 |
-| **搭建双基地实验网** | [真实岗位实操](docs/live-lab.md) | 在 Windows / WSL2 / QEMU 上断开双线，从分部和总部的工作台实际完成隔离、加抽和放行。 |
-| **对照报告查数字** | [实验结果与原始记录](demo/evidence/README.md) | 按问题找到模型指标、逐轮时间戳、抓包、工单记录和存储接管终点。 |
+| 表 2、图 5　留图与容量 | 折外预测的留图数从 43 增至 64 时，原始 JPEG 字节数增加 49.9%。在生产负载假设下，按 43/399 连续留图 16 h 需预留 225.59 GB。 | [逐图预测](demo/evidence/v3/vision/oof.json) · [事后复算](demo/publication/written/reanalysis.json) |
+| 表 5、表 7　岗位与网关 | B 厂备用网关双接口接管且 HTTPS 成功首次同时见于 2.724 s。13 次探测均成功，采样间隔内是否中断仍未知。 | [岗位权限](demo/evidence/runs/MVQPowerIndexed/qa-vip-access.json) · [VRRP 观测](demo/evidence/v3/network/lan-real-1/summary.json) |
+| 图 4　业务拥塞与停服 | 仅业务队列受扰时，三组分部首见 P95 的中位数由 11.371 s 降至 2.624 s。仅暂停总部服务时，两种策略均未误切，业务感知组三次首见均略慢。 | [六次配对试验与抓包](demo/evidence/v3/paired/README.md) |
+| 图 7、表 15　恢复起点 | 备线恢复命令完成后取前 30 件，十轮首见 P95 为 2.711～3.739 s。双端转发表就绪后重新取样为 0.537～0.752 s。 | [十轮主试验与六次机制对照](demo/evidence/README.md) · [恢复过程图](demo/publication/written/recovery.png) |
+| 图 8　批次处置 | 查加抽是否使用另一幅图，再查主管签发的指令是否由边缘执行。 | [七步时间线](demo/evidence/v3/showcase/MVQShow01/session.json) · [退货反查](demo/evidence/v3/operations/return-trace.json) |
+| 图 10、表 17　恢复终点 | 匹配快照单测在 0.264 s 读回。另一场原岗位接管中，读回、追溯和新写可见依次用时 1.075、1.498、2.079 s。 | [匹配快照](demo/evidence/v3/operations/qemu-san-recovery.json) · [原岗位接管](demo/evidence/v3/operations/role-failover/summary.json) |
 
-## 一件工件怎样穿过这张网
+## 用相同输入比较两种选路方式
 
-![两个厂的岗位 VLAN、双 WAN、总部归档主机，以及独立的 SAN 和备份路径](docs/assets/topology.png)
+![种子 401 到 403 的确认与首见时间](demo/publication/written/paired.png)
 
-相机原图先在本厂 VLAN 10 送到边缘。B 厂操作员在 VLAN 40 复检，且能在断网时扣货。跨站的工单、判定和原图走各自的业务地址；总部 HTTPS 服务接收数据后，再经独立 iSCSI 网络写入阵列。软硬件选型、缩比拓扑和计时口径见[复现实验的技术依据](docs/reproduction-evidence.md)。
+每组重放相同的判定、图像和入队计划，固定微批确认与新旧 3∶1 调度。只干扰主线业务队列，保留 ICMP 和 BFD 的正常通行。种子 402 中，确认已经超过 450 ms，出口积压却一度降到 2,391 B，低于 4 KiB 的触发值，连续计数清零。该组直到 4.511 s 才首次观测到判定去回程都转入备线。图像仍留在主线，含图积压并未在每组都提前清空。
 
-## 从仓库根目录开始
+首次采集遇到系统时钟回拨，整批单独保留。图中列出按相同顺序、相同输入改用单调时钟重测的全部六轮。三组对照仅说明这一负载和故障下的结果。[试验方案](demo/net_v3/paired_protocol.json) · [有效汇总](demo/evidence/v3/paired/monotonic/campaign/summary.json) · [时钟及完整性核对](demo/evidence/v3/paired/verified.json)
+
+## 本机复核
+
+使用 Python 3.11 或更高版本。以下命令只读仓库里的时间戳、抓包与清单，无需启动虚拟机。
 
 ```shell
 git clone https://github.com/ryt200606/dual-site-visual-inspection-network-lab.git
 cd dual-site-visual-inspection-network-lab
-python tools/quickstart.py replay
+python -B -X utf8 demo/net_v3/audit_paired.py
+python -B -X utf8 demo/publication/written/reanalyse.py --check
 ```
 
-以上三行只需 Git、Python 3.11+ 和浏览器。Linux 或 macOS 若使用 `python3`，将第三行的 `python` 换为 `python3`。工具校验回放摘要后打开七个现场画面。也可下载仓库 ZIP，解压后双击 [离线实测回放.html](deliverables/质检处置_离线实测回放.html)。准备好数据与依赖后，在同一目录用 `audit` 复核记录，用 `infer` 做单图推理。[依赖安装与预期输出](docs/quickstart.md)
+第一条检查命令核验配对输入、时钟、路由和归档记录。第二条复算 16 个正式用例、阈值变化与生产容量。未下载 JPEG 时，它会明确说明使用的是冻结清单。按[数据准备步骤](docs/quickstart.md)下载原图与掩膜后，运行 `python demo/trials_v3/audit.py --lab-only` 做完整校验。只看实操也可以运行 `python tools/quickstart.py replay`。
 
-## 如何核对主要结果
+## 数据来源与许可
 
-| 验收问题 | 这次实验观察到什么 | 证据 |
-|---|---|---|
-| 模型能否单独决定放行？ | 399 幅折外视图中，52 幅实际有缺陷，检出 37 幅、漏检 15 幅，另有 6 幅误报。已隔离批次还须独立加抽与复核。 | [视觉原始指标](demo/evidence/v3/vision/metrics.json) |
-| 备线接管后新件等多久？ | 下表先对每个种子的前 30 条新件求分部首见 P95，再按组汇总。两组各 5 个种子。 | [逐轮结果与测量口径](demo/evidence/README.md) |
-| 总部何时真正恢复可用？ | 同一次原入口接管中，1.498 s 时岗位可以追溯并取回原图；2.079 s 时主管的新写入可由质检岗读到。已确认事件损失为 0。 | [原岗位接管记录](demo/evidence/v3/operations/role-failover/summary.json) |
+原始 JPEG 与掩膜来自 Kolektor Group 与 ViCoS 的 KolektorSDD，按 CC BY-NC-SA 4.0 分发。数据集作者为 Domen Tabernik、Samo Šela、Jure Skvarč 和 Danijel Skočaj。公开仓库提供三折模型与数据清单，快速开始命令会按需从作者发布处取回原始数据。[数据集与许可](https://www.vicos.si/resources/kolektorsdd/) · [原始研究论文](https://doi.org/10.1007/s10845-019-01476-x) · [逐图来源](demo/data/kolektorsdd/manifest.json)
 
-| 主方案分组 | 有效种子 | 各轮首见 P95 的中位数 | 最慢一轮 P95 | 旧件清空中位数 | 达到登记目标 |
-|---|---:|---:|---:|---:|---|
-| 设计组 201–205 | 5/5 | 0.559 s | 0.752 s | 1.072 s | 达到 |
-| 留出组 301–305 | 5/5 | 0.581 s | 0.665 s | 1.032 s | 达到 |
-
-站点、物流和故障为教学场景。网络报文、CPU 推理和存储事务在一台 Windows 宿主的缩比系统上实测。原始 JPEG 与掩膜来自 Kolektor Group 与 ViCoS 的 KolektorSDD，按 CC BY-NC-SA 4.0 分发。数据集作者为 Domen Tabernik、Samo Šela、Jure Skvarč 和 Danijel Skočaj。公开仓库提供三折模型与数据清单，快速开始命令会按需从作者发布处取回原始数据。[数据集与许可](https://www.vicos.si/resources/kolektorsdd/) · [原始研究论文](https://doi.org/10.1007/s10845-019-01476-x) · [逐图来源](demo/data/kolektorsdd/manifest.json)
-
-## 目录
-
-| 目录 | 内容 |
-|---|---|
-| [deliverables/](deliverables/README.md) | 录像、离线回放、逐步截图导览 |
-| [demo/](demo/README.md) | 运行源码、模型入口、网络与存储脚本 |
-| [demo/evidence/](demo/evidence/README.md) | 归档实验；正式网络批次 `MVQ3C` 与现场班次 `MVQShow01` 可分别复查 |
-| [tools/](tools/) | 在仓库根目录调用回放、审计、单图推理的入口 |
-| [docs/](docs/README.md) | 本机快速开始、真实组网、完整实验手册与技术依据 |
+[完整实验手册](docs/lab-manual.md) · [环境与协议](docs/reproduction-evidence.md) · [网络部署](demo/net_v3/README.md) · [工单与恢复](demo/operations/README.md) · [视觉模型](demo/vision/README.md)
