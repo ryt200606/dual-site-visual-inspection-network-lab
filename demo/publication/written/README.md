@@ -1,12 +1,12 @@
 # 报告图表与实验记录
 
-[首页](../../../README.md) · [七步实操](../../../deliverables/README.md) · [技术手册](../../../docs/reproduction-evidence.md)
+[首页](../../../README.md) · [设计报告正文](../../../docs/report.md) · [按答辩页复核](../../../docs/defense.md) · [七步实操](../../../deliverables/README.md) · [技术手册](../../../docs/reproduction-evidence.md)
 
 报告中的生产接线、按帧率所做的估算和虚拟网络实测各有不同的依据。下表按正文出现的次序列出。设备型号是生产选型，实测均在单台宿主机上完成。
 
 | 正文位置 | 查看内容 | 依据 |
 |---|---|---|
-| 表 1～3 | 业务验收、留图与容量 | [容量与阈值复算](reanalysis.json) · [验收协议](../../trials_v3/protocol.json) |
+| 表 1～3 | R1–R4 建设任务、全传与边缘上报的带宽和缓存 | [容量与阈值复算](reanalysis.json) · [验收协议](../../trials_v3/protocol.json) |
 | 图 1、表 4～7 | VLAN、岗位、供电、双网关接管 | [总拓扑](topology.png) · [站内配置](../../network.sh) · [岗位与 VRRP](../../evidence/v3/network/lan-real-1/summary.json) · [设备选型](../../../docs/reproduction-evidence.md) |
 | 图 2、3，表 8～10 | 隧道与去回程路由、软切换 | [控制器](../../wan_policy.py) · [四种 WAN 故障](../../evidence/v3/network/wan-four-verified.json) · [一次队列拥塞](../../evidence/v3/network/policy-slo-2/observations.json) |
 | 表 11 | 两个种子各自的四种传输与选路组合 | [201](../../evidence/v3/campaigns/MVQ3C/201/block-01/) · [205](../../evidence/v3/campaigns/MVQ3C/205/block-01/) |

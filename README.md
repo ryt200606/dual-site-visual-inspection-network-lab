@@ -1,6 +1,10 @@
-# 双基地制造的视觉质检与网络故障恢复
+# 双基地工业视觉质检网络设计与故障恢复验证
 
-B 厂复检员发现一件换向器疑似有裂纹时，两条广域线路恰好都断了。这批产品还能出库吗？在实操班次 `MVQShow01` 中，分部先在本站隔离整批产品，出库请求返回 409。备线恢复后，总部调阅原图、要求另抽一件，核对复检回执后才授权放行。退货单可以反查这两件工件的原图和处置记录。
+B 厂每秒采集 60 帧。如果把 JPEG 全送到 A 厂，按每帧 0.50 MB 并留两成余量，仅图片就需 **288 Mb/s**，超过主线的 200 Mb/s。让边缘主机在厂内完成判定，高峰只留 5% 的图，判定和图片合计约 **14.69 Mb/s**。这两个数是单站容量估算。
+
+两条外线同时中断时，B 厂还能拒绝已隔离批次的模拟出库。只恢复备线后，两端转发表共同指向备线，总部收到了原图，现场仍等候有效的放行回执。可以对照同一班次的 [3 个网络快照](docs/defense.md#replay) 和 [7 个操作画面](deliverables/README.md)。
+
+**[阅读五章设计报告](docs/report.md)**　·　**[按答辩页码复核实验](docs/defense.md)**　·　[运行四项核验](tools/check_network.py)
 
 [七步实操与录像](deliverables/README.md)　·　[按报告图表查证](demo/publication/written/README.md)　·　[源码导读](demo/README.md)　·　[本机复算](docs/quickstart.md)　·　[搭建实验网](docs/live-lab.md)
 
@@ -36,11 +40,12 @@ B 厂复检员发现一件换向器疑似有裂纹时，两条广域线路恰好
 ```shell
 git clone https://github.com/ryt200606/dual-site-visual-inspection-network-lab.git
 cd dual-site-visual-inspection-network-lab
+python -B -X utf8 tools/check_network.py
 python -B -X utf8 demo/net_v3/audit_paired.py
 python -B -X utf8 demo/publication/written/reanalyse.py --check
 ```
 
-第一条检查命令核验配对输入、时钟、路由和归档记录。第二条复算 16 个正式用例、阈值变化与生产容量。未下载 JPEG 时，它会明确说明使用的是冻结清单。按[数据准备步骤](docs/quickstart.md)下载原图与掩膜后，运行 `python demo/trials_v3/audit.py --lab-only` 做完整校验。只看实操也可以运行 `python tools/quickstart.py replay`。
+第一条命令核验岗位与网关、双向分流、双断恢复及存储接管。第二条核验配对输入、时钟、路由和归档记录。第三条复算 16 个正式用例、阈值变化与生产容量。未下载 JPEG 时，它会明确说明使用的是冻结清单。按[数据准备步骤](docs/quickstart.md)下载原图与掩膜后，运行 `python demo/trials_v3/audit.py --lab-only` 做完整校验。只看实操也可以运行 `python tools/quickstart.py replay`。
 
 ## 数据来源与许可
 
