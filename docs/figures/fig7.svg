@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -3.6219512193333334 1222 402.3658536386667" width="144.5mm" height="47.579268mm">
+  <title>备线恢复后的首见时延与单件记录</title>
+  <desc>每轮分别取两个时点之后入队的前 30 件。每件从自身入队计时。右栏秒数相对备线恢复命令完成，时刻按事件先后列出。</desc>
+  <g id="plot-keys">
+    <text x="1" y="30" font-size="28" font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">(a)</text>
+    <text x="50" y="30" font-size="27" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">两种取样起点下的分部首见 P95（s）</text>
+    <rect x="11" y="58" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <text x="39" y="74" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">命令完成后首 30 件</text>
+    <circle cx="340" cy="65" r="8.3" fill="#00776E" />
+    <text x="361" y="74" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">双端 FIB 就绪后首 30 件</text>
+  </g>
+  <g id="axes">
+    <text x="29" y="304.0" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">0</text>
+    <path d="M42.000,296.000 L689.000,296.000" stroke="#38464E" stroke-width="1.7" fill="none" />
+    <path d="M37.000,296.000 L42.000,296.000" stroke="#38464E" stroke-width="1.5" fill="none" />
+    <text x="29" y="255.5" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">1</text>
+    <path d="M42.000,247.500 L689.000,247.500" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M37.000,247.500 L42.000,247.500" stroke="#38464E" stroke-width="1.5" fill="none" />
+    <text x="29" y="207.0" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">2</text>
+    <path d="M42.000,199.000 L689.000,199.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M37.000,199.000 L42.000,199.000" stroke="#38464E" stroke-width="1.5" fill="none" />
+    <text x="29" y="158.5" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">3</text>
+    <path d="M42.000,150.500 L689.000,150.500" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M37.000,150.500 L42.000,150.500" stroke="#38464E" stroke-width="1.5" fill="none" />
+    <text x="29" y="110.0" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">4</text>
+    <path d="M42.000,102.000 L689.000,102.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M37.000,102.000 L42.000,102.000" stroke="#38464E" stroke-width="1.5" fill="none" />
+    <path d="M42.000,102.000 L42.000,296.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <path d="M365.500,96.000 L365.500,296.000" stroke="#9EADB7" stroke-width="1.6" fill="none" stroke-dasharray="5 5" />
+  </g>
+  <g id="seed201">
+    <rect x="68.25" y="116.03877878189087" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="75.25" cy="269.94181191921234" r="8.3" fill="#00776E" />
+    <path d="M75.250,296.000 L75.250,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="75.25" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">201</text>
+  </g>
+  <g id="seed202">
+    <rect x="132.75" y="113.5397412776947" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="139.75" cy="268.9021323919296" r="8.3" fill="#00776E" />
+    <path d="M139.750,296.000 L139.750,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="139.75" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">202</text>
+  </g>
+  <g id="seed203">
+    <rect x="197.25" y="138.30591547489166" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="204.25" cy="269.40386402606964" r="8.3" fill="#00776E" />
+    <path d="M204.250,296.000 L204.250,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="204.25" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">203</text>
+  </g>
+  <g id="seed204">
+    <rect x="261.75" y="130.68262422084808" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="268.75" cy="268.67986261844635" r="8.3" fill="#00776E" />
+    <path d="M268.750,296.000 L268.750,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="268.75" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">204</text>
+  </g>
+  <g id="seed205">
+    <rect x="326.25" y="107.63915061950684" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="333.25" cy="259.5373386144638" r="8.3" fill="#00776E" />
+    <path d="M333.250,296.000 L333.250,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="333.25" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">205</text>
+  </g>
+  <g id="seed301">
+    <rect x="390.75" y="118.2577531337738" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="397.75" cy="267.80757343769073" r="8.3" fill="#00776E" />
+    <path d="M397.750,296.000 L397.750,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="397.75" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">301</text>
+  </g>
+  <g id="seed302">
+    <rect x="455.25" y="157.51703357696533" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="462.25" cy="266.5608414411545" r="8.3" fill="#00776E" />
+    <path d="M462.250,296.000 L462.250,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="462.25" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">302</text>
+  </g>
+  <g id="seed303">
+    <rect x="519.75" y="150.83588540554047" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="526.75" cy="268.73482298851013" r="8.3" fill="#00776E" />
+    <path d="M526.750,296.000 L526.750,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="526.75" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">303</text>
+  </g>
+  <g id="seed304">
+    <rect x="584.25" y="118.55380833148956" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="591.25" cy="268.13680374622345" r="8.3" fill="#00776E" />
+    <path d="M591.250,296.000 L591.250,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="591.25" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">304</text>
+  </g>
+  <g id="seed305">
+    <rect x="648.75" y="118.81395947933197" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <circle cx="655.75" cy="263.7241208553314" r="8.3" fill="#00776E" />
+    <path d="M655.750,296.000 L655.750,302.000" stroke="#38464E" stroke-width="1.4" fill="none" />
+    <text x="655.75" y="328" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">305</text>
+  </g>
+  <g id="seed-groups">
+    <path d="M53.250,346.000 L355.250,346.000" stroke="#727E86" stroke-width="1.5" fill="none" />
+    <text x="204.25" y="381" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">设计组</text>
+    <path d="M375.750,346.000 L677.750,346.000" stroke="#727E86" stroke-width="1.5" fill="none" />
+    <text x="526.75" y="381" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">留出组</text>
+  </g>
+  <g id="item148">
+    <text x="736" y="30" font-size="28" font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">(b)</text>
+    <text x="785" y="30" font-size="27" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">种子 304 的第 148 件</text>
+    <text x="739" y="75" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">事件</text>
+    <text x="1194" y="75" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">相对时刻（s）</text>
+    <path d="M737.000,90.000 L1196.000,90.000" stroke="#38464E" stroke-width="1.7" fill="none" />
+    <rect x="745" y="106.0" width="14" height="14" fill="white" stroke="#B04E23" stroke-width="3.5" />
+    <text x="776" y="122.0" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">备线恢复命令完成</text>
+    <text x="1190" y="122.0" font-size="26" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">0.000</text>
+    <text x="776" y="167.75" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">边缘入队</text>
+    <text x="1190" y="167.75" font-size="26" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">0.107</text>
+    <circle cx="752" cy="204.5" r="8.3" fill="#00776E" />
+    <text x="776" y="213.5" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">双端 FIB 就绪</text>
+    <text x="1190" y="213.5" font-size="26" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">2.752</text>
+    <text x="776" y="259.25" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">边缘收到确认</text>
+    <text x="1190" y="259.25" font-size="26" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">3.796</text>
+    <text x="776" y="305.0" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">分部首次查见</text>
+    <text x="1190" y="305.0" font-size="26" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">3.808</text>
+    <path d="M737.000,323.000 L1196.000,323.000" stroke="#38464E" stroke-width="1.7" fill="none" />
+    <text x="739" y="359" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">该件入队时，双端路由尚未就绪。</text>
+    <text x="739" y="388" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">2 s 目标只考核就绪后首 30 件的 P95。</text>
+  </g>
+</svg>

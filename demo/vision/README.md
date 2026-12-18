@@ -12,7 +12,7 @@ python -m vision.infer evidence/v3/vision data/kolektorsdd/kos01/Part5.jpg --mas
 python -m vision.verify
 ```
 
-批次回放和新 JPEG 的统一 Python 入口如下。已知源按 JPEG 哈希选择没有看过它的模型，未知图像使用预先固定的第一折模型。API 无需知道工件号和官方标注，应用应复用已加载的会话。
+批次重放和新 JPEG 的统一 Python 入口如下。已知源按 JPEG 哈希选择没有看过它的模型，未知图像使用预先固定的第一折模型。API 无需知道工件号和官方标注，应用应复用已加载的会话。
 
 ```python
 from pathlib import Path
@@ -43,4 +43,3 @@ python -m vision.verify --out evidence/runs/vision-repeat
 正式定位指标针对全部 52 幅可见缺陷视图，包含被预测为 OK 的漏检视图。399 个业务身份对应 383 个不同 JPEG；相同 JPEG 对应不同掩膜的两个 NG 组保留各自官方参考，另计按唯一 JPEG 的图像分类指标。数据集的 50 个工件目录全部有缺陷视图，不能从本数据集推出良品工件误拦率、真实批次良率或真实退货率。CPU 耗时包含解码、预处理、ONNX、掩膜还原和输入哈希，不含磁盘、HTTP 和数据库开销。图像分数用来排序和阈值判断，不作为经校准的缺陷发生概率。
 
 数据由 Kolektor Group 提供，使用时保留发布页署名、论文引用及 CC BY-NC-SA 4.0 说明。[ViCoS 原始数据与论文](https://www.vicos.si/resources/kolektorsdd/)
-

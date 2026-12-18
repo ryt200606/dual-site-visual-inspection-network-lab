@@ -1,6 +1,6 @@
 # 报告图表与实验记录
 
-[首页](../../../README.md) · [设计报告正文](../../../docs/report.md) · [按答辩页复核](../../../docs/defense.md) · [七步实操](../../../deliverables/README.md) · [技术手册](../../../docs/reproduction-evidence.md)
+[项目首页](../../../README.md) · [设计报告](../../../docs/report.md) · [报告 PDF](../../../docs/report.pdf) · [环境与技术依据](../../../docs/reproduction-evidence.md)
 
 报告中的生产接线、按帧率所做的估算和虚拟网络实测各有不同的依据。下表按正文出现的次序列出。设备型号是生产选型，实测均在单台宿主机上完成。
 
@@ -14,9 +14,9 @@
 | 图 5、表 12～13 | 原图、掩膜、三折预测及岗位权限 | [图像清单](../../data/kolektorsdd/manifest.json) · [预测](../../evidence/v3/vision/oof.json) · [岗位事务](../../evidence/v3/operations/acceptance.json) |
 | 图 6、表 14 | 边缘待传队列、持久化与写满恢复 | [队列实现](../../quality.py) · [507 后重试](../../evidence/v3/operations/capacity.json) |
 | 图 7、表 15 | 双端路由就绪与分部可见时间 | [恢复图](recovery.png) · [正式用例](../../evidence/v3/campaigns/MVQ3C/summary.json) · [304 原始时间戳](../../evidence/v3/campaigns/MVQ3C/304/block-01/slo/trace.json) |
-| 图 8 | 加抽复核与解禁 | [质量台原始画面](../../evidence/v3/showcase/MVQShow01/stage-07.png) · [班次操作](../../evidence/v3/showcase/MVQShow01/session.json) |
+| 图 8 | 加抽复核与解禁 | [双线故障实验录像与路由快照](../../../deliverables/README.md) · [质量台原始画面](../../evidence/v3/showcase/MVQShow01/stage-07.png) · [班次操作](../../evidence/v3/showcase/MVQShow01/session.json) |
 | 图 9、表 16、18 | 四条生产路径与两条虚拟路径 | [接线图](san.png) · [虚拟存储](../../storage.sh) |
-| 图 10、表 17 | 断开单路、恢复副本及接管后的读写 | [两条路径分别中断](../../evidence/v3/operations/qemu-san-faults.json) · [匹配快照](../../evidence/v3/operations/qemu-san-recovery.json) · [过期快照](../../evidence/v3/operations/stale-snapshot-reconciliation.json) · [原岗位接管](../../evidence/v3/operations/role-failover/summary.json) |
+| 图 10、表 17 | 断开单路、恢复副本及接管后的读写 | [持续写入验收](../../evidence/runs/MVQPowerIndexed/summary.json) · [两条路径分别中断](../../evidence/v3/operations/qemu-san-faults.json) · [匹配快照](../../evidence/v3/operations/qemu-san-recovery.json) · [过期快照](../../evidence/v3/operations/stale-snapshot-reconciliation.json) · [原岗位接管](../../evidence/v3/operations/role-failover/summary.json) |
 
 ## 取样时刻为什么影响首见 P95
 
@@ -42,4 +42,12 @@ python -B -X utf8 demo/publication/written/reanalyse.py --check
 python -B -X utf8 demo/trials_v3/audit.py --lab-only
 ```
 
-未取回原图时，第二项只校验清单指纹与冻结记录。指定 `--jpeg-root demo/data/kolektorsdd` 可强制校验全部 JPEG。重新绘制需要 Pillow 和脚本指定的中文字体。[拓扑和 SAN](topology.py)、[配对结果](paired_chart.py)、[恢复时间与容量](reanalyse.py)均保留绘图源文件。重新生成恢复图时去掉 `--check`，会同时写入派生的 JSON。
+未取回原图时，第二项只校验清单指纹与冻结记录。指定 `--jpeg-root demo/data/kolektorsdd` 可强制校验全部 JPEG。
+
+## 印刷图与数据来源
+
+[报告图源](../../../docs/figures/)中的 SVG 对应图 1、2、3、4、6、7、9、10。图 5 使用数据集中的原图、模型输出及原标注，图 8 使用实验工作台截图，二者保留原始像素。归档绘图程序可用 Pillow 生成校对图，默认使用本机中文字体，输出到独立文件以保留报告插图。
+
+图 4 中的确认和首见分别从每件入队计到收到持久化确认、分部查询首次成功，包含排队。表 9 相邻正文中的 450 ms 门槛则以单次上传请求从发送到确认的用时计。同一微批最多含 8 条判定，只贡献一次请求观测。
+
+表 3 的 20 秒归档写入目标按[持续写入测试](../../acceptance.py#L300-L326)核验。断开 SAN-A 和 SAN-B 后，从断路至降级后新入队判定获确认分别为 14.028 s、13.732 s。图 10 的独立测试分别计量检测降级和随后单次写入的时间，无法从这两个时长推算连续停写时间。

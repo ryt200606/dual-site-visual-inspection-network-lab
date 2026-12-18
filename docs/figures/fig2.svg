@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="144.5mm" height="61.051250mm" viewBox="0 0 1200 507" role="img">
+  <title>主线高时延时的四类去回程</title>
+  <desc>两条 WireGuard 隧道均可用。分部请求向右，总部回程向左。图像保留在主线，其余三类改用备线。</desc>
+  <rect x="0" y="0" width="1200" height="507" fill="#FFFFFF" />
+  <g id="sites-and-path-key">
+    <text x="12" y="35" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#14191D" id="f2-label-01">B 厂分部</text>
+    <text x="144" y="35" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-02">AS 65020</text>
+    <text x="890" y="35" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#14191D" id="f2-label-03">A 厂总部</text>
+    <text x="1022" y="35" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-04">AS 65010</text>
+    <line x1="291" y1="25" x2="353" y2="25" stroke="#205F9C" stroke-width="3.8" />
+    <text x="365" y="35" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-05">主线 A（高时延）</text>
+    <line x1="578" y1="25" x2="640" y2="25" stroke="#00776E" stroke-width="3.8" stroke-dasharray="15.0485 8.4272" />
+    <text x="652" y="35" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-06">备线 B（健康）</text>
+    <line x1="10" y1="53" x2="1190" y2="53" stroke="#52606A" stroke-width="2.3" />
+  </g>
+  <g id="image-exchange">
+    <text x="12" y="90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-07">图像上传</text>
+    <text x="12" y="125" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-08">10.20.20.12/32</text>
+    <text x="890" y="90" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-09">10.10.50.12/32</text>
+    <text x="890" y="125" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-10">TCP  8444、8448</text>
+    <g id="image-request">
+      <line x1="266" y1="81" x2="510.0" y2="81" stroke="#205F9C" stroke-width="3.7" />
+      <line x1="640.0" y1="81" x2="844" y2="81" stroke="#205F9C" stroke-width="3.7" />
+      <polygon points="855,81 840,72.75 840,89.25" fill="#205F9C" />
+      <text x="575" y="90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#232B31" id="f2-label-11">留存原图</text>
+    </g>
+    <g id="image-return">
+      <line x1="277" y1="115" x2="510.0" y2="115" stroke="#205F9C" stroke-width="3.7" />
+      <line x1="640.0" y1="115" x2="855" y2="115" stroke="#205F9C" stroke-width="3.7" />
+      <polygon points="266,115 281,106.75 281,123.25" fill="#205F9C" />
+      <text x="575" y="124" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#364048" id="f2-label-12">写入确认</text>
+    </g>
+    <line x1="10" y1="141" x2="1190" y2="141" stroke="#B8C1C8" stroke-width="1.4" />
+  </g>
+  <g id="metadata-exchange">
+    <text x="12" y="176" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-13">判定上报</text>
+    <text x="12" y="211" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-14">10.20.20.11/32</text>
+    <text x="890" y="176" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-15">10.10.50.11/32</text>
+    <text x="890" y="211" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-16">TCP  8443</text>
+    <g id="metadata-request">
+      <line x1="266" y1="167" x2="510.0" y2="167" stroke="#00776E" stroke-width="3.7" stroke-dasharray="13.4361 7.5242" />
+      <line x1="640.0" y1="167" x2="844" y2="167" stroke="#00776E" stroke-width="3.7" stroke-dasharray="13.5638 7.5957" />
+      <polygon points="855,167 840,158.75 840,175.25" fill="#00776E" />
+      <text x="575" y="176" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#232B31" id="f2-label-17">判定记录</text>
+    </g>
+    <g id="metadata-return">
+      <line x1="277" y1="201" x2="497.5" y2="201" stroke="#00776E" stroke-width="3.7" stroke-dasharray="14.6609 8.2101" />
+      <line x1="652.5" y1="201" x2="855" y2="201" stroke="#00776E" stroke-width="3.7" stroke-dasharray="13.4641 7.5399" />
+      <polygon points="266,201 281,192.75 281,209.25" fill="#00776E" />
+      <text x="575" y="210" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#364048" id="f2-label-18">持久化确认</text>
+    </g>
+    <line x1="10" y1="227" x2="1190" y2="227" stroke="#B8C1C8" stroke-width="1.4" />
+  </g>
+  <g id="control-exchange">
+    <text x="12" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-19">处置同步</text>
+    <text x="12" y="297" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-20">10.20.20.13/32</text>
+    <text x="890" y="262" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-21">10.10.50.13/32</text>
+    <text x="890" y="297" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-22">TCP  8446</text>
+    <g id="control-request">
+      <line x1="266" y1="253" x2="447.5" y2="253" stroke="#00776E" stroke-width="3.7" stroke-dasharray="13.4644 7.5401" />
+      <line x1="702.5" y1="253" x2="844" y2="253" stroke="#00776E" stroke-width="3.7" stroke-dasharray="13.6583 7.6486" />
+      <polygon points="855,253 840,244.75 840,261.25" fill="#00776E" />
+      <text x="575" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#232B31" id="f2-label-23">请求工单或回传回执</text>
+    </g>
+    <g id="control-return">
+      <line x1="277" y1="287" x2="497.5" y2="287" stroke="#00776E" stroke-width="3.7" stroke-dasharray="14.6609 8.2101" />
+      <line x1="652.5" y1="287" x2="855" y2="287" stroke="#00776E" stroke-width="3.7" stroke-dasharray="13.4641 7.5399" />
+      <polygon points="266,287 281,278.75 281,295.25" fill="#00776E" />
+      <text x="575" y="296" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#364048" id="f2-label-24">工单或确认</text>
+    </g>
+    <line x1="10" y1="313" x2="1190" y2="313" stroke="#B8C1C8" stroke-width="1.4" />
+  </g>
+  <g id="query-exchange">
+    <text x="12" y="348" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-25">质检终端</text>
+    <text x="12" y="383" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-26">10.20.30.10</text>
+    <text x="890" y="348" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-27">10.10.50.11/32</text>
+    <text x="890" y="383" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-28">TCP  8445、8449</text>
+    <g id="query-request">
+      <line x1="266" y1="339" x2="510.0" y2="339" stroke="#00776E" stroke-width="3.7" stroke-dasharray="13.4361 7.5242" />
+      <line x1="640.0" y1="339" x2="844" y2="339" stroke="#00776E" stroke-width="3.7" stroke-dasharray="13.5638 7.5957" />
+      <polygon points="855,339 840,330.75 840,347.25" fill="#00776E" />
+      <text x="575" y="348" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#232B31" id="f2-label-29">只读查询</text>
+    </g>
+    <g id="query-return">
+      <line x1="277" y1="373" x2="510.0" y2="373" stroke="#00776E" stroke-width="3.7" stroke-dasharray="14.0361 7.8602" />
+      <line x1="640.0" y1="373" x2="855" y2="373" stroke="#00776E" stroke-width="3.7" stroke-dasharray="14.2952 8.0053" />
+      <polygon points="266,373 281,364.75 281,381.25" fill="#00776E" />
+      <text x="575" y="382" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#364048" id="f2-label-30">查询结果</text>
+    </g>
+  </g>
+  <g id="tunnel-prefixes-and-port-scope">
+    <line x1="10" y1="401" x2="1190" y2="401" stroke="#52606A" stroke-width="2.3" />
+    <text x="12" y="441" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-31">选路</text>
+    <text x="93" y="441" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-32">两端按目的前缀选择 WireGuard 隧道。质检回程按 10.20.30.0/24 匹配。</text>
+    <text x="12" y="483" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#232B31" id="f2-label-33">端口</text>
+    <text x="93" y="483" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f2-label-34">性能试验用 8443、8444、8445。班次同步用 8446、8448，追溯用 8449。</text>
+  </g>
+</svg>

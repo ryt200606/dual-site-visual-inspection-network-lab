@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="144.5mm" height="27.914773mm" viewBox="0 0 1200 231.8181818181818" role="img">
+  <title>判定记录的新旧轮转与持久化确认</title>
+  <desc>分部以双端转发表就绪时刻划分队列。上方是旧记录，下方是新记录。两队非空时按新新新旧取数。总部提交后逐键确认。</desc>
+  <rect x="0" y="0" width="1200" height="231.8181818181818" fill="#FFFFFF" />
+  <g id="pending">
+    <text x="12" y="30" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#232B31" id="f6-label-01">旧判定</text>
+    <text x="110" y="30" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f6-label-02">恢复时积压</text>
+    <rect x="19" y="48" width="26" height="26" fill="#FFFFFF" stroke="#205F9C" stroke-width="3.8" />
+    <rect x="71" y="48" width="26" height="26" fill="#FFFFFF" stroke="#205F9C" stroke-width="3.8" />
+    <rect x="123" y="48" width="26" height="26" fill="#FFFFFF" stroke="#205F9C" stroke-width="3.8" />
+    <rect x="175" y="48" width="26" height="26" fill="#FFFFFF" stroke="#205F9C" stroke-width="3.8" />
+    <rect x="227" y="48" width="26" height="26" fill="#FFFFFF" stroke="#205F9C" stroke-width="3.8" />
+    <polyline points="270,61 315,61 315,105" stroke="#205F9C" stroke-width="3.5" fill="none" stroke-linejoin="round" />
+  </g>
+  <g id="newly-arrived">
+    <text x="12" y="119" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#232B31" id="f6-label-03">新判定</text>
+    <text x="110" y="119" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f6-label-04">恢复后入队</text>
+    <circle cx="32" cy="150" r="13" fill="#FFFFFF" stroke="#00776E" stroke-width="3.8" />
+    <circle cx="84" cy="150" r="13" fill="#FFFFFF" stroke="#00776E" stroke-width="3.8" />
+    <circle cx="136" cy="150" r="13" fill="#FFFFFF" stroke="#00776E" stroke-width="3.8" />
+    <circle cx="188" cy="150" r="13" fill="#FFFFFF" stroke="#00776E" stroke-width="3.8" />
+    <circle cx="240" cy="150" r="13" fill="#FFFFFF" stroke="#00776E" stroke-width="3.8" />
+    <polyline points="270,150 315,150 315,105" stroke="#00776E" stroke-width="3.5" fill="none" stroke-linejoin="round" />
+  </g>
+  <g id="weighted-service">
+    <circle cx="315" cy="105" r="5" fill="#232B31" />
+    <line x1="315" y1="105" x2="396" y2="105" stroke="#232B31" stroke-width="3.6" />
+    <polygon points="406,105 390,96.20 390,113.80" fill="#232B31" />
+    <text x="585" y="33" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#232B31" id="f6-label-05">两队非空时按 3∶1 轮转</text>
+    <circle cx="454" cy="105" r="32" fill="#FFFFFF" stroke="#00776E" stroke-width="3.8" />
+    <text x="454" y="115" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#232B31" id="f6-label-06">新</text>
+    <circle cx="541" cy="105" r="32" fill="#FFFFFF" stroke="#00776E" stroke-width="3.8" />
+    <text x="541" y="115" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#232B31" id="f6-label-07">新</text>
+    <circle cx="628" cy="105" r="32" fill="#FFFFFF" stroke="#00776E" stroke-width="3.8" />
+    <text x="628" y="115" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#232B31" id="f6-label-08">新</text>
+    <rect x="683" y="73" width="64" height="64" fill="#FFFFFF" stroke="#205F9C" stroke-width="3.8" />
+    <text x="715" y="115" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#232B31" id="f6-label-09">旧</text>
+  </g>
+  <g id="metadata-exchange">
+    <line x1="774" y1="79" x2="961" y2="79" stroke="#232B31" stroke-width="3.5" />
+    <polygon points="972,79 956,70.20 956,87.80" fill="#232B31" />
+    <text x="873" y="57" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#232B31" id="f6-label-10">每批最多 8 条</text>
+    <line x1="788" y1="127" x2="972" y2="127" stroke="#232B31" stroke-width="3.5" />
+    <polygon points="774,127 790,118.20 790,135.80" fill="#232B31" />
+    <text x="873" y="164" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#232B31" id="f6-label-11">逐键确认</text>
+  </g>
+  <g id="archive-transaction">
+    <text x="1092" y="47" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#232B31" id="f6-label-12">总部归档</text>
+    <line x1="1008" y1="67" x2="1176" y2="67" stroke="#52606A" stroke-width="2" />
+    <text x="1092" y="108" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#232B31" id="f6-label-13">按原键去重</text>
+    <text x="1092" y="151" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#232B31" id="f6-label-14">提交后确认</text>
+  </g>
+  <line x1="10" y1="181" x2="1190" y2="181" stroke="#B8C1C8" stroke-width="1.7" />
+  <text x="12" y="219" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f6-label-15">以双端转发表就绪时刻分队。队内先进先出，空队跳过，未获确认的记录按原键重试。</text>
+</svg>

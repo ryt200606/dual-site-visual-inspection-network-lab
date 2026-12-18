@@ -1,6 +1,6 @@
 # 双基地网络与传输复现
 
-本工程在 WSL 2 的 Linux 网络命名空间内搭建两个基地，iSCSI 目标和总部应用各运行在一台 QEMU 来宾。原始地址、流量与 SAN 布局见[原有网络手册](../网络拓扑与排查.md)。以下命令在 WSL Ubuntu 24.04 的工程 `demo` 目录用 root 执行。首次 `lab.sh up` 下载并校验 621,284,352 字节的固定镜像，来宾从 Ubuntu 软件源安装 iSCSI 组件。
+本工程在 WSL 2 的 Linux 网络命名空间内搭建两个基地，iSCSI 目标和总部应用各运行在一台 QEMU 来宾。原始地址、流量与 SAN 布局见[网络配置与排查](../网络拓扑与排查.md)。以下命令在 WSL Ubuntu 24.04 的工程 `demo` 目录用 root 执行。首次 `lab.sh up` 下载并校验 621,284,352 字节的固定镜像，来宾从 Ubuntu 软件源安装 iSCSI 组件。
 
 ## 工作站与网络
 
@@ -57,9 +57,9 @@ python net_v3/environment.py --check-lock evidence/v3/network/release/environmen
 
 第二条命令打印对应角色的精确安装参数。视觉依赖的实装版本为 NumPy 2.5.5、Pillow 12.3.0、ONNX Runtime 1.23.2。锁中另有 WSL 的 FRR 和 SQLite 版本以及两个来宾内核版本。
 
-最后一条以双站发布后的运行环境和 15 个工程源码文件为基准核验。接管演示恢复后，总部应用来宾当前部署的五个业务模块与本地发布源码逐文件一致，`v3.sh doctor` 同时验证了模型文件、ONNX Runtime、虚拟化与网络工具。[双站发布清单](../evidence/v3/network/release/environment-release.json) · [来宾源码与启动检查](../evidence/v3/network/release/deployed-code.json)
+最后一条以双站发布后的运行环境和 15 个工程源码文件为基准核验。接管试验恢复后，总部应用来宾当前部署的五个业务模块与本地发布源码逐文件一致，`v3.sh doctor` 同时验证了模型文件、ONNX Runtime、虚拟化与网络工具。[双站发布清单](../evidence/v3/network/release/environment-release.json) · [来宾源码与启动检查](../evidence/v3/network/release/deployed-code.json)
 
-单次只让一个执行器注入链路或 SAN 故障。每次复测选择新的批次和目录，保存本轮的环境与运行号。以下演示使用独立样本，上述两个工作站、总部应用和分部边缘均须在线。
+单次只让一个执行器注入链路或 SAN 故障。每次复测选择新的批次和目录，保存本轮的环境与运行号。以下试验使用独立样本，上述两个工作站、总部应用和分部边缘均须在线。
 
 ~~~bash
 python3 net_v3/check_transport.py --out evidence/v3/network/repeat-tls.json

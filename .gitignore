@@ -6,3 +6,4 @@ __pycache__/
 *.pem
 *.key
 demo/data/kolektorsdd/kos*/
+demo/publication/written/check-*.png

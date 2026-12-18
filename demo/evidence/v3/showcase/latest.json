@@ -16,7 +16,13 @@
     "release_receipt": true,
     "return_trace": true
   },
-  "video_sha256": "6bca42681abfd90ebc2014a8de9002c981e383a7aac049faa9060d0f9852255a",
-  "replay_sha256": "4fda8e63361af4592f0269937c1b15f83be118b7ef3eb9c704dd9fe6f8589415",
-  "raw_video_sha256": "9c58c16b221eb59eecbfaf6cc25bcf4280b795f1c2072731fc8bfaf273374e93"
+  "image_sha256": {
+    "stage-01.png": "1434dd44823e8cb127ed88740c368d9e7f9acb5b8e881ff64173bcf15a71c298",
+    "stage-02.png": "6aa91f2263786ec5addc46d25b33a397f32e2beb93ea3b4360857a6e33e82681",
+    "stage-03.png": "6ff6de84fb8385fbdee7e98f56e7aa9633360c979f62f72d580a9a212900c5bd",
+    "stage-04.png": "854bc55d0ee286f39d5dd8baa476973e7969dca04889bdbb36194e4e220441bf",
+    "stage-05.png": "883256822135624825c8b5b9bc2109d1efdd0d018377d902177def271ccdd538",
+    "stage-06.png": "406de8c385765c2691fba8c2e4837855c86f2253023e01a183a168ad083eab9b",
+    "stage-07.png": "a41b87899407c8b687e335829fe3cab0f45a8e91a8ad2cf110004534b8f8304e"
+  }
 }

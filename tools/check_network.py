@@ -1,6 +1,7 @@
-"""复核答辩用的四组网络证据。仅使用 Python 标准库，不联网，不重放故障。"""
+"""按报告表 1 的 R1–R4 核验网络设计及实验记录。仅使用 Python 标准库离线读取归档文件。"""
 
 import argparse
+import hashlib
 import json
 import math
 import socket
@@ -208,10 +209,50 @@ def recovery(base):
 
 
 
-def showcase(base):
-    session = load(base / "showcase/MVQShow01/session.json")
+def report_session(base):
+    """Match every report input to its digest, including Figure 8 and its preceding observations."""
+    root = base.parents[2]
+    index = load(root / "demo/publication/sources.json")
+    inputs = index["inputs"]
+    check(len(inputs) == 24, "报告输入清单缺项")
+    for item in inputs.values():
+        path = root / item["path"]
+        with path.open("rb") as stream:
+            check(hashlib.file_digest(stream, "sha256").hexdigest() == item["sha256"], item["path"])
+    check(inputs["showcase"]["path"] == "demo/evidence/v3/showcase/latest.json", "图 8 索引")
+    key = load(base / "showcase/latest.json")
+    archived = index["runs"]["showcase"]
+    for field in ("run_id", "session", "session_sha256", "source_id", "source_sha256", "hq_sha256", "checks"):
+        check(key[field] == archived[field], f"图 8 班次字段 {field}")
+    path = root / key["session"]
+    check(path == base / "showcase/MVQShow01/session.json", "图 8 班次文件")
+    raw = path.read_bytes()
+    check(hashlib.sha256(raw).hexdigest() == key["session_sha256"], "图 8 班次摘要")
+    session = json.loads(raw)
+    check(session["mode"] == "network" and session["run_id"] == key["run_id"] == "MVQShow01",
+          "图 8 网络试验批次")
+    check(session["completed"] and not session.get("error") and session["checks"] == key["checks"]
+          and all(session["checks"].values()), "图 8 试验状态")
     frames = session["frames"]
-    check(session["mode"] == "network", "演示模式")
+    check(len(frames) == key["stages"] == len(key["image_sha256"]) == 7, "图 8 采样次数")
+    check(all(a["at"] < b["at"] for a, b in zip(frames, frames[1:])), "图 8 采样顺序")
+    for i, frame in enumerate(frames, 1):
+        name = f"stage-{i:02d}.png"
+        check(frame["image"] == name, f"图 8 第 {i} 幅截图")
+        check(hashlib.sha256((path.parent / name).read_bytes()).hexdigest() == key["image_sha256"][name], name)
+    inspections = frames[-1]["state"]["inspections"]
+    check(len(inspections) == len(archived["input_jpegs"]) == 2, "图 8 检测与加抽记录")
+    for record, expected in zip(inspections, archived["input_jpegs"]):
+        check(record["id"] == expected["record_id"] and record["source_id"] == expected["source_id"]
+              and record["image_archived"] and record["source_sha256"] == expected["source_sha256"],
+              "工件编号、图像归档与来源")
+    return session, key
+
+
+def showcase(base):
+    session, key = report_session(base)
+    frames = session["frames"]
+    print("    24 项输入摘要与图 8 关联的 7 幅原始截图校验通过")
     print("R3  MVQShow01  同一班次，主线与备线各取最近五次探测")
     for number, path, received in [(1, "a", [5, 5]), (3, None, [0, 0]), (4, "b", [0, 5])]:
         state = frames[number - 1]["telemetry"]["state"]
@@ -225,7 +266,6 @@ def showcase(base):
             check(fib["mvq-br"][f"10.10.50.{suffix}/32"] == path ==
                   fib["mvq-hq"][f"10.20.20.{suffix}/32"], f"第 {number} 帧 .{suffix} 去回程")
         print(f"    第 {number} 帧  A {received[0]}/5，B {received[1]}/5，双向路由 {(path or '不可达').upper()}")
-    key = load(base / "showcase/latest.json")
     check(key["source_sha256"] == key["hq_sha256"], "原图摘要")
     for i, confirmed in [(2, False), (3, True)]:
         record = frames[i]["state"]["inspections"][0]
@@ -247,6 +287,17 @@ def showcase(base):
 
 
 def storage(base):
+    # 表 3 的计时从断路开始，终点为降级后新入队判定的持久化确认。
+    run = load(base.parent / "runs/MVQPowerIndexed/summary.json")
+    san = run["recovery"]["tests"]["san"]
+    for side, expected in (("a", 14.0282), ("b", 13.7319)):
+        row = san["paths"][side]
+        check(row["seconds"] == san[side + "_s"] == expected <= 20, f"SAN-{side} 判定写入时限")
+        check(row["archived"] == 88 and row["images"] == row["hash_ok"] == 17,
+              f"SAN-{side} 判定与原图")
+    print("R4  持续写入试验，断路至降级后新判定获确认 %.3f s / %.3f s" % (san["a_s"], san["b_s"]))
+
+    # 图 10 另测降级检测、随后一笔退货写入，二者不能代表连续停写时间。
     path = base / "operations"
     trials = load(path / "qemu-san-faults.json")["paths_exercised"]
     check([r["path"] for r in trials] == ["a", "b"], "SAN 测试路径")

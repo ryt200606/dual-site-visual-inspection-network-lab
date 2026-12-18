@@ -1,10 +1,10 @@
 # 实验结果与原始证据
 
-查报告里的数值，可从下表选择问题，再打开相应的逐图预测、现场请求或带时间戳的网络记录。网络性能试验复用固定的折外预测序列，岗位演示则在收到 JPEG 时实际运行 CPU 模型。[源码阅读路线](../README.md) · [运行号、输入摘要及指标定义](../publication/sources.json)
+查报告里的数值，可从下表选择问题，再打开相应的逐图预测、现场请求或带时间戳的网络记录。网络性能试验复用固定的折外预测序列，图 8 的岗位试验则在收到 JPEG 时实际运行 CPU 模型。[网络与服务实现](../README.md) · [运行号、输入摘要及指标定义](../publication/sources.json)
 
 | 报告问题 | 实验中观察到的结果 | 可打开的证据 |
 | --- | --- | --- |
-| 双 WAN 都中断，现场还能控制出库吗？ | 实演 `MVQShow01` 中 B 厂保存原图与人工复核，出库返回 409。仅恢复备线后，CAM02 提供另一幅图，主管授权、边缘执行，随后出库返回 201。退货号 `MVQShow01-RETURN` 可追到该发货单。 | [七个阶段的动作、响应与状态](v3/showcase/MVQShow01/session.json) · [现场与归档 JPEG 摘要](v3/showcase/latest.json) |
+| 双 WAN 都中断，现场还能控制出库吗？ | 班次 `MVQShow01` 中 B 厂保存原图与人工复核，出库返回 409。仅恢复备线后，CAM02 提供另一幅图，主管授权、边缘执行，随后出库返回 201。退货号 `MVQShow01-RETURN` 可追到该发货单。 | [七个阶段的动作、响应与状态](v3/showcase/MVQShow01/session.json) · [现场与归档 JPEG 摘要](v3/showcase/latest.json) |
 | 裂纹预测与官方掩膜一致吗？ | 50 个工件、399 幅视图、383 个不同 JPEG，按工件与重复图像合为 48 个隔离组。三折留出预测为 TP 37、FP 6、FN 15、TN 341。精确率 86.05%，召回率 71.15%。52 幅阳性视图平均 Dice 为 0.430，包含漏检。可在逐图记录查漏检 `kos01/Part5`。 | [分类与分割指标](v3/vision/metrics.json) · [三折划分](v3/vision/splits.json) · [逐图预测、官方参考和掩膜位置](v3/vision/oof.json) · [399 幅 CPU 复算](v3/vision/replay-verification.json) |
 | 再次发现缺陷，过期放行单会被执行吗？ | 事务用例中第 3 号放行单收到 `rejected_stale`，重新加抽复核后第 6 号放行单收到 `applied`。退货单 `return-B` 经 `ship-B` 找到 B 厂 `LOT-B`，供应批 `SUP-EXERCISE-1` 又关联 A 厂 `LOT-A`。两厂不同网络命名空间的供应批查询另有独立实测。 | [命令、回执、退货与关联批](v3/operations/return-trace.json) · [逐项事务验收](v3/operations/acceptance.json) · [A、B 工位实测](v3/network/release/supplier.json) |
 | 网关接管和主线业务拥塞怎样区分？ | B 厂切断主操作网关，2.724 s 首次同时观察到备用双接口为 Master 且 HTTPS 成功，期间探针持续成功。另一次主线拥塞时，ICMP 为 16.5 ms，业务确认为 530.7 ms，总部本地探针为 5.05 ms，出口约积压 65 KiB。2.53 s 后观察到判定、查询转备线。只暂停总部归档服务时保持原路。 | [VRRP 请求与抓包目录](v3/network/lan-real-1/) · [业务感知策略逐时观察](v3/network/policy-slo-2/observations.json) · [固定分流对照](v3/network/policy-split-2/observations.json) |

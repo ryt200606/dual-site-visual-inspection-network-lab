@@ -299,7 +299,7 @@ def plot(data):
         text(271, y, name, 9.5, color=color)
         text(405, y, f"{one[key]:.3f}", 9.7, True, color=color, align="rm")
         line(271, y + 9.5, 407, y + 9.5, mid if i == 4 else faint)
-    canvas.save(HERE / "recovery.png", dpi=(576, 576))
+    canvas.save(HERE / "check-recovery.png", dpi=(576, 576))
 
 
 if __name__ == "__main__":

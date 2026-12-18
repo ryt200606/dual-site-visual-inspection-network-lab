@@ -1,4 +1,4 @@
-"""从仓库根运行回放、实验证据审计或单幅 JPEG 的 CPU 推理。"""
+"""核验网络设计报告的归档数据，或用原始 JPEG 复核图像实验。"""
 
 import argparse
 import hashlib
@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-import webbrowser
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +14,6 @@ DEMO = ROOT / "demo"
 DATA = DEMO / "data" / "kolektorsdd"
 MODELS = DEMO / "evidence" / "v3" / "vision"
 SAMPLE = "kos37/Part0"
-REPLAY = ROOT / "deliverables" / "质检处置_离线实测回放.html"
 
 
 def digest(path):
@@ -38,7 +36,7 @@ def require_packages(modules, install):
 
 
 def command(*arguments, cwd=ROOT):
-    subprocess.run([sys.executable, "-X", "utf8", *arguments], cwd=cwd, check=True)
+    subprocess.run([sys.executable, "-B", "-X", "utf8", *arguments], cwd=cwd, check=True)
 
 
 def prepare_data(archive):
@@ -56,18 +54,14 @@ def prepare_data(archive):
     command(str(fetch), *arg)
 
 
-def replay(no_open):
-    latest = DEMO / "evidence" / "v3" / "showcase" / "latest.json"
-    require_file(latest, "请取回同一仓库版本的回放索引和 deliverables 目录。")
-    require_file(REPLAY, "请取回同一仓库版本的离线 HTML。")
-    capture = json.loads(latest.read_bytes())
-    actual = digest(REPLAY)
-    if actual != capture["replay_sha256"]:
-        raise ValueError("HTML 与 showcase/latest.json 中的 SHA-256 不符，请取回同一版本的两个文件。")
-    print(f"{capture['run_id']} · {capture['stages']} 个实录阶段 · SHA-256 {actual}")
-    print(f"回放文件：{REPLAY}", flush=True)
-    if not no_open and not webbrowser.open_new_tab(REPLAY.as_uri()):
-        raise ValueError("系统未能启动默认浏览器，请复制上方地址或双击 HTML。")
+def verify():
+    """Read the archived evidence without downloading images or starting network services."""
+    print("表 1 的四项建设任务与图 8 的班次记录", flush=True)
+    command("tools/check_network.py")
+    print("图 4 的配对输入、时钟与抓包", flush=True)
+    command("demo/net_v3/audit_paired.py")
+    print("表 2 的容量、图 7 的取样时刻及 16 个用例", flush=True)
+    command("demo/publication/written/reanalyse.py", "--check")
 
 
 def audit(archive):
@@ -102,8 +96,7 @@ def infer(archive):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action")
-    view = commands.add_parser("replay", help="校验并在默认浏览器打开单文件离线回放")
-    view.add_argument("--no-open", action="store_true", help="仅校验并打印本地地址")
+    commands.add_parser("verify", help="离线核验 R1–R4、配对试验与报告数据，无需下载原图")
     check = commands.add_parser("audit", help="准备原始数据并校验 399 幅图像和网络实验记录")
     predict = commands.add_parser("infer", help=f"用留出模型对 {SAMPLE} 的原图运行一次 CPU 推理")
     for entry in (check, predict):
@@ -115,8 +108,8 @@ def main():
     if sys.version_info < (3, 11):
         parser.exit(2, "此工具需要 Python 3.11 或更高版本。\n")
     try:
-        if args.action == "replay":
-            replay(args.no_open)
+        if args.action == "verify":
+            verify()
         elif args.action == "audit":
             audit(args.archive)
         else:
@@ -124,7 +117,7 @@ def main():
     except subprocess.CalledProcessError as exc:
         print(f"{args.action} 未完成，子命令退出码 {exc.returncode}。", file=sys.stderr)
         return 1
-    except (OSError, ValueError, KeyError, webbrowser.Error) as exc:
+    except (OSError, ValueError, KeyError) as exc:
         print(f"{args.action} 未完成：{exc}", file=sys.stderr)
         return 1
     return 0

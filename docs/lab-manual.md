@@ -1,14 +1,14 @@
-# 双基地质检工程复现实验手册
+# 双基地质检网络实验复现
 
-[GitHub 实验源码、教师阅读路线与复现说明](https://github.com/ryt200606/dual-site-visual-inspection-network-lab)
+[课程设计报告](report.md) · [图表与实验证据](../demo/publication/written/README.md)
 
 [复现实验的技术依据与证据索引](https://github.com/ryt200606/dual-site-visual-inspection-network-lab/blob/main/docs/reproduction-evidence.md) 按协议、设备、源码和测量口径提供复核入口。
 
-## 1　五分钟看懂一次班次
+## 1　图 8 的岗位与取样条件
 
-交付目录里的《质检处置_连续实操.mp4》是从同一个浏览器连续录制的现场操作。《质检处置_离线实测回放.html》可双击查看七个时刻，断开互联网也可播放。打开回放第二步和第四步，对照工件 `B/CAM01/MVQShow01-LOT/1` 在分部与总部的可见状态。录像选择已知折外真阳性和另一张真阴性演示处置，模型总体精度使用全部 399 幅视图另行评价。
+[图 8 的试验记录](../deliverables/README.md)保留班次 MVQShow01 的双向转发表和执行回执。原检与加抽分别使用已知真阳性和真阴性图像，以验证断网隔离、恢复补传、工单执行和回执同步。模型性能另用全部 399 幅视图统计。
 
-在联网工作站中，岗位通过自己的 VLAN 及 HTTPS 访问系统。浏览器连接的四个本机端口分别代理岗位身份，A、B 复检台共用相同页面和各厂独立身份。复检台看本厂持久化的原图和复核意见，总部质量台签发加抽与解禁，观测台以只读身份查看总部记录与本机路由观测。手机尺寸的网页和单文件回放适合屏幕投影。实际客户、货物和工厂均由带编号的教学记录代表。
+在联网工作站中，岗位通过自己的 VLAN 及 HTTPS 访问系统。浏览器连接的四个本机端口分别代理岗位身份，A、B 复检台共用相同页面和各厂独立身份。复检台看本厂持久化的原图和复核意见，总部质量台签发加抽与解禁，观测台以只读身份查看总部记录与本机路由观测。实际客户、货物和工厂均由带编号的教学记录代表。
 
 | 岗位 | 本机入口 | 对应路径与职责 |
 |---|---|---|
@@ -33,7 +33,7 @@ wsl -d Ubuntu-24.04 -u root --exec bash v3.sh status
 
 安装前可从[软件与环境版本清单](../demo/evidence/v3/network/environment-lock.json)检查 Windows、WSL 与两台来宾的直接依赖。在 demo 下执行 `python net_v3/environment.py --install-args host --from-lock evidence/v3/network/environment-lock.json` 可打印带准确版本的包安装命令；`app` 和 `san` 分别对应两台来宾。公开克隆仅附原图清单，下面的数据命令使用已装 Pillow 的视觉虚拟环境下载并校验原 JPEG 和官方掩膜；完整教学包可用同一命令校验已有文件。
 
-在 Ubuntu 24.04 的 demo 目录执行下列命令。WSL 内核需要 veth、802.1Q、bridge、VRRP macvlan、WireGuard、HTB、NetEm；虚机优先使用 KVM，TCG 可用于功能检查，时延应重新标明环境。镜像脚本锁定 Noble 20261017，完整 SHA-256 为 `04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94`。脚本检查下载内容后才建立来宾盘。两台来宾分别提供 target 和 initiator，后者的另一个 virtio 卷用于恢复。CPU 推理只需安装运行依赖；重放交付录像或查验纸面结论无需安装训练环境。
+在 Ubuntu 24.04 的 demo 目录执行下列命令。WSL 内核需要 veth、802.1Q、bridge、VRRP macvlan、WireGuard、HTB、NetEm；虚机优先使用 KVM，TCG 可用于功能检查，时延应重新标明环境。镜像脚本锁定 Noble 20261017，完整 SHA-256 为 `04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94`。脚本检查下载内容后才建立来宾盘。两台来宾分别提供 target 和 initiator，后者的另一个 virtio 卷用于恢复。CPU 推理只需安装运行依赖；复核报告数据无需安装训练环境。
 
 ~~~bash
 sudo apt-get update
@@ -50,7 +50,7 @@ sudo bash v3.sh status
 
 ## 3　用一个新批次现场验证
 
-下表以运行号 `Lab42` 为例。工件键中的站点、相机、采集批、序号确定一条记录；生产批和供应批是独立字段。重新演示时将表中所有 `Lab42` 换成新的标识。先打开各岗位。命令以在 WSL 的 demo 目录执行为例，各条只操作课程网络。
+下表以运行号 `Lab42` 为例。工件键中的站点、相机、采集批、序号确定一条记录；生产批和供应批是独立字段。重新试验时将表中所有 `Lab42` 换成新的标识。先打开各岗位。命令以在 WSL 的 demo 目录执行为例，各条只操作课程网络。
 
 | 步骤 | 岗位和动作 | 当场核对 |
 |---|---|---|
@@ -82,7 +82,7 @@ sudo bash v3.sh status
 wsl -d Ubuntu-24.04 -u root --exec python3 trials_v3/campaign.py run NewV3
 ~~~
 
-独立推理采用 `python -m vision.infer evidence/v3/vision data/kolektorsdd/kos37/Part0.jpg`。已知 JPEG 通过无标签的哈希表选择留出模型，未知图使用登记的第一折。指标含 399 个身份、383 个不同 JPEG；52 个官方阳性视图参与定位评价，漏检视图也计入。推理后再与原标注比对，人工复核有独立字段。本次网络长测固定预测，现场实操另行记录在线推理和网络同时工作。重训参数和防泄漏成员见视觉说明。
+独立推理采用 `python -m vision.infer evidence/v3/vision data/kolektorsdd/kos37/Part0.jpg`。已知 JPEG 通过无标签的哈希表选择留出模型，未知图使用登记的第一折。指标含 399 个身份、383 个不同 JPEG；52 个官方阳性视图参与定位评价，漏检视图也计入。推理后再与原标注比对，人工复核有独立字段。本次网络长测固定预测，岗位试验另行记录在线推理和网络同时工作。重训参数和防泄漏成员见视觉说明。
 
 ## 5　故障、回滚与证据检查
 

@@ -201,7 +201,7 @@ def topology():
     p.text(1121,616,"iSCSI",25,bold=True)
     p.text(1121,661,"TCP 3260",22,SUB)
     p.text(1121,706,"MPIO",24,SUB)
-    p.save("topology.png")
+    p.save("check-topology.png")
 
 
 def san():
@@ -241,7 +241,7 @@ def san():
     p.line([(8,430),(1192,430)],RULE,2)
     p.text(8,462,"缩比实测",28,bold=True,align="l")
     p.text(164,463,"两条虚拟路径接同一 LIO 目标，验证单路故障后同一卷可继续写入。",24,SUB,align="l")
-    p.save("san.png")
+    p.save("check-san.png")
 
 
 if __name__ == "__main__":

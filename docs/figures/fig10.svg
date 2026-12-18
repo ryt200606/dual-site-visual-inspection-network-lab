@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="144.5mm" height="23.029688mm" viewBox="0 0 1200 191.25" role="img">
+  <title>独立试验的分段时长与累计时刻</title>
+  <desc>左侧分别测量路径退化检测和随后单次写入。右侧三次岗位观测共用发起冻结旧主写权的零点，线段长度与累计时间成正比。</desc>
+  <rect x="0" y="0" width="1200" height="191.25" fill="#FFFFFF" />
+  <g id="a-san-path-test">
+    <text x="10" y="30" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#14191D" id="f10-label-01">(a)</text>
+    <text x="65" y="30" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#14191D" id="f10-label-02">单路中断</text>
+    <text x="196" y="30" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-03">检测与写入分别计时</text>
+    <line x1="10" y1="46" x2="478" y2="46" stroke="#52606A" stroke-width="2" />
+    <text x="12" y="78" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#232B31" id="f10-label-04">断开</text>
+    <text x="237" y="78" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="end" fill="#232B31" id="f10-label-05">检出退化</text>
+    <text x="476" y="78" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="end" fill="#232B31" id="f10-label-06">随后单次写入</text>
+    <line x1="10" y1="91" x2="478" y2="91" stroke="#B8C1C8" stroke-width="1.6" />
+    <g id="failed-plane-A">
+      <text x="13" y="127" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-07">SAN-A</text>
+      <text x="237" y="127" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="end" fill="#232B31" id="f10-label-08">9.804 s</text>
+      <text x="274" y="127" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-09">经 B</text>
+      <text x="476" y="127" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="end" fill="#232B31" id="f10-label-10">0.137 s</text>
+    </g>
+    <g id="failed-plane-B">
+      <text x="13" y="172" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-11">SAN-B</text>
+      <text x="237" y="172" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="end" fill="#232B31" id="f10-label-12">9.223 s</text>
+      <text x="274" y="172" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-13">经 A</text>
+      <text x="476" y="172" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" text-anchor="end" fill="#232B31" id="f10-label-14">0.128 s</text>
+    </g>
+  </g>
+  <line x1="505" y1="7" x2="505" y2="185" stroke="#B8C1C8" stroke-width="2" />
+  <g id="b-same-address-service-takeover">
+    <text x="534" y="30" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#14191D" id="f10-label-15">(b)</text>
+    <text x="589" y="30" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#14191D" id="f10-label-16">岗位接管</text>
+    <text x="720" y="30" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-17">发起冻结旧主写权后的累计时间</text>
+    <line x1="534" y1="46" x2="1190" y2="46" stroke="#52606A" stroke-width="2" />
+    <line x1="799" y1="60" x2="799" y2="180" stroke="#52606A" stroke-width="2.2" />
+    <g id="elapsed-1">
+      <text x="534" y="83" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-18">质检读回退货和工单</text>
+      <line x1="799" y1="74" x2="933.4125" y2="74" stroke="#324D62" stroke-width="3.8" />
+      <circle cx="933.4125" cy="74" r="7.8" fill="#324D62" />
+      <text x="950.4125" y="83" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-19">1.075 s</text>
+    </g>
+    <g id="elapsed-2">
+      <text x="534" y="129" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-20">两岗追溯，主管核图</text>
+      <line x1="799" y1="120" x2="986.2625" y2="120" stroke="#324D62" stroke-width="3.8" />
+      <circle cx="986.2625" cy="120" r="7.8" fill="#324D62" />
+      <text x="1003.2625" y="129" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-21">1.498 s</text>
+    </g>
+    <g id="elapsed-3">
+      <text x="534" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-22">质检读到新退货单</text>
+      <line x1="799" y1="166" x2="1058.9" y2="166" stroke="#324D62" stroke-width="3.8" />
+      <circle cx="1058.9" cy="166" r="7.8" fill="#324D62" />
+      <text x="1075.9" y="175" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#232B31" id="f10-label-23">2.079 s</text>
+    </g>
+  </g>
+</svg>

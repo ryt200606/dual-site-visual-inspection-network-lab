@@ -431,7 +431,7 @@ def record(run_id):
     modes("adaptive", "adaptive")
     process = lab.producer("B", batch, 45, .55, 3, out / "producer.jsonl")
     try:
-        phase(batch, "演示批次开始，判定与留样经主路上传")
+        phase(batch, "试验批次开始，判定与留样经主路上传")
         lab.wait_for(lambda: archive_batch(batch)["complete"] >= 4, 12, "missing baseline archive")
         capture("主路稳定 · 判定与留样陆续归档")
         lab.network("wan", "a", "degraded")

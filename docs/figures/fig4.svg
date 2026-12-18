@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -3.2195121951666668 1222 357.6585365903333" width="144.5mm" height="42.292683mm">
+  <title>拥塞窗口内三组配对试验</title>
+  <desc>每列独立从零起算，业务确认上限 2 秒，分部首见上限 12 秒，备线切换上限 5 秒。未发生切换时不画条。</desc>
+  <g id="labels">
+    <text x="36" y="30" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" fill="#000000" text-anchor="middle">种子</text>
+    <text x="36" y="89" font-size="27" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">401</text>
+    <text x="36" y="165" font-size="27" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">402</text>
+    <text x="36" y="241" font-size="27" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">403</text>
+    <path d="M2.000,119.000 L1196.000,119.000" stroke="#DEE4E7" stroke-width="1.15" fill="none" />
+    <path d="M2.000,195.000 L1196.000,195.000" stroke="#DEE4E7" stroke-width="1.15" fill="none" />
+  </g>
+  <g id="axis-ack_p95_s">
+    <text x="92" y="30" font-size="28" font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">(a)</text>
+    <text x="141" y="30" font-size="27" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">业务确认 P95（s）</text>
+    <path d="M95.000,48.000 L95.000,267.000" stroke="#38464E" stroke-width="1.7" fill="none" />
+    <path d="M95.000,267.000 L95.000,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="95.0" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">0</text>
+    <path d="M159.500,48.000 L159.500,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M159.500,267.000 L159.500,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="159.5" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">0.5</text>
+    <path d="M224.000,48.000 L224.000,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M224.000,267.000 L224.000,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="224.0" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">1</text>
+    <path d="M288.500,48.000 L288.500,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M288.500,267.000 L288.500,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="288.5" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">1.5</text>
+    <path d="M353.000,48.000 L353.000,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M353.000,267.000 L353.000,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="353.0" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">2</text>
+    <path d="M95.000,267.000 L353.000,267.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+  </g>
+  <g id="ack_p95_s-seed401-split">
+    <rect x="96.4" y="61.65" width="178.71525499999998" height="12.7" fill="white" stroke="#205F9C" stroke-width="2.8" />
+    <text x="434" y="77" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">1.407</text>
+  </g>
+  <g id="ack_p95_s-seed401-slo">
+    <rect x="95" y="86.25" width="118.93516199999999" height="15.5" fill="#00776E" />
+    <text x="434" y="103" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">0.922</text>
+  </g>
+  <g id="ack_p95_s-seed402-split">
+    <rect x="96.4" y="137.65" width="159.905249" height="12.7" fill="white" stroke="#205F9C" stroke-width="2.8" />
+    <text x="434" y="153" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">1.261</text>
+  </g>
+  <g id="ack_p95_s-seed402-slo">
+    <rect x="95" y="162.25" width="136.089711" height="15.5" fill="#00776E" />
+    <text x="434" y="179" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">1.055</text>
+  </g>
+  <g id="ack_p95_s-seed403-split">
+    <rect x="96.4" y="213.65" width="241.174862" height="12.7" fill="white" stroke="#205F9C" stroke-width="2.8" />
+    <text x="434" y="229" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">1.891</text>
+  </g>
+  <g id="ack_p95_s-seed403-slo">
+    <rect x="95" y="238.25" width="137.577081" height="15.5" fill="#00776E" />
+    <text x="434" y="255" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">1.066</text>
+  </g>
+  <g id="axis-branch_p95_s">
+    <text x="481" y="30" font-size="28" font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">(b)</text>
+    <text x="530" y="30" font-size="27" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">分部首见 P95（s）</text>
+    <path d="M484.000,48.000 L484.000,267.000" stroke="#38464E" stroke-width="1.7" fill="none" />
+    <path d="M484.000,267.000 L484.000,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="484.0" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">0</text>
+    <path d="M547.250,48.000 L547.250,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M547.250,267.000 L547.250,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="547.25" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">3</text>
+    <path d="M610.500,48.000 L610.500,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M610.500,267.000 L610.500,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="610.5" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">6</text>
+    <path d="M673.750,48.000 L673.750,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M673.750,267.000 L673.750,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="673.75" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">9</text>
+    <path d="M737.000,48.000 L737.000,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M737.000,267.000 L737.000,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="737.0" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">12</text>
+    <path d="M484.000,267.000 L737.000,267.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+  </g>
+  <g id="branch_p95_s-seed401-split">
+    <rect x="485.4" y="61.65" width="236.93569491666668" height="12.7" fill="white" stroke="#205F9C" stroke-width="2.8" />
+    <text x="830" y="77" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">11.371</text>
+  </g>
+  <g id="branch_p95_s-seed401-slo">
+    <rect x="484" y="86.25" width="46.52598316666666" height="15.5" fill="#00776E" />
+    <text x="830" y="103" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">2.207</text>
+  </g>
+  <g id="branch_p95_s-seed402-split">
+    <rect x="485.4" y="137.65" width="237.1094848333333" height="12.7" fill="white" stroke="#205F9C" stroke-width="2.8" />
+    <text x="830" y="153" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">11.379</text>
+  </g>
+  <g id="branch_p95_s-seed402-slo">
+    <rect x="484" y="162.25" width="95.51152691666668" height="15.5" fill="#00776E" />
+    <text x="830" y="179" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">4.530</text>
+  </g>
+  <g id="branch_p95_s-seed403-split">
+    <rect x="485.4" y="213.65" width="236.38554641666664" height="12.7" fill="white" stroke="#205F9C" stroke-width="2.8" />
+    <text x="830" y="229" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">11.345</text>
+  </g>
+  <g id="branch_p95_s-seed403-slo">
+    <rect x="484" y="238.25" width="55.31366408333333" height="15.5" fill="#00776E" />
+    <text x="830" y="255" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">2.624</text>
+  </g>
+  <g id="axis-to_b_s">
+    <text x="878" y="30" font-size="28" font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">(c)</text>
+    <text x="927" y="30" font-size="27" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" fill="#000000" text-anchor="start">切至备线用时（s）</text>
+    <path d="M881.000,48.000 L881.000,267.000" stroke="#38464E" stroke-width="1.7" fill="none" />
+    <path d="M881.000,267.000 L881.000,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="881.0" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">0</text>
+    <path d="M926.400,48.000 L926.400,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M926.400,267.000 L926.400,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="926.4" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">1</text>
+    <path d="M971.800,48.000 L971.800,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M971.800,267.000 L971.800,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="971.8" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">2</text>
+    <path d="M1017.200,48.000 L1017.200,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M1017.200,267.000 L1017.200,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="1017.2" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">3</text>
+    <path d="M1062.600,48.000 L1062.600,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M1062.600,267.000 L1062.600,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="1062.6" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">4</text>
+    <path d="M1108.000,48.000 L1108.000,267.000" stroke="#CBD3D8" stroke-width="1.2" fill="none" />
+    <path d="M1108.000,267.000 L1108.000,273.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+    <text x="1108.0" y="299" font-size="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="middle">5</text>
+    <path d="M881.000,267.000 L1108.000,267.000" stroke="#38464E" stroke-width="1.6" fill="none" />
+  </g>
+  <g id="to_b_s-seed401-split">
+    <text x="1192" y="76" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">未切换</text>
+  </g>
+  <g id="to_b_s-seed401-slo">
+    <rect x="881" y="86.25" width="134.318624" height="15.5" fill="#00776E" />
+    <text x="1192" y="103" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">2.959</text>
+  </g>
+  <g id="to_b_s-seed402-split">
+    <text x="1192" y="152" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">未切换</text>
+  </g>
+  <g id="to_b_s-seed402-slo">
+    <rect x="881" y="162.25" width="204.791682" height="15.5" fill="#00776E" />
+    <text x="1192" y="179" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">4.511</text>
+  </g>
+  <g id="to_b_s-seed403-split">
+    <text x="1192" y="228" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">未切换</text>
+  </g>
+  <g id="to_b_s-seed403-slo">
+    <rect x="881" y="238.25" width="139.889204" height="15.5" fill="#00776E" />
+    <text x="1192" y="255" font-size="25" font-family="Arial, Liberation Sans, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">3.081</text>
+  </g>
+  <g id="legend">
+    <rect x="55.4" y="326.65" width="51.2" height="12.7" fill="white" stroke="#205F9C" stroke-width="2.8" />
+    <text x="123" y="342" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">仅看隧道探测</text>
+    <rect x="335" y="325.25" width="54" height="15.5" fill="#00776E" />
+    <text x="405" y="342" font-size="25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="start">加入业务观测</text>
+    <text x="1194" y="342" font-size="24" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="normal" fill="#000000" text-anchor="end">切换计时从注入拥塞到判定流切至备线 B。</text>
+  </g>
+</svg>

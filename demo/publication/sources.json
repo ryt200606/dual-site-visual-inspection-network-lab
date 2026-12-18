@@ -1,5 +1,5 @@
 {
-  "title": "面向双基地制造的视觉质检、批次处置与网络故障恢复设计",
+  "title": "双基地工业视觉质检网络设计与故障恢复验证",
   "metric_definitions": {
     "branch_p95_s": "双向元数据 FIB 首次同时落在备线 B 后，首 30 条新入队记录从分部持久化至 mvq-qa 首次经原接口查见总部的延迟，取最近秩 P95。缺失按无穷大计。",
     "hq_observer": "次要总部列来自宿主对旧查询8445的观察；真实主管权限和业务写操作由mvq-supervisor另测；工程版质检岗位通过8449查询处置及退货。",
@@ -270,7 +270,7 @@
     },
     "showcase": {
       "path": "demo/evidence/v3/showcase/latest.json",
-      "sha256": "118184f1e144d73e42696500750acc866258fe65a004b7be07eafd4ae6cfa74d"
+      "sha256": "a898e7a02dae1ad7a8b1bedeabf883df8ab5ea3bd3dead3c2d7ac30781bc160d"
     },
     "lan": {
       "path": "demo/evidence/v3/network/lan-real-1/summary.json",
@@ -337,5 +337,5 @@
       "sha256": "a97b884e3b8b988dd2c3ee62a8f1579f85c38cbd66f4785946578103a6031059"
     }
   },
-  "distribution": "Public teaching source, virtual network evidence and reproduction inputs. Office grading templates remain in the local course submission."
+  "distribution": "网络设计报告、虚拟网络实验记录与复算依据。"
 }

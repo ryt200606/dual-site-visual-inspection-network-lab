@@ -1,4 +1,4 @@
-"""Check packaged measurements from original JPEGs, event timestamps, and released files. No network or inference."""
+"""Verify report inputs, the original JPEGs, event times and network measurements offline."""
 import argparse
 from bisect import bisect_left, bisect_right
 from collections import Counter
@@ -15,6 +15,8 @@ ROOT = DEMO.parent
 EVIDENCE = DEMO / "evidence" / "v3"
 sys.path.insert(0, str(DEMO))
 import analyze_split
+sys.path.insert(0, str(ROOT / "tools"))
+from check_network import report_session
 
 
 def read(path):
@@ -133,25 +135,10 @@ def verify_campaign(name, images):
     return results
 
 
-def delivery(office=True):
-    latest = read(EVIDENCE / "showcase" / "latest.json")
-    dest = ROOT / "deliverables"
-    for field, name in (("video_sha256", "质检处置_连续实操.mp4"), ("replay_sha256", "质检处置_离线实测回放.html")):
-        check(sha(dest / name) == latest[field], name)
-    check(sha(ROOT / latest["session"]) == latest["session_sha256"], latest["session"])
-    if not office:
-        return
-    for name, digest in read(DEMO / "publication" / "validation.json")["sha256"].items():
-        check(sha(dest / name) == digest, name)
-    for src in read(DEMO / "publication" / "sources.json")["inputs"].values():
-        if src and src.get("sha256"):
-            check(sha(ROOT / src["path"]) == src["sha256"], src["path"])
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--campaign", default="MVQ3C")
-    parser.add_argument("--lab-only", action="store_true", help="Verify public experiment and replay without local teaching templates and Office submissions")
+    parser.add_argument("--lab-only", action="store_true", help="Verify the public report evidence (default)")
     parser.add_argument("--trial", type=Path, help="Check a single completed new trial without any service calls")
     args = parser.parse_args()
     images, confusion = vision()
@@ -160,6 +147,8 @@ if __name__ == "__main__":
         print("Verified original JPEGs, predictions and trial", args.trial)
     else:
         groups = verify_campaign(args.campaign, images)
-        delivery(office=not args.lab_only)
-        print(json.dumps({"run_id": args.campaign, "views": len(images), "confusion": confusion, "groups": groups, "delivery_files_verified": True}, indent=2))
+        session, _ = report_session(EVIDENCE)
+        print(json.dumps({"run_id": args.campaign, "views": len(images), "confusion": confusion,
+                          "groups": groups, "report_inputs_verified": True,
+                          "figure_8_frames": len(session["frames"])}, indent=2))
 

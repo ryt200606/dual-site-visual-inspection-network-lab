@@ -1,6 +1,6 @@
 # 复现实验的技术依据与证据索引
 
-这份说明供检查源码、重建环境或复算数字时查阅。先按 [本机快速开始](quickstart.md) 准备原始数据，随后可按下表选择验证深度。归档实验号为 `MVQ3C`，现场实操批次为 `MVQShow01`。
+这份说明供检查源码、重建环境或复算数字时查阅。先按 [本机快速开始](quickstart.md) 准备原始数据，随后可按下表选择验证深度。归档实验号为 `MVQ3C`，图 8 试验批次为 `MVQShow01`。
 
 | 要回答的问题 | 从哪里入手 | 复核终点 |
 |---|---|---|
@@ -15,7 +15,7 @@
 
 KolektorSDD 来自表面缺陷检测研究。教学实验保留原始 JPEG 与像素级官方掩膜，官方 ZIP 的 SHA-256 为 `65dc621693418585de9c4467d1340ea7958a6181816f0dc2883a1e8b61f9d4dc`。同一工件或相同 JPEG 哈希产生的样本放在同一隔离组；训练、选阈值、折外测试分别有成员清单。399 个视图身份对应 383 个不同 JPEG、48 个隔离组。折外预测、人工意见与官方标注分栏存储，避免用标注代替现场推理。[ViCoS 数据集及许可](https://www.vicos.si/resources/kolektorsdd/) · [原始论文](https://doi.org/10.1007/s10845-019-01476-x) · [三折清单](../demo/evidence/v3/vision/splits.json)
 
-推理入口对 JPEG 解码、灰度缩放、通过 ONNX Runtime 的 CPU 执行提供程序计算、将预测掩膜还原至原图尺寸。现场按 JPEG 哈希选已登记折外模型。含新 JPEG 的实验必须保存模型版本与输入哈希，单图耗时也需注明线程、是否预热及计时边界。定位指标使用全部阳性图，包括漏检图。正式网络性能试验固定这份预测序列，同种子各配置接收相同输入；独立现场演示则真的调用推理器。[ONNX Runtime Python 官方示例](https://onnxruntime.ai/docs/get-started/with-python.html) · [推理源码](../demo/vision/infer.py) · [折外实测](../demo/evidence/v3/vision/metrics.json) · [现场时间线](../demo/evidence/v3/showcase/MVQShow01/session.json)
+推理入口对 JPEG 解码、灰度缩放、通过 ONNX Runtime 的 CPU 执行提供程序计算、将预测掩膜还原至原图尺寸。现场按 JPEG 哈希选已登记折外模型。含新 JPEG 的实验必须保存模型版本与输入哈希，单图耗时也需注明线程、是否预热及计时边界。定位指标使用全部阳性图，包括漏检图。正式网络性能试验固定这份预测序列，同种子各配置接收相同输入；图 8 的独立试验在现场 CPU 上执行推理。[ONNX Runtime Python 官方示例](https://onnxruntime.ai/docs/get-started/with-python.html) · [推理源码](../demo/vision/infer.py) · [折外实测](../demo/evidence/v3/vision/metrics.json) · [现场时间线](../demo/evidence/v3/showcase/MVQShow01/session.json)
 
 ## 2　站内接入、岗位权限与网关冗余
 

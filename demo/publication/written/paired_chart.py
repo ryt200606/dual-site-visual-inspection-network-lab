@@ -78,7 +78,7 @@ def draw_figure(pairs):
             else:
                 label(371, y, f"{q['to_b_s']:.3f}", size=9.7, bold=True, color=color)
         hline(center + 17, faint if i < 2 else rule, 0.6)
-    image.save(HERE / "paired.png", dpi=(576, 576))
+    image.save(HERE / "check-paired.png", dpi=(576, 576))
 
 
 if __name__ == "__main__":
