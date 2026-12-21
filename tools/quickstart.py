@@ -58,11 +58,11 @@ def verify():
     """Read the archived evidence without downloading images or starting network services."""
     print("三地容灾实测及日志核验",flush=True)
     command("demo/v4/audit.py","--manifest-only")
-    print("双站基线，原表 1 的四项建设任务与图 8 的班次记录", flush=True)
+    print("双站基线档案的建设任务与班次记录", flush=True)
     command("tools/check_network.py")
-    print("图 4 的配对输入、时钟与抓包", flush=True)
+    print("双站拥塞配对的输入、时钟与抓包（本版报告图 3）", flush=True)
     command("demo/net_v3/audit_paired.py")
-    print("表 2 的容量、图 7 的取样时刻及 16 个用例", flush=True)
+    print("双站容量、恢复取样时刻及 16 个用例（本版报告表 2、图 4）", flush=True)
     command("demo/publication/written/reanalyse.py", "--check")
 
 
