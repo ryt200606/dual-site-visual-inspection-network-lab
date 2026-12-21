@@ -1,0 +1,15 @@
+10.10.50.0/24 nhid 52 via 10.255.1.1 dev wg-a metric 20 
+10.10.50.11 nhid 52 via 10.255.1.1 dev wg-a metric 20 
+10.10.50.12 nhid 52 via 10.255.1.1 dev wg-a metric 20 
+10.10.50.13 nhid 52 via 10.255.1.1 dev wg-a metric 20 
+		iifname "wg-*" oifname "toha" ip saddr 10.10.50.21 ip daddr 10.20.20.21 udp dport 51101 counter packets 816 bytes 141344 accept comment "mq4-isolink" # handle 43
+		iifname "toha" oifname "wg-*" ip saddr 10.20.20.21 ip daddr 10.10.50.21 udp dport 51101 counter packets 826 bytes 151432 accept comment "mq4-isolink" # handle 42
+10.20.20.0/24 nhid 54 via 10.255.1.2 dev wg-a metric 20 
+10.20.20.11 nhid 54 via 10.255.1.2 dev wg-a metric 20 
+10.20.20.12 nhid 54 via 10.255.1.2 dev wg-a metric 20 
+10.20.20.13 nhid 54 via 10.255.1.2 dev wg-a metric 20 
+10.20.30.0/24 nhid 54 via 10.255.1.2 dev wg-a metric 20 
+		iifname "wg-*" oifname "toha" ip saddr 10.20.20.21 ip daddr 10.10.50.21 udp dport 51101 counter packets 826 bytes 151432 accept comment "mq4-isolink" # handle 48
+		iifname "toha" oifname "wg-*" ip saddr 10.10.50.21 ip daddr 10.20.20.21 udp dport 51101 counter packets 816 bytes 141344 accept comment "mq4-isolink" # handle 47
+LAB-PEER-1	10.20.20.21:51101
+LAB-PEER-3	10.10.50.21:51101

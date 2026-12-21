@@ -1,0 +1,2 @@
+a 200 {"digest":"abebfa07842a5adfaaf1c4a0901a696c11b6bf069f3313b7d9fc51d3f6fe607e","epoch":47,"head":1173,"online_s":78.406,"owner":"a","ready":true,"site":"a"}
+b 200 {"digest":"abebfa07842a5adfaaf1c4a0901a696c11b6bf069f3313b7d9fc51d3f6fe607e","epoch":47,"head":1173,"online_s":182.211,"owner":"a","ready":false,"site":"b"}

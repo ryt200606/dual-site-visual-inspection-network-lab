@@ -1,0 +1,66 @@
+{
+ "matrix": "03",
+ "scope": "SQLite, fixed JPEGs and OOF replay. OfflineModel simulates HQ and peer.",
+ "lot": "common",
+ "local_ok": "kos01/Part0",
+ "remote_ng_before_partition": "kos05/Part5",
+ "directions": {
+  "a->b": 10,
+  "b->a": 10
+ },
+ "stages": [
+  "disconnected",
+  "reconnected_before_risk_upload",
+  "risk_uploaded"
+ ],
+ "fields": [
+  "risk_site_pending",
+  "mock_hq_risk_version",
+  "refusal"
+ ],
+ "observed_in_every_run": [
+  [
+   2,
+   0,
+   "peer_offline"
+  ],
+  [
+   2,
+   0,
+   "peer_facts_pending"
+  ],
+  [
+   0,
+   2,
+   "peer_risk_held"
+  ]
+ ],
+ "blocked": {
+  "peer_offline": 20,
+  "peer_facts_pending": 20,
+  "peer_risk_held": 20
+ },
+ "shipments": 0,
+ "journal_digest_by_run": {
+  "BeforeCut01": "264d2086017384777e7a2ee1ccdb33b4e15d909c68e61b72471a8e6e0e26bd62",
+  "BeforeCut02": "9aa812b27e36bb4dad8cc87865183e84b4b24f42d3333225e779360fa5646db8",
+  "BeforeCut03": "c561f298d28617ef13bdc3102b1cd1898841136f074f12a1841e44a2ba40ce72",
+  "BeforeCut04": "b63074eefb98d73940f8915072496750bbf753b15b64f7423bfd03f93338c598",
+  "BeforeCut05": "c54a849102b81d9e90610707b7fbee844a9fd00eb607ab94704c9ee59ab518d1",
+  "BeforeCut06": "81d4ce682f02442bc9cd24ec432a25e1bb03ea1a8f3e83cb4ed1783d654f9668",
+  "BeforeCut07": "f0739267debdeecefbea220e3200ef1ad2e7dd1932c9b442ee6452f47da61cec",
+  "BeforeCut08": "8d5ab4a5a698dc1640c53a3c380e493a1bf8629888eb099cb79ca2786bf92dbe",
+  "BeforeCut09": "99e3a3edee5bc92d8277ac5442215ab32b249181b5c33a47c8047b6fda21c9b2",
+  "BeforeCut10": "82c6eb2e86fb131484891334c2439f0df4cde76d0da3bfc20d73c4f2e8a1ef06",
+  "BeforeCut11": "b5d644c3daefb2bd0e9daa1549942dd78af7dc3386661b252f5d4a5ea3a89559",
+  "BeforeCut12": "439beeafbae3de70df4e239cdb3f5adac98facf21bfb445b0646c71e09c6e43f",
+  "BeforeCut13": "9416883d04c4525ea7232cdc9fb1967b5223178349711dc4cb3afa3b8752f1c0",
+  "BeforeCut14": "f1751789f2de86f789adc7ee1089755de9b296b98988a6304133eda674b0b7f8",
+  "BeforeCut15": "70bbd631cf32d55fd825730b1c597b4c8375f71c35c610daa2678394af0ba67d",
+  "BeforeCut16": "49505749da8193310fa6ea06bb5f556eda238487fffe271fc4760d28eefc5071",
+  "BeforeCut17": "070058cf4d480d9982c3d9a030c2c81a1d813e1cb582e9ace4f173d698f7f574",
+  "BeforeCut18": "4bc8485b4f89fc37b01c2333552dd8ef5b060ca5bf86942566694546ced9ef3a",
+  "BeforeCut19": "26c63ccdef255099cd1440c0ec8d24527fd148fb3e6036dd8518c726f500298c",
+  "BeforeCut20": "fb7b8f6302abd855c9256025ff354567cb029ed766d2f6baacf87633e063552e"
+ }
+}

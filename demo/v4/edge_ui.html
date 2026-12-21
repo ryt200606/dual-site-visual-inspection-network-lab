@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双基地质检 · 批次工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#132c47;font:15px/1.7 "Microsoft YaHei",system-ui}header{background:linear-gradient(121deg,#142b48 0%,#234b72 73%,#36708b);color:white}header>div,main{max-width:1180px;margin:auto;padding:26px 34px}header>div,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:1px}h2{font-size:21px;margin-bottom:15px}h3{margin:13px 0 8px;font-size:15px}small,footer,.muted{font-size:13px;color:#536c88}header small{color:#c9e2fd;letter-spacing:2px}#who{color:#d5eaff}#controls{display:flex;align-items:end;flex-wrap:wrap;gap:14px}input,select,button{font:inherit;color:inherit;background:white;border:1px solid #c3cfde;border-radius:6px;padding:8px 13px;max-width:100%}input,select{display:block;margin-top:4px}button{cursor:pointer}button:hover{background:#e7f1ff;border-color:#7995b8}button.primary{background:#214e80;color:white;border-color:#214e80}button:disabled{opacity:.55;cursor:progress}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6cb2fc}#banner{margin:22px 0 17px;background:#e5edf7;padding:14px 20px;border-left:4px solid #5389c0}#banner.bad{background:#fcebe3;border-color:#b8522d;color:#97351a}#banner.good{background:#dff3f0;border-color:#1c8978;color:#165749}#banner b{font-size:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}article{background:white;border-radius:10px;padding:22px 25px;min-width:0;box-shadow:0 4px 18px #123e6810}#photos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}figure{min-width:0;margin:0}figure>a{height:235px;background:#e7edf3;display:flex;justify-content:center;align-items:center;border-radius:4px;color:#546d88;overflow:hidden}img{height:100%;width:100%;object-fit:contain}figcaption{font-size:14px;padding-top:5px;overflow-wrap:anywhere}#note{padding:14px 16px;background:#eef4fb;border-radius:7px;overflow-wrap:anywhere}#acts{margin:10px 0;display:flex;gap:7px;flex-wrap:wrap}#acts h3{flex-basis:100%;margin-top:7px;margin-bottom:0}#acts select{margin-top:0}#acts input{max-width:145px}#facts>div{display:grid;grid-template-columns:52px 1.1fr 1fr 1.2fr;gap:12px;padding:8px;font-size:14px;border-top:1px solid #e0eaf3}#facts small{overflow-wrap:anywhere}footer{margin-top:18px}#reply{margin-top:12px;max-height:240px;overflow:auto;font:13px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;font-size:14px;color:#234f7e}details{margin-top:12px}@media(max-width:780px){.grid{grid-template-columns:1fr}header>div,main{padding:17px}article{padding:17px}#facts>div{grid-template-columns:25px 1fr 1fr 1fr;gap:6px}}
+</style>
+<header><div><div><small>工业视觉质检　 /　 双基地协同</small><h1>批次工作台</h1></div><b id="who">等待岗位验证</b></div></header>
+<main>
+<div id="controls"><label>班次编号<input id="run" value="Class01" maxlength="20"></label><label>供应批<select id="lot">
+<option value="common">两厂共享 · common</option><option value="common2">两厂共享 · common2</option><option value="no_binding">来源未确认</option></select></label><button class="primary" id="refresh">读取批次</button></div>
+<div id="banner" class="line"><b id="state">尚未读取</b><span id="summary"></span></div>
+<div class="grid"><article><h2>检测与复核</h2><div id="photos"></div><p class="muted">点击样本查看完整原图。两幅图必须来自不同工件。</p>
+<details><summary>最近一次操作的服务回执</summary><pre id="reply"></pre></details></article>
+<article><h2 id="heading">岗位操作</h2><div id="note" role="status">请使用本机启动服务时生成的岗位链接。</div><div id="acts"></div><p class="muted" id="guide"></p></article></div>
+<article><div class="line"><h2>本地记录与总部确认</h2><small id="loghead"></small></div><div id="facts"></div></article>
+<footer><span>KolektorSDD　·　CC BY-NC-SA 4.0　·　课程试验</span><span>出库操作仅登记试验事件</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), token=location.hash.slice(1)||sessionStorage.desk
+if(location.hash){sessionStorage.desk=token;history.replaceState({},'',location.pathname)}
+const words={held:'已隔离',inspection:'图像判定',review:'现场复核',sample_receipt:'加抽单回执',release_receipt:'解禁单回执',blocked:'出库遭拒',shipped:'模拟发运',assignment_not_preapproved:'班次已产生记录，不能补办离线资格。请在新班次采集前确认。',role_link_required:'请使用服务启动时打印的有效岗位链接。',hq_unreachable:'总部暂时不可用，现场记录保留。',commit_unknown:'提交结果未确定，请沿用原编号查询或重试。',origin_unknown:'无法证明供应来源。',local_risk_held:'该生产批仍在隔离。',authorization_consumed:'这次发运授权已使用。',peer_unreachable:'关联工厂失联，共享批暂缓出库。',local_facts_pending:'请先同步本站待传记录。',peer_facts_pending:'对方风险尚未补齐。',peer_risk_held:'关联工厂仍有未解除的风险。',two_verified_copies_required_sample:'加抽图还缺第二份可验证的归档。',two_verified_copies_required_original:'原检图还缺第二份可验证的归档。',different_workpiece_required:'加抽必须选用另一工件。',missing_or_expired_assignment:'独占清单未确认或已过期。',local_station_down:'无法连接本站服务。',duplicate_original:'此生产批已有原检记录，请更换批次或班次。',stale_sample_order:'加抽单已过期，需要重新核准。',review_required:'尚未完成复核。'}
+const kinds={operator:'现场操作员',viewer:'只读质检员',supervisor:'质量主管'}
+let role,site,active
+const lot=()=>$('lot').value, ref=()=>$('ref').value.trim()
+function txt(node,v){node.textContent=v}
+function add(el,tag,label){let t=document.createElement(tag);el.append(t);if(label)txt(t,label);return t}
+async function rpc(op,args={}){
+ let x=await fetch('/call',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({op,run:$('run').value.trim(),args})})
+ let j=await x.json();if(j.error)throw new Error(words[j.error]||j.error);return op==='identity'?j:j.result
+}
+function photos(s){
+ let ph=$('photos');ph.replaceChildren()
+ for (let key of ['original','sample']){
+  let item=s[key],fig=add(ph,'figure'),a=add(fig,'a');let label=key==='original'?'原检':'加抽'
+  if(item){let src='/sample?source='+encodeURIComponent(item.source_id);a.href=src;a.target='_blank';a.rel='noopener';let image=add(a,'img');image.src=src;image.alt=label
+    add(fig,'figcaption',label+' · '+item.source_id+'\n');add(fig,'div','模型判定 '+item.predicted_verdict+'　复核 '+(item.review||'待确认'));add(fig,'small',item.inference==='onnx'?'边缘 CPU 实时推理':'历史折外预测回放')
+  }else{txt(a,'暂无'+label+'图像');add(fig,'figcaption',label)}
+ }
+}
+async function refresh(){
+ const [m,rows]=await Promise.all([rpc('state',{lot:lot()}),rpc('facts')]),s=m.state
+ active=[$('run').value,lot()].join('/')
+ txt($('state'),s.dispatch?'已登记出库':s.held?'已隔离':s.released?'已执行解禁':s.original?'已检测':'等待采集')
+ $('banner').className='line '+(s.held?'bad':s.dispatch||s.released?'good':'')
+ txt($('summary'),(m.exclusive_ok?'独占归属已核验':m.owner==='ab'?'出库时核验两厂风险':'需核实归属')+'　·　风险版本 '+s.hazard+'　·　本站待传 '+m.pending+' 条')
+ photos(s);const facts=$('facts');facts.replaceChildren();txt($('loghead'),'当前班次全部批次　'+rows.length+' 条')
+ for(let row of rows.reverse()){
+  let r=add(facts,'div');add(r,'small','#'+row.seq);add(r,'span',words[row.kind]||row.kind);add(r,'small',row.lot);add(r,'small',row.ack?'已确认 / 提交位置 '+row.ack.revision:'本地已保存，待同步')
+ }
+}
+async function go(fn){
+ document.querySelectorAll('button,select,input').forEach(t=>t.disabled=true)
+ try {await fn()}catch(e){txt($('note'),'操作未完成。'+e.message)}
+ finally {document.querySelectorAll('button,select,input').forEach(t=>t.disabled=false)}
+}
+async function act(op,args){
+ if(active!==[$('run').value,lot()].join('/'))throw Error('请先读取所选批次。')
+ txt($('note'),'正在核对，请稍候。')
+ let r=await rpc(op,args);txt($('reply'),JSON.stringify(r,null,2))
+ txt($('note'),op==='ship'?(r.allowed?'该次发运已登记。':'本次出库被拒。'+(words[r.reason]||r.reason))+(r.replayed?' 已返回原记录。':''):op==='archive'?'已在 '+r.site.toUpperCase()+' 站独立读回并核对 '+r.size+' 字节。':op==='sync'?'本次总部确认 '+r.sent+' 条。':'操作已完成，可查看服务回执。');await refresh()
+}
+function panel(){
+ const box=$('acts');function head(s){add(box,'h3',s)}
+ function btn(label,op,params,emph=false){let b=add(box,'button',label);if(emph)b.className='primary';b.onclick=()=>go(()=>act(op,params()))}
+ function input(){head('业务单号　·　重试须沿用原号');let t=add(box,'input');t.id='ref';t.value='Order01';t.maxLength=20;t.setAttribute('aria-label','业务单号')}
+ if(role==='operator'){
+   head('采集与人工复核');let sel=add(box,'select');sel.setAttribute('aria-label','样本')
+   for(let src of ['kos37/Part0','kos03/Part0','kos05/Part5','kos01/Part0'])sel.add(new Option(src,src))
+   btn('原检','capture',()=>({lot:lot(),source:sel.value}),true)
+   btn('加抽','capture',()=>({lot:lot(),source:sel.value,mode:'resample'}))
+   for(let [mode,label] of [['original','原检'],['sample','加抽']])for(let v of ['OK','NG'])btn(label+' '+v,'review',()=>({lot:lot(),mode,verdict:v}))
+   head('上传记录与证据图');btn('同步记录','sync',()=>({}),true)
+   for(let [mode,label] of [['original','原检'],['sample','加抽']])for(let target of [site,'c',site==='a'?'b':'a'])btn(label+' → '+target.toUpperCase(),'archive',()=>({lot:lot(),mode,target}))
+   input();btn('执行解禁单','apply',()=>({lot:lot(),ref:ref()}));btn('申请出库','ship',()=>({lot:lot(),ref:ref()}),true)
+   txt($('guide'),'解禁填写主管签发的编号。出库使用独立单号。重复申请同一次发运不会新增出库记录。')
+ }else if(role==='supervisor'){
+   head('班前核对');btn('确认供应批清单','freeze',()=>({}),true)
+   input();btn('签发加抽单','sample_order',()=>({lot:lot(),ref:ref()}));btn('核验证据并签发解禁','authorize',()=>({lot:lot(),ref:ref()}),true)
+   txt($('guide'),'两厂使用相同班次编号，采集前分别确认供应批清单。执行解禁前由操作员上传原检、加抽两幅图，分别保存到两个独立站点。')
+ }else txt($('guide'),'只读岗位可以查询本厂记录、原图与服务确认。')
+}
+$('refresh').onclick=()=>go(refresh)
+go(async()=>{let info=await rpc('identity');role=info.role;site=info.site;txt($('who'),site.toUpperCase()+' 厂　 /　'+kinds[role]);txt($('heading'),kinds[role]);txt($('note'),'请核对班次和供应批。');for(let id of ['only','other','stale'])$('lot').add(new Option('本厂独占 · '+site+'-'+id,site+'-'+id));panel();await refresh()})
+</script></html>

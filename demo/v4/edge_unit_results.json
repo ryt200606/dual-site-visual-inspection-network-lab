@@ -1,0 +1,871 @@
+{
+  "scope": "SQLite application checks only. Mock HQ/peer, real catalog JPEGs and archived OOF predictions.",
+  "image_sha": {
+    "kos37/Part0": "2a029c48f1034e3a4dde4da1bc3a3bf896aeda2c1355c71e9ce3ff1292875daf",
+    "kos03/Part0": "2b2b220f17933bf13127d2850bbcaca04e9ad6b42ad623f63895982606a5ecb8",
+    "kos01/Part0": "c56bc31a04a9479afc0b043449a10121eddbe4944185ee771467d6d491543fbd",
+    "kos05/Part5": "f23d8a6de6188017e5d8090bc12cb2b87e6a263fc936dcec2fb81ea06244d1b1"
+  },
+  "rounds": [
+    {
+      "direction": "a->b",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit0_b_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit0_b_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit0_b_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit0_b_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit0_b_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "b-only",
+        "movement": "unit0_b_b-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "b-only",
+        "movement": "unit0_b_b-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "b-only",
+        "movement": "unit0_b_b-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "b-other",
+        "movement": "unit0_b_b-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    },
+    {
+      "direction": "b->a",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit1_a_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit1_a_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit1_a_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit1_a_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit1_a_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "a-only",
+        "movement": "unit1_a_a-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "a-only",
+        "movement": "unit1_a_a-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "a-only",
+        "movement": "unit1_a_a-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "a-other",
+        "movement": "unit1_a_a-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    },
+    {
+      "direction": "a->b",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit2_b_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit2_b_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit2_b_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit2_b_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit2_b_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "b-only",
+        "movement": "unit2_b_b-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "b-only",
+        "movement": "unit2_b_b-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "b-only",
+        "movement": "unit2_b_b-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "b-other",
+        "movement": "unit2_b_b-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    },
+    {
+      "direction": "b->a",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit3_a_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit3_a_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit3_a_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit3_a_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit3_a_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "a-only",
+        "movement": "unit3_a_a-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "a-only",
+        "movement": "unit3_a_a-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "a-only",
+        "movement": "unit3_a_a-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "a-other",
+        "movement": "unit3_a_a-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    },
+    {
+      "direction": "a->b",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit4_b_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit4_b_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit4_b_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit4_b_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit4_b_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "b-only",
+        "movement": "unit4_b_b-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "b-only",
+        "movement": "unit4_b_b-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "b-only",
+        "movement": "unit4_b_b-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "b-other",
+        "movement": "unit4_b_b-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    },
+    {
+      "direction": "b->a",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit5_a_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit5_a_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit5_a_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit5_a_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit5_a_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "a-only",
+        "movement": "unit5_a_a-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "a-only",
+        "movement": "unit5_a_a-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "a-only",
+        "movement": "unit5_a_a-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "a-other",
+        "movement": "unit5_a_a-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    },
+    {
+      "direction": "a->b",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit6_b_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit6_b_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit6_b_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit6_b_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit6_b_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "b-only",
+        "movement": "unit6_b_b-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "b-only",
+        "movement": "unit6_b_b-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "b-only",
+        "movement": "unit6_b_b-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "b-other",
+        "movement": "unit6_b_b-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    },
+    {
+      "direction": "b->a",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit7_a_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit7_a_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit7_a_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit7_a_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit7_a_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "a-only",
+        "movement": "unit7_a_a-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "a-only",
+        "movement": "unit7_a_a-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "a-only",
+        "movement": "unit7_a_a-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "a-other",
+        "movement": "unit7_a_a-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    },
+    {
+      "direction": "a->b",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit8_b_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit8_b_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit8_b_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit8_b_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit8_b_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "b-only",
+        "movement": "unit8_b_b-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "b-only",
+        "movement": "unit8_b_b-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "b-only",
+        "movement": "unit8_b_b-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "b-other",
+        "movement": "unit8_b_b-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    },
+    {
+      "direction": "b->a",
+      "partition": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "shared1",
+        "lot": "common",
+        "movement": "unit9_a_common",
+        "replayed": false
+      },
+      "lag": {
+        "allowed": false,
+        "reason": "peer_facts_pending",
+        "ref": "shared2",
+        "lot": "common",
+        "movement": "unit9_a_common",
+        "replayed": false
+      },
+      "after_sync": {
+        "allowed": false,
+        "reason": "peer_risk_held",
+        "ref": "shared3",
+        "lot": "common",
+        "movement": "unit9_a_common",
+        "replayed": false
+      },
+      "unknown": {
+        "allowed": false,
+        "reason": "origin_unknown",
+        "ref": "unknown1",
+        "lot": "no_binding",
+        "movement": "unit9_a_no_binding",
+        "replayed": false
+      },
+      "fake_exclusive": {
+        "allowed": false,
+        "reason": "peer_offline",
+        "ref": "fake1",
+        "lot": "common2",
+        "movement": "unit9_a_common2",
+        "replayed": false
+      },
+      "exclusive": {
+        "allowed": true,
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "lot": "a-only",
+        "movement": "unit9_a_a-only",
+        "replayed": false
+      },
+      "same_id": {
+        "allowed": true,
+        "lot": "a-only",
+        "movement": "unit9_a_a-only",
+        "reason": "valid_exclusive",
+        "ref": "order1",
+        "replayed": true
+      },
+      "second_id": {
+        "allowed": false,
+        "reason": "authorization_consumed",
+        "ref": "order2",
+        "lot": "a-only",
+        "movement": "unit9_a_a-only",
+        "replayed": false
+      },
+      "one_copy": "two_verified_copies_required_original",
+      "no_sample": "two_verified_copies_required_sample",
+      "damaged": "two_verified_copies_required_sample",
+      "released": {
+        "allowed": true,
+        "reason": "online_verified",
+        "ref": "allowed",
+        "lot": "a-other",
+        "movement": "unit9_a_a-other",
+        "replayed": false
+      },
+      "stale": "stale_sample_order",
+      "new_risk": "new_local_risk",
+      "expired_policy": "missing_or_expired_assignment",
+      "disk_full": "local_storage_full",
+      "late_policy": "assignment_not_preapproved",
+      "local_facts": 30,
+      "committed_mock_events": 39,
+      "permitted_shipments": 2
+    }
+  ]
+}

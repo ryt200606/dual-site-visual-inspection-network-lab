@@ -1,0 +1,21 @@
+{
+  "multipath": {
+    "paths": {
+      "a": {
+        "up": true,
+        "target": "10.110.10.20",
+        "device": "sda",
+        "state": "active ready running"
+      },
+      "b": {
+        "up": false,
+        "target": "10.110.20.20",
+        "device": "sdb",
+        "state": "failed faulty running"
+      }
+    }
+  },
+  "injected_at": 1797820776.5525105,
+  "degraded_at": 1797820785.284557,
+  "new_record_ack_at": 1797820785.5272176
+}

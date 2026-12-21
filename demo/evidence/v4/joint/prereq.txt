@@ -1,0 +1,4 @@
+Leadership transferred from 57a38a7e941cd2ce to f5f0ec2252b149a3
+200 {"epoch":47,"revision":2499,"site":"a"}
+a 200 {"digest":"04a4dc5e9301aa54b680bae8f502eb8e0b685d803c1300795556d1430805840a","epoch":47,"head":1151,"online_s":18.463,"owner":"a","ready":true,"site":"a"}
+b 200 {"digest":"04a4dc5e9301aa54b680bae8f502eb8e0b685d803c1300795556d1430805840a","epoch":47,"head":1151,"online_s":122.265,"owner":"a","ready":false,"site":"b"}

@@ -1,0 +1,107 @@
+>>> demo/trials_v3/audit.py
+{
+  "run_id": "MVQ3C",
+  "views": 399,
+  "confusion": {
+    "tn": 341,
+    "fn": 15,
+    "tp": 37,
+    "fp": 6
+  },
+  "groups": {
+    "design": {
+      "primary_seeds_verified": 5,
+      "trials_checked": 11,
+      "targets_met": true,
+      "all_blocks": true
+    },
+    "holdout": {
+      "primary_seeds_verified": 5,
+      "trials_checked": 5,
+      "targets_met": true,
+      "all_blocks": true
+    }
+  },
+  "delivery_files_verified": true
+}
+exit 0
+>>> tools/check_network.py
+生产估算（含 20% 余量）  全传 JPEG 288 Mb/s，判定加 5% 留图 14.69 Mb/s
+R1  岗位 8/8，8449 读 200、写 403，8446 越权被拦截
+    VRRP 通告 10.20.40.2 → 10.20.40.3 → 10.20.40.2   双接口接管且 HTTPS 成功首次见于 2.724 s，探测 13/13
+R2  201 微批对照，主线高时延，稳定分流窗口的 TCP 载荷帧（去/回）
+    A   判定 0/0  查询 0/0  图像 567/29
+    B   判定 106/106  查询 192/145  图像 0/0
+    401 业务拥塞，主线探测丢包率 0%，备线判定帧从对照组的 0/0 变为 156/158
+    401–403 业务拥塞，三对首见 P95 中位数 11.371 → 2.624 s，停服对照均未误切
+R3  十轮主试验，各 399 条判定、43 张图，双端备线就绪后首见 P95 为 0.537–0.752 s
+    201 逐条发送改为微批，旧件清空 12.29 → 0.99 s
+    205 逐条发送改为微批，旧件清空 11.82 → 0.86 s
+    304 回切第 293 件  3.006 s 读超时，3.030 s 可查，3.159 s 重发，3.285 s 收到确认
+R3  MVQShow01  同一班次，主线与备线各取最近五次探测
+    第 1 帧  A 5/5，B 5/5，双向路由 A
+    第 3 帧  A 0/5，B 0/5，双向路由 不可达
+    第 4 帧  A 0/5，B 5/5，双向路由 B
+    本地拒绝 409，备线恢复后原图一致，加抽与放行回执齐全，新出库单 201
+R4  SAN-A 断路，9.80 s 检出降级，随后新写确认用时 0.137 s
+R4  SAN-B 断路，9.22 s 检出降级，随后新写确认用时 0.128 s
+    另测岗位接管，旧主拒写 503，读回 1.075 s，核图 1.498 s，新写可见 2.079 s
+四组归档证据核验通过。完整试验复算请见 README。
+exit 0
+>>> demo/net_v3/audit_paired.py
+Excluded (wall clock)
+Seed-policy stage ACK_P95_s first_seen_P95_s observed_B_s
+401-split queue 1.102555 11.271941 None
+401-split pause 5.101952 5.129849 None
+401-slo queue 1.206016 7.721375 8.05801
+401-slo pause 5.038185 5.244459 None
+402-slo queue 1.031194 2.314865 2.83032
+402-slo pause 4.022236 4.310966 None
+402-split queue 1.10888 11.400086 None
+402-split pause 5.216852 5.252486 None
+403-split queue 1.166361 9.27404 None
+403-split pause 5.094417 5.163805 None
+403-slo queue 1.017709 1.463274 2.56075
+403-slo pause 3.936643 4.191411 None
+Included (monotonic)
+Seed-policy stage ACK_P95_s first_seen_P95_s observed_B_s
+401-split queue 1.407095 11.370863 None
+401-split pause 5.063517 5.125561 None
+401-slo queue 0.921978 2.206766 2.95856
+401-slo pause 5.075077 5.31115 None
+402-slo queue 1.054959 4.530191 4.51083
+402-slo pause 5.15436 5.415401 None
+402-split queue 1.261281 11.379106 None
+402-split pause 5.155973 5.200922 None
+403-split queue 1.891278 11.344769 None
+403-split pause 5.369946 5.413943 None
+403-slo queue 1.066489 2.623573 3.08126
+403-slo pause 5.126726 5.611341 None
+Verified both campaigns. Only monotonic/campaign/summary.json is used for timing.
+{'samples': 6007, 'max_gap_s': 0.059955, 'wall_backsteps': 8, 'largest_wall_minus_monotonic_step_s': -2.1454}
+exit 0
+>>> demo/publication/written/reanalyse.py
+MVQ3C  16 cases checked
+{
+  "command_to_fib_s": [
+    1.9656577110290527,
+    3.142887592315674
+  ],
+  "after_command": [
+    2.710988998413086,
+    3.739398956298828
+  ],
+  "after_fib": [
+    0.5372822284698486,
+    0.751807451248169
+  ],
+  "old_count": [
+    20,
+    56
+  ],
+  "drain_s": [
+    0.0880744457244873,
+    0.2919292449951172
+  ]
+}
+exit 0

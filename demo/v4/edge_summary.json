@@ -1,0 +1,56 @@
+{
+  "local_trials": 10,
+  "late_permit_trials": 10,
+  "late_permit_503": 1,
+  "risk_trials": {
+    "directions": {
+      "a->b": 10,
+      "b->a": 10
+    },
+    "decisions": {
+      "successful_inference": 180,
+      "requests": 200,
+      "denied": 140,
+      "new_movements": 40,
+      "replayed": 20
+    },
+    "denied_by": {
+      "peer_unreachable": 20,
+      "authorization_consumed": 40,
+      "origin_unknown": 20,
+      "peer_facts_pending": 20,
+      "peer_risk_held": 20,
+      "local_risk_held": 20
+    }
+  },
+  "separate_faults": {
+    "c": {
+      "injections": 1,
+      "batches": 10,
+      "before": 841,
+      "after": 951,
+      "post_heal_503": 0
+    },
+    "b": {
+      "injections": 1,
+      "batches": 10,
+      "before": 961,
+      "after": 1051,
+      "post_heal_503": 0
+    },
+    "all": {
+      "injections": 1,
+      "batches": 10,
+      "before": 1061,
+      "after": 1151,
+      "post_heal_503": 5
+    }
+  },
+  "range": [
+    112,
+    1151
+  ],
+  "records": 1040,
+  "verified_site_blobs": 120,
+  "digest": "04a4dc5e9301aa54b680bae8f502eb8e0b685d803c1300795556d1430805840a"
+}

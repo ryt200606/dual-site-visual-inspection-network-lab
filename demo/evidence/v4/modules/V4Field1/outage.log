@@ -1,0 +1,17 @@
+10:37:34 T02：重复注入 10 次 WAN A 黑洞，记录业务确认时间
+10:37:35 WAN A 黑洞 1/10，物理接口保持 UP
+10:37:45 WAN A 黑洞 2/10，物理接口保持 UP
+10:37:54 WAN A 黑洞 3/10，物理接口保持 UP
+10:38:02 WAN A 黑洞 4/10，物理接口保持 UP
+10:38:10 WAN A 黑洞 5/10，物理接口保持 UP
+10:38:21 WAN A 黑洞 6/10，物理接口保持 UP
+10:38:29 WAN A 黑洞 7/10，物理接口保持 UP
+10:38:38 WAN A 黑洞 8/10，物理接口保持 UP
+10:38:46 WAN A 黑洞 9/10，物理接口保持 UP
+10:38:57 WAN A 黑洞 10/10，物理接口保持 UP
+{'pass': True, 'p95_s': 3.4516, 'trials': 10, 'max_s': 3.4516, 'elapsed': 82.912351602, 'clock_range_ms': 7335.5448, 'timestamp_consistent': False}
+Traceback (most recent call last):
+  File "demo/v4/module_trials.py", line 24, in <module>
+    assert stats['pass'] and stats['timestamp_consistent']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

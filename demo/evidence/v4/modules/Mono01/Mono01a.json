@@ -1,0 +1,29 @@
+{
+  "id": "B/CAM01/Mono01a/1",
+  "t_start": 664.980675925,
+  "t_probe": 674.057645339,
+  "t_obs": 674.325776223,
+  "seconds": 9.3451,
+  "multipath": {
+    "paths": {
+      "a": {
+        "up": false,
+        "target": "10.110.10.20",
+        "device": "sda",
+        "state": "failed faulty running"
+      },
+      "b": {
+        "up": true,
+        "target": "10.110.20.20",
+        "device": "sdb",
+        "state": "active ready running"
+      }
+    }
+  },
+  "counts": {
+    "complete": 88,
+    "hash_ok": 17,
+    "images": 17
+  },
+  "pass": true
+}

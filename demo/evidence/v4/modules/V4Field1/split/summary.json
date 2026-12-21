@@ -1,0 +1,19 @@
+{
+  "batch": "V4Field1split",
+  "mode": "split",
+  "measurement": "real WSL/Linux netns and QEMU archive; synthetic inspection workload",
+  "checks": {
+    "icmp_and_bfd_healthy": true,
+    "detect_class_congestion": true,
+    "archive_stall_without_wan_change": true,
+    "archive_progress_after_resume": true
+  },
+  "marks": {
+    "start": 1797820831.7543864,
+    "congestion_start": 1797820839.2144308,
+    "congestion_end": 1797820854.3642294,
+    "archive_stall_start": 1797820881.0407562,
+    "archive_stall_end": 1797820887.0529525
+  },
+  "pass": true
+}

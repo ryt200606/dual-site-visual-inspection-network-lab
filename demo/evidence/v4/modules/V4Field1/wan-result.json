@@ -1,0 +1,9 @@
+{
+  "pass": true,
+  "p95_s": 3.4516,
+  "trials": 10,
+  "max_s": 3.4516,
+  "elapsed": 82.912351602,
+  "clock_range_ms": 7335.5448,
+  "timestamp_consistent": false
+}

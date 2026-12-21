@@ -1,0 +1,19 @@
+{
+  "batch": "V4Field1slo",
+  "mode": "slo",
+  "measurement": "real WSL/Linux netns and QEMU archive; synthetic inspection workload",
+  "checks": {
+    "icmp_and_bfd_healthy": true,
+    "detect_class_congestion": true,
+    "archive_stall_without_wan_change": true,
+    "archive_progress_after_resume": true
+  },
+  "marks": {
+    "start": 1797820889.9735372,
+    "congestion_start": 1797820894.8803895,
+    "congestion_end": 1797820912.6186695,
+    "archive_stall_start": 1797820940.605769,
+    "archive_stall_end": 1797820947.9144301
+  },
+  "pass": true
+}

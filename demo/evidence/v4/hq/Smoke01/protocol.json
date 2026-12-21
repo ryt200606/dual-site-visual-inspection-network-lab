@@ -1,0 +1,1 @@
+{"clock":"time.monotonic, WSL observer","definitions":{"extra":"A-B isolation, B isolation, C isolation, ACK loss, minority","lag_off":"B lag + A site partition + A HQ process stopped","old_live":"A still running, both WAN paths cut, old transaction resumed"},"lease_s":3,"only":"all","poll_s":0.1,"rounds":1,"run":"Smoke01","timeout_s":20}

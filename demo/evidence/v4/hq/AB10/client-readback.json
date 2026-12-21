@@ -1,0 +1,838 @@
+{
+  "epoch": 45,
+  "events": [
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_extra_0_ab",
+        "lot": "TEST-AB10_extra_0_ab"
+      },
+      "epoch": 5,
+      "id": "AB10_extra_0_ab",
+      "intent": "a41cf4639820893d86223fbd940d59d8736989834e37abc0e686c82ec67fadd1",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_extra_0_b",
+        "lot": "TEST-AB10_extra_0_b"
+      },
+      "epoch": 5,
+      "id": "AB10_extra_0_b",
+      "intent": "c0f43c083fa8a6f9e295b8ea1220ec8ad27174c32e0a0e723629618a757b0539",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_extra_0_c",
+        "lot": "TEST-AB10_extra_0_c"
+      },
+      "epoch": 5,
+      "id": "AB10_extra_0_c",
+      "intent": "3ce00bb1c7b659afbbb56aab565254709b8d89cfd4e8e049c33799313b097966",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_extra_0_dropped",
+        "lot": "TEST-AB10_extra_0_dropped"
+      },
+      "epoch": 5,
+      "id": "AB10_extra_0_dropped",
+      "intent": "ef182f794d4554d1418f42e3c2c421c9eeea5a40605d6e7db4da84d4bb3ca27e",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_1_old",
+        "lot": "TEST-AB10_lag_off_1_old"
+      },
+      "epoch": 5,
+      "id": "AB10_lag_off_1_old",
+      "intent": "560235cfb83bfa9155624b33aa0dbdaddc8345161f281963fdaa1874090840c2",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_1_new",
+        "lot": "TEST-AB10_lag_off_1_new"
+      },
+      "epoch": 6,
+      "id": "AB10_lag_off_1_new",
+      "intent": "7d2c264970f30164036f4fa9d82298e186641f0ad25009bf996e48bacc2e4682",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_1_return",
+        "lot": "TEST-AB10_lag_off_1_return"
+      },
+      "epoch": 7,
+      "id": "AB10_lag_off_1_return",
+      "intent": "75ed7200d2598a094fc8efacddefbf483ce396eabffb432fd045327ce833a1ff",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_1_old",
+        "lot": "TEST-AB10_old_live_1_old"
+      },
+      "epoch": 7,
+      "id": "AB10_old_live_1_old",
+      "intent": "f89a3f23b544baaee8ed4df160364cb70e7cad6cbaf6860ebe788a842c7bad26",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_1_new",
+        "lot": "TEST-AB10_old_live_1_new"
+      },
+      "epoch": 8,
+      "id": "AB10_old_live_1_new",
+      "intent": "f583092a6dd57bb5adf557ecfdaa38fab51ef1acc0f2dcc84ee868d1983f9431",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_1_return",
+        "lot": "TEST-AB10_old_live_1_return"
+      },
+      "epoch": 9,
+      "id": "AB10_old_live_1_return",
+      "intent": "991e759a004c673971be847f1f8d7230f978108c6800a98d2a93fe14b488c491",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_2_old",
+        "lot": "TEST-AB10_lag_off_2_old"
+      },
+      "epoch": 9,
+      "id": "AB10_lag_off_2_old",
+      "intent": "009b214334bb6d5f1faa8005aa2483fbb88192ab1cd29d265fe671fa8560a497",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_2_new",
+        "lot": "TEST-AB10_lag_off_2_new"
+      },
+      "epoch": 10,
+      "id": "AB10_lag_off_2_new",
+      "intent": "c6a93c82cee2e51667cf92f50d4d6dd94e84af1367cef0feb3bbc57c10ec8672",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_2_return",
+        "lot": "TEST-AB10_lag_off_2_return"
+      },
+      "epoch": 11,
+      "id": "AB10_lag_off_2_return",
+      "intent": "37bfde7ca717834bf158c2d90c90807c4b15872df6a5364d9d2c4f22702ee538",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_2_old",
+        "lot": "TEST-AB10_old_live_2_old"
+      },
+      "epoch": 11,
+      "id": "AB10_old_live_2_old",
+      "intent": "a1c5c913995025aa2fc41cc36ff4782d661d4a57dfc4c7864b9934ddd6ac0f81",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_2_new",
+        "lot": "TEST-AB10_old_live_2_new"
+      },
+      "epoch": 12,
+      "id": "AB10_old_live_2_new",
+      "intent": "a0cfd59d7706e3a0146f15cf7d084838c153994de0c9e68c716e71947ef66de5",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_2_return",
+        "lot": "TEST-AB10_old_live_2_return"
+      },
+      "epoch": 13,
+      "id": "AB10_old_live_2_return",
+      "intent": "fd2ed0d0d570d11c39cdbea6add1a040f77f175e870161a28ca3c2e51501d60d",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_3_old",
+        "lot": "TEST-AB10_lag_off_3_old"
+      },
+      "epoch": 13,
+      "id": "AB10_lag_off_3_old",
+      "intent": "0af223a5a6d11c0ecb7c473421a48104ae568ccff7ba629c3bfcf9d10668aa5f",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_3_new",
+        "lot": "TEST-AB10_lag_off_3_new"
+      },
+      "epoch": 14,
+      "id": "AB10_lag_off_3_new",
+      "intent": "a6a3aeb581167703b23e9068fc96862fe00bb75546b7a6d45e40033fb68f419b",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_3_return",
+        "lot": "TEST-AB10_lag_off_3_return"
+      },
+      "epoch": 15,
+      "id": "AB10_lag_off_3_return",
+      "intent": "82c0ef550afedf599e9610b0c41731a779e7ee5f32ff0f305974b795910e3eb1",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_3_old",
+        "lot": "TEST-AB10_old_live_3_old"
+      },
+      "epoch": 15,
+      "id": "AB10_old_live_3_old",
+      "intent": "0ad963950b0e62994d066980325951088a8289cbd2bdafc76e05a6e6cd944352",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_3_new",
+        "lot": "TEST-AB10_old_live_3_new"
+      },
+      "epoch": 16,
+      "id": "AB10_old_live_3_new",
+      "intent": "4c9ab695e46abb705de4457181ae6ba12e21dcb02e6d5454ddf10825269b1cf9",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_3_return",
+        "lot": "TEST-AB10_old_live_3_return"
+      },
+      "epoch": 17,
+      "id": "AB10_old_live_3_return",
+      "intent": "24f13a2fe8a0a8c0d60004eefb5b1ca84063b54ac236a3a06516e64a669e8f41",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_4_old",
+        "lot": "TEST-AB10_lag_off_4_old"
+      },
+      "epoch": 17,
+      "id": "AB10_lag_off_4_old",
+      "intent": "e24d46725ef62008803f7365114b5de47fdd890035deffcd05683d133fe2d0d8",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_4_new",
+        "lot": "TEST-AB10_lag_off_4_new"
+      },
+      "epoch": 18,
+      "id": "AB10_lag_off_4_new",
+      "intent": "0635324bc552143958990a756a0f755de9f69ed2b41315f604d31751c98ec5d9",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_4_return",
+        "lot": "TEST-AB10_lag_off_4_return"
+      },
+      "epoch": 19,
+      "id": "AB10_lag_off_4_return",
+      "intent": "53b08705ae9d4b6a8ec54cd14bb183dbbbe05f408e4320b782690fbcac52b297",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_4_old",
+        "lot": "TEST-AB10_old_live_4_old"
+      },
+      "epoch": 19,
+      "id": "AB10_old_live_4_old",
+      "intent": "ba40c1019ee80ffbf8569beccc2f929e5b8b563022eee50f802e5a69e6563b7a",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_4_new",
+        "lot": "TEST-AB10_old_live_4_new"
+      },
+      "epoch": 20,
+      "id": "AB10_old_live_4_new",
+      "intent": "af66cdf9406091d742a8c8d1e429bc61eec3933acb8a52dc3c71a13783739fbc",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_4_return",
+        "lot": "TEST-AB10_old_live_4_return"
+      },
+      "epoch": 21,
+      "id": "AB10_old_live_4_return",
+      "intent": "f3732fc6b27db81a15af513eabeaeb97b75b16afc8db6ca68564dad59927d700",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_5_old",
+        "lot": "TEST-AB10_lag_off_5_old"
+      },
+      "epoch": 21,
+      "id": "AB10_lag_off_5_old",
+      "intent": "d3384ce6e13338ab9b2c1076816ff9dd75cb2fd60a3c8323f248d83da5bc2304",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_5_new",
+        "lot": "TEST-AB10_lag_off_5_new"
+      },
+      "epoch": 22,
+      "id": "AB10_lag_off_5_new",
+      "intent": "30fcedc33fb62d959366be196c614a35efbf28b77e87f81c61dd64245a201add",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_5_return",
+        "lot": "TEST-AB10_lag_off_5_return"
+      },
+      "epoch": 23,
+      "id": "AB10_lag_off_5_return",
+      "intent": "23eca228a1cbfa66377624761830ae1eb0cacfe784e56f51aa2c07e54d658e39",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_5_old",
+        "lot": "TEST-AB10_old_live_5_old"
+      },
+      "epoch": 23,
+      "id": "AB10_old_live_5_old",
+      "intent": "7ec6d7c4b132d84da9f130948de036bd2f32f56197fa80fe7f62a2f7203a0acd",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_5_new",
+        "lot": "TEST-AB10_old_live_5_new"
+      },
+      "epoch": 24,
+      "id": "AB10_old_live_5_new",
+      "intent": "fd6d8f12f1d1e3506f792b42d9db9f3cca238d1e63dfd81b6dbaecc415718f39",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_5_return",
+        "lot": "TEST-AB10_old_live_5_return"
+      },
+      "epoch": 25,
+      "id": "AB10_old_live_5_return",
+      "intent": "a13a0e9cc4acef7f05f489fb916a8d63a98ae38fdae2b29998a9381af252f0bb",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_6_old",
+        "lot": "TEST-AB10_lag_off_6_old"
+      },
+      "epoch": 25,
+      "id": "AB10_lag_off_6_old",
+      "intent": "6c4f916c1404f4ec6860bfdcd8f5574670bf4666c75a28197132812a31fe8d3b",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_6_new",
+        "lot": "TEST-AB10_lag_off_6_new"
+      },
+      "epoch": 26,
+      "id": "AB10_lag_off_6_new",
+      "intent": "d958cb9a99763d6dc0d5a23ec06b8196672add908b1f2f35807fc3688a586266",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_6_return",
+        "lot": "TEST-AB10_lag_off_6_return"
+      },
+      "epoch": 27,
+      "id": "AB10_lag_off_6_return",
+      "intent": "87f06861b8b8afe5e4062fd2c489c3d7fdc821467f73d860a397de24d7e255cc",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_6_old",
+        "lot": "TEST-AB10_old_live_6_old"
+      },
+      "epoch": 27,
+      "id": "AB10_old_live_6_old",
+      "intent": "e82903f2294c3b8cf17ec17c78b3bf119830c732580962f468764847e84bb37e",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_6_new",
+        "lot": "TEST-AB10_old_live_6_new"
+      },
+      "epoch": 28,
+      "id": "AB10_old_live_6_new",
+      "intent": "a113ebe733dbf5f21ee93d41535253531a12522b84afe0d3fe3e938279a2ad40",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_6_return",
+        "lot": "TEST-AB10_old_live_6_return"
+      },
+      "epoch": 29,
+      "id": "AB10_old_live_6_return",
+      "intent": "19834cf247a2f9eab21a35da9eb8de12429e49a5d639c3f34a5cf77ec951173e",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_7_old",
+        "lot": "TEST-AB10_lag_off_7_old"
+      },
+      "epoch": 29,
+      "id": "AB10_lag_off_7_old",
+      "intent": "560d5b2ead7a38ea94b78b7e580ac5bcaba17d1b6fdfba0e4e2731a2db27c00a",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_7_new",
+        "lot": "TEST-AB10_lag_off_7_new"
+      },
+      "epoch": 30,
+      "id": "AB10_lag_off_7_new",
+      "intent": "545b75020f8a823d2f1d57bc9ae0aeceebe785a7ec0df410bc3412c9c5b45117",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_7_return",
+        "lot": "TEST-AB10_lag_off_7_return"
+      },
+      "epoch": 31,
+      "id": "AB10_lag_off_7_return",
+      "intent": "2a2fafa70c2cfd211cb049c28f47243bf9a611af6090c3d71ad331257b566213",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_7_old",
+        "lot": "TEST-AB10_old_live_7_old"
+      },
+      "epoch": 31,
+      "id": "AB10_old_live_7_old",
+      "intent": "2c389280aa2336efbc3a46d4710cf5aef21c958ca52b692479b0630049367c4e",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_7_new",
+        "lot": "TEST-AB10_old_live_7_new"
+      },
+      "epoch": 32,
+      "id": "AB10_old_live_7_new",
+      "intent": "fc51352096d2f3143f30be395b21c00dc4e4699adfa3112e9be1c1abcd3349af",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_7_return",
+        "lot": "TEST-AB10_old_live_7_return"
+      },
+      "epoch": 33,
+      "id": "AB10_old_live_7_return",
+      "intent": "f643fbef55fd4916da3a40629cdf420bed47c0a6d3697283c206f692bd9ced15",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_8_old",
+        "lot": "TEST-AB10_lag_off_8_old"
+      },
+      "epoch": 33,
+      "id": "AB10_lag_off_8_old",
+      "intent": "7f771a65dace3d34b9e52792e216b2c75f5e1f7ccf3a97112495dc260bc5476e",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_8_new",
+        "lot": "TEST-AB10_lag_off_8_new"
+      },
+      "epoch": 34,
+      "id": "AB10_lag_off_8_new",
+      "intent": "eca70d062efc6cfa01f27f2204a6afa9560c5531439d24502b04a0c6b6dc5f42",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_8_return",
+        "lot": "TEST-AB10_lag_off_8_return"
+      },
+      "epoch": 35,
+      "id": "AB10_lag_off_8_return",
+      "intent": "6340d7722bdee95b0a755d8a9c1c96fdd2f7b8c9edaae0444d5a7f1a48fc89d0",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_8_old",
+        "lot": "TEST-AB10_old_live_8_old"
+      },
+      "epoch": 35,
+      "id": "AB10_old_live_8_old",
+      "intent": "05c458864cc8eea6bc1a78851d430c69017724d77f3b88a8a7ba8101a64c516b",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_8_new",
+        "lot": "TEST-AB10_old_live_8_new"
+      },
+      "epoch": 36,
+      "id": "AB10_old_live_8_new",
+      "intent": "01157fdc6e8f976d92bd076ca04d873171b7e2c4d0c21464f85fa0b9aa5b32a6",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_8_return",
+        "lot": "TEST-AB10_old_live_8_return"
+      },
+      "epoch": 37,
+      "id": "AB10_old_live_8_return",
+      "intent": "1d030acad421d9881e41449e73892ebe69310dafb3aeba8cf3f0bd99d8a4f5a3",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_9_old",
+        "lot": "TEST-AB10_lag_off_9_old"
+      },
+      "epoch": 37,
+      "id": "AB10_lag_off_9_old",
+      "intent": "76a82d7ca36d955ca76129a4a7a23cb4d1bdccd5d2a90ec2327b825fd03a0dcc",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_9_new",
+        "lot": "TEST-AB10_lag_off_9_new"
+      },
+      "epoch": 38,
+      "id": "AB10_lag_off_9_new",
+      "intent": "aec15782681600d4aec576832366468348bb2996bf944e7f854f198c48cd6867",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_9_return",
+        "lot": "TEST-AB10_lag_off_9_return"
+      },
+      "epoch": 39,
+      "id": "AB10_lag_off_9_return",
+      "intent": "651131abf43c337dec8ee43927b0dc8995f425a3622a4b949a5601137d53f370",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_9_old",
+        "lot": "TEST-AB10_old_live_9_old"
+      },
+      "epoch": 39,
+      "id": "AB10_old_live_9_old",
+      "intent": "c43c323f97fb9152d54f42e7e6ee32cf3fcb1fc9db75f1e62fdea13ae2c86b24",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_9_new",
+        "lot": "TEST-AB10_old_live_9_new"
+      },
+      "epoch": 40,
+      "id": "AB10_old_live_9_new",
+      "intent": "80b858440d1f9d5c01bb6d8481a2f20f00c2151ed76ca8d8c914a8e0673f80fb",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_9_return",
+        "lot": "TEST-AB10_old_live_9_return"
+      },
+      "epoch": 41,
+      "id": "AB10_old_live_9_return",
+      "intent": "a6f95aa502e0d3183a318571e67cdd5cf5e7380ba5557ab652703362e1703a93",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_10_old",
+        "lot": "TEST-AB10_lag_off_10_old"
+      },
+      "epoch": 41,
+      "id": "AB10_lag_off_10_old",
+      "intent": "9ad974004efc217e919c46ca8c6562b3f53d121ef4b958e6fb6ed470f43f03a7",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_10_new",
+        "lot": "TEST-AB10_lag_off_10_new"
+      },
+      "epoch": 42,
+      "id": "AB10_lag_off_10_new",
+      "intent": "0ce04cc947b2b67b6ed30eae0d37e2b37b2551666f83a47bb164daf1b0ff7db9",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_lag_off_10_return",
+        "lot": "TEST-AB10_lag_off_10_return"
+      },
+      "epoch": 43,
+      "id": "AB10_lag_off_10_return",
+      "intent": "767716616d784d289b3ddc36159f049da37a7b6d99fc1d12806ad87553e5875b",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_10_old",
+        "lot": "TEST-AB10_old_live_10_old"
+      },
+      "epoch": 43,
+      "id": "AB10_old_live_10_old",
+      "intent": "238f8feebae2382d75a7d419340ea849b4c7381ce3906ef7280d7d5c5ae9822d",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_10_new",
+        "lot": "TEST-AB10_old_live_10_new"
+      },
+      "epoch": 44,
+      "id": "AB10_old_live_10_new",
+      "intent": "c102db913079809984245a5521c23b1f2c0ba1754e1e230ba26e28999b72bc59",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "AB10_old_live_10_return",
+        "lot": "TEST-AB10_old_live_10_return"
+      },
+      "epoch": 45,
+      "id": "AB10_old_live_10_return",
+      "intent": "eb7b8fca889230682b55a19efa3ca981631881baa1975bc6fda1b4bd1f4a106a",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    }
+  ],
+  "site": "a"
+}

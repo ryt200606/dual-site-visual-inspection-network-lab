@@ -1,0 +1,20 @@
+{"at":1797820632.0994782,"kind":"metadata_commit","id":"B/C1/tls-smoke/1","created":true}
+{"at":1797820632.1085873,"kind":"metadata_commit","id":"B/C1/tls-smoke/2","created":true}
+{"at":1797820632.115834,"kind":"metadata_batch_commit","count":8,"ids":["B/C1/tls-smoke/3","B/C1/tls-smoke/4","B/C1/tls-smoke/5","B/C1/tls-smoke/6","B/C1/tls-smoke/7","B/C1/tls-smoke/8","B/C1/tls-smoke/9","B/C1/tls-smoke/10"]}
+{"at":1797820632.128704,"kind":"metadata_batch_commit","count":1,"ids":["B/C1/tls-smoke/11"]}
+{"at":1797820632.1298912,"kind":"response_lost_after_commit","ids":["B/C1/tls-smoke/11"],"part":"metadata"}
+{"at":1797820632.133421,"kind":"metadata_batch_commit","count":1,"ids":["B/C1/tls-smoke/11"]}
+{"at":1797820632.3056827,"kind":"metadata_dispatch","id":"B/C1/legacy-compat/1","created":1797820632.158754,"scheduler":"fifo","cutoff":0.0,"cohort":"normal"}
+{"at":1797820632.306773,"kind":"metadata_dispatch","id":"B/C1/legacy-compat/2","created":1797820632.1588035,"scheduler":"fifo","cutoff":0.0,"cohort":"normal"}
+{"at":1797820632.3073497,"kind":"metadata_dispatch","id":"B/C1/legacy-compat/3","created":1797820632.1588168,"scheduler":"fifo","cutoff":0.0,"cohort":"normal"}
+{"at":1797820632.3125756,"kind":"transport_fallback","requested":"batch","reason":"unsupported_endpoint"}
+{"at":1797820632.32018,"kind":"retry","id":"B/C1/legacy-compat/1","part":"metadata","detail":"HTTP Error 404: Not Found"}
+{"at":1797820632.4718874,"kind":"metadata_dispatch","id":"B/C1/legacy-compat/1","created":1797820632.158754,"scheduler":"fifo","cutoff":0.0,"cohort":"normal"}
+{"at":1797820632.4815283,"kind":"metadata_commit","id":"B/C1/legacy-compat/1","created":true}
+{"at":1797820632.4873362,"kind":"ack","id":"B/C1/legacy-compat/1","part":"metadata","request_ms":11.06989900000599,"queue_ms":324.1994380950928,"transport":"legacy","batch_size":1}
+{"at":1797820632.489013,"kind":"metadata_dispatch","id":"B/C1/legacy-compat/2","created":1797820632.1588035,"scheduler":"fifo","cutoff":0.0,"cohort":"normal"}
+{"at":1797820632.5006437,"kind":"metadata_commit","id":"B/C1/legacy-compat/2","created":true}
+{"at":1797820632.508582,"kind":"ack","id":"B/C1/legacy-compat/2","part":"metadata","request_ms":13.508124999987103,"queue_ms":343.71256828308105,"transport":"legacy","batch_size":1}
+{"at":1797820632.5102572,"kind":"metadata_dispatch","id":"B/C1/legacy-compat/3","created":1797820632.1588168,"scheduler":"fifo","cutoff":0.0,"cohort":"normal"}
+{"at":1797820632.5191224,"kind":"metadata_commit","id":"B/C1/legacy-compat/3","created":true}
+{"at":1797820632.526811,"kind":"ack","id":"B/C1/legacy-compat/3","part":"metadata","request_ms":11.136171000032391,"queue_ms":362.57195472717285,"transport":"legacy","batch_size":1}

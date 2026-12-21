@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "hold_s": 2.0,
+  "date_local": "2026-12-21T10:44:57+0800",
+  "source_sha256": "118c99a7ce95e2cfa34b95c8ea4ed051e508e2dda635de82a47fcd2853c8e072",
+  "scope": "QEMU guest fsync, two target TAP links interrupted briefly; no assertion about physical controller power loss or indefinite outages",
+  "initial": {
+    "a": {
+      "up": true,
+      "target": "10.110.10.20",
+      "device": "sda",
+      "state": "active ready running"
+    },
+    "b": {
+      "up": true,
+      "target": "10.110.20.20",
+      "device": "sdb",
+      "state": "active ready running"
+    }
+  },
+  "before": {
+    "mvq-tgta": {
+      "admin_up": true,
+      "operstate": "UP",
+      "index": 13
+    },
+    "mvq-tgtb": {
+      "admin_up": true,
+      "operstate": "UP",
+      "index": 16
+    }
+  },
+  "baseline": {
+    "phase": "ready",
+    "healthy_fsync_s": 0.008693756000070607,
+    "mount": {
+      "target": "/srv/mvq/archive",
+      "source": "/dev/mapper/3600140549743c85427c450a9ad2714a3",
+      "fstype": "ext4",
+      "maj:min": "252:0"
+    },
+    "bytes": 4096,
+    "digest": "1a606b74a948ae7dfe031cf892458bfd37d4db95ace2a1351aa81d5fe0d6b1d7",
+    "links": 0
+  },
+  "down": {
+    "mvq-tgta": {
+      "admin_up": false,
+      "operstate": "DOWN",
+      "index": 13
+    },
+    "mvq-tgtb": {
+      "admin_up": false,
+      "operstate": "DOWN",
+      "index": 16
+    }
+  },
+  "dual_down_s": 0.03170092499999555,
+  "issued": {
+    "phase": "before_fsync"
+  },
+  "issued_s": 0.033011146000035296,
+  "wait_s": 2.001803826000014,
+  "early_response": null,
+  "before_restore": {
+    "mvq-tgta": {
+      "admin_up": false,
+      "operstate": "DOWN",
+      "index": 13
+    },
+    "mvq-tgtb": {
+      "admin_up": false,
+      "operstate": "DOWN",
+      "index": 16
+    }
+  },
+  "restore_start_s": 2.0376671679999845,
+  "watchdog_exit": 0,
+  "restore_end_s": 2.07486596199999,
+  "after": {
+    "mvq-tgta": {
+      "admin_up": true,
+      "operstate": "UP",
+      "index": 13
+    },
+    "mvq-tgtb": {
+      "admin_up": true,
+      "operstate": "UP",
+      "index": 16
+    }
+  },
+  "ack": {
+    "phase": "ack",
+    "elapsed_guest_s": 3.172602483999981
+  },
+  "ack_seen_s": 2.941645964000031,
+  "readback": {
+    "phase": "readback",
+    "equal": true,
+    "digest": "1a606b74a948ae7dfe031cf892458bfd37d4db95ace2a1351aa81d5fe0d6b1d7"
+  },
+  "final_paths": {
+    "a": {
+      "up": true,
+      "target": "10.110.10.20",
+      "device": "sda",
+      "state": "active ready running"
+    },
+    "b": {
+      "up": true,
+      "target": "10.110.20.20",
+      "device": "sdb",
+      "state": "active ready running"
+    }
+  }
+}

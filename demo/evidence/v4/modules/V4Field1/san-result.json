@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "a_s": 8.8772,
+  "b_s": 8.9747,
+  "paths": {
+    "a": {
+      "seconds": 8.8772,
+      "archived": 88,
+      "hash_ok": 17,
+      "images": 17,
+      "first_ack_s": 8.3755
+    },
+    "b": {
+      "seconds": 8.9747,
+      "archived": 88,
+      "hash_ok": 17,
+      "images": 17,
+      "first_ack_s": 8.4977
+    }
+  },
+  "elapsed": 51.49784734899998,
+  "clock_range_ms": 5225.6484,
+  "timestamp_consistent": false
+}

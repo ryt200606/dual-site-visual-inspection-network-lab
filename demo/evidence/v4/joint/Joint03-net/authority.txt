@@ -1,0 +1,2 @@
+a 503 {"error":"consensus or view unavailable"}
+b 200 {"digest":"04a4dc5e9301aa54b680bae8f502eb8e0b685d803c1300795556d1430805840a","epoch":46,"head":1151,"online_s":99.39,"owner":"b","ready":true,"site":"b"}

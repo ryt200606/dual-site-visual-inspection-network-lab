@@ -1,0 +1,1 @@
+[{"Endpoint":"https://10.42.0.1:2379","Status":{"header":{"cluster_id":321635294056639528,"member_id":6315043378758996686,"revision":3351,"raft_term":14},"version":"3.6.5","dbSize":1863680,"leader":17721924165863295395,"raftIndex":7038,"raftTerm":14,"raftAppliedIndex":7038,"dbSizeInUse":1851392,"storageVersion":"3.6.0","downgradeInfo":{}}}]

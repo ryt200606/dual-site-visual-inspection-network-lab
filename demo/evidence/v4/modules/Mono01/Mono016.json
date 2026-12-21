@@ -1,0 +1,34 @@
+{
+  "id": "B/CAM01/Mono016/1",
+  "t_start": 623.150338734,
+  "t_probe": 623.166647083,
+  "t_obs": 624.113895514,
+  "seconds": 0.963557,
+  "wan": {
+    "active_path": "b",
+    "paths": {
+      "a": {
+        "physical_up": true,
+        "provider_state": "down",
+        "bfd": "down",
+        "bgp": "Idle",
+        "latest_handshake": 1797820948
+      },
+      "b": {
+        "physical_up": true,
+        "provider_state": "up",
+        "bfd": "up",
+        "bgp": "Established",
+        "latest_handshake": 1797820948
+      }
+    },
+    "qa_denied": {
+      "camera": 0,
+      "san": 0,
+      "other": 1,
+      "operator": 2
+    },
+    "qos": "on"
+  },
+  "pass": true
+}

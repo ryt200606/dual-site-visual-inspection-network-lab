@@ -1,0 +1,322 @@
+[
+  {
+    "trial": 1,
+    "injected_at": 1797820655.2677193,
+    "ack_at": 1797820656.1151507,
+    "recovery_s": 0.8474,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820560
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820560
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  },
+  {
+    "trial": 2,
+    "injected_at": 1797820665.7013466,
+    "ack_at": 1797820666.5936952,
+    "recovery_s": 0.8923,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820560
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820560
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  },
+  {
+    "trial": 3,
+    "injected_at": 1797820673.9982927,
+    "ack_at": 1797820674.8743906,
+    "recovery_s": 0.8761,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820560
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820560
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  },
+  {
+    "trial": 4,
+    "injected_at": 1797820682.2962234,
+    "ack_at": 1797820683.1262603,
+    "recovery_s": 0.83,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820560
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820560
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  },
+  {
+    "trial": 5,
+    "injected_at": 1797820690.6078675,
+    "ack_at": 1797820691.484938,
+    "recovery_s": 0.8771,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820688
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820688
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  },
+  {
+    "trial": 6,
+    "injected_at": 1797820701.4483733,
+    "ack_at": 1797820702.3138332,
+    "recovery_s": 0.8655,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820688
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820688
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  },
+  {
+    "trial": 7,
+    "injected_at": 1797820709.7250168,
+    "ack_at": 1797820710.6081254,
+    "recovery_s": 0.8831,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820688
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820688
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  },
+  {
+    "trial": 8,
+    "injected_at": 1797820717.9972444,
+    "ack_at": 1797820718.898873,
+    "recovery_s": 0.9016,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820688
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820688
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  },
+  {
+    "trial": 9,
+    "injected_at": 1797820726.3112042,
+    "ack_at": 1797820729.7628388,
+    "recovery_s": 3.4516,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820688
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820688
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  },
+  {
+    "trial": 10,
+    "injected_at": 1797820737.1948419,
+    "ack_at": 1797820738.0455222,
+    "recovery_s": 0.8507,
+    "status_on_b": {
+      "active_path": "b",
+      "paths": {
+        "a": {
+          "physical_up": true,
+          "provider_state": "down",
+          "bfd": "down",
+          "bgp": "Idle",
+          "latest_handshake": 1797820688
+        },
+        "b": {
+          "physical_up": true,
+          "provider_state": "up",
+          "bfd": "up",
+          "bgp": "Established",
+          "latest_handshake": 1797820688
+        }
+      },
+      "qa_denied": {
+        "camera": 0,
+        "san": 0,
+        "other": 1,
+        "operator": 2
+      },
+      "qos": "on"
+    }
+  }
+]

@@ -1,0 +1,9 @@
+10:39:05 T05：归档写入期间分别断开 iSCSI 路径 A 和 B
+10:39:07 切断 SAN A，检查同一 LUN 的剩余路径
+10:39:36 切断 SAN B，检查同一 LUN 的剩余路径
+{'pass': True, 'a_s': 8.8772, 'b_s': 8.9747, 'paths': {'a': {'seconds': 8.8772, 'archived': 88, 'hash_ok': 17, 'images': 17, 'first_ack_s': 8.3755}, 'b': {'seconds': 8.9747, 'archived': 88, 'hash_ok': 17, 'images': 17, 'first_ack_s': 8.4977}}, 'elapsed': 51.49784734899998, 'clock_range_ms': 5225.6484, 'timestamp_consistent': False}
+Traceback (most recent call last):
+  File "demo/v4/module_trials.py", line 24, in <module>
+    assert stats['pass'] and stats['timestamp_consistent']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

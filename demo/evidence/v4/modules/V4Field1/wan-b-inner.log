@@ -1,0 +1,4 @@
+tcpdump: listening on wg-b, link-type RAW (Raw IP), snapshot length 128 bytes
+2920 packets captured
+2923 packets received by filter
+0 packets dropped by kernel
