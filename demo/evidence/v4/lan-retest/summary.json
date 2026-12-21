@@ -1,0 +1,116 @@
+{
+  "scope": "Independent VLAN 40 / TCP 8447 echo, not HTTPS or a timing test",
+  "gateway_sha256": "600439106d71e5d3c2416fda1834541ad72333a0386974683c52f369bd5f8942",
+  "before": {
+    "roles": [
+      [
+        "Master",
+        "Master"
+      ],
+      [
+        "Backup",
+        "Backup"
+      ]
+    ],
+    "port": 41001,
+    "mac": [
+      {
+        "user": "96:2c:dc:e1:99:bf",
+        "core": "96:6a:42:b8:b4:cc"
+      },
+      {
+        "user": "4e:0c:a3:6e:cc:56",
+        "core": "b6:09:69:13:f2:0c"
+      }
+    ],
+    "ack": "ack:probe",
+    "neighbors": [
+      "00:00:5e:00:01:28",
+      "00:00:5e:00:01:29"
+    ],
+    "payload": {
+      "request": {
+        "ingress": "user",
+        "egress": "core",
+        "target_mac": "00:00:5e:00:01:28",
+        "source_mac": "96:6a:42:b8:b4:cc",
+        "bytes": 5,
+        "ttl": [
+          64,
+          63
+        ],
+        "seq": 4290374056,
+        "ack": 91173637
+      },
+      "reply": {
+        "ingress": "core",
+        "egress": "user",
+        "target_mac": "00:00:5e:00:01:29",
+        "source_mac": "96:2c:dc:e1:99:bf",
+        "bytes": 9,
+        "ttl": [
+          63,
+          62
+        ],
+        "seq": 91173637,
+        "ack": 4290374061
+      }
+    }
+  },
+  "after": {
+    "roles": [
+      [
+        "Master",
+        "Master"
+      ],
+      [
+        "Master",
+        "Master"
+      ]
+    ],
+    "port": 41002,
+    "mac": [
+      {
+        "user": "96:2c:dc:e1:99:bf",
+        "core": "96:6a:42:b8:b4:cc"
+      },
+      {
+        "user": "4e:0c:a3:6e:cc:56",
+        "core": "b6:09:69:13:f2:0c"
+      }
+    ],
+    "ack": "ack:probe",
+    "neighbors": [
+      "00:00:5e:00:01:28",
+      "00:00:5e:00:01:29"
+    ],
+    "payload": {
+      "request": {
+        "ingress": "user",
+        "egress": "core",
+        "target_mac": "00:00:5e:00:01:28",
+        "source_mac": "b6:09:69:13:f2:0c",
+        "bytes": 5,
+        "ttl": [
+          64,
+          63
+        ],
+        "seq": 1984364676,
+        "ack": 429351186
+      },
+      "reply": {
+        "ingress": "core",
+        "egress": "user",
+        "target_mac": "00:00:5e:00:01:29",
+        "source_mac": "4e:0c:a3:6e:cc:56",
+        "bytes": 9,
+        "ttl": [
+          63,
+          62
+        ],
+        "seq": 429351186,
+        "ack": 1984364681
+      }
+    }
+  }
+}

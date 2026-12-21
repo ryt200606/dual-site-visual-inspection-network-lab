@@ -426,6 +426,17 @@ def review():
     print("独立复测  两类接管各 2 轮及一组附加对照，16 条读回。另 20 班复核 720 条事件、80 份图像副本。")
 
 
+def gateway_proof():
+    prev=subaudit("lan_trace.py")
+    need(prev["user_8447_frames"]==[289,0,289] and
+         prev["final_probe_elapsed_s"]==3.1475 and not prev["forwarding_migration_proven"],
+         "原网关抓包与观测不符")
+    proc=subprocess.run([sys.executable,"-B",str(HERE/"lan_retest.py")],cwd=HERE,
+                        timeout=25,capture_output=True,encoding="utf8")
+    need(proc.returncode==0,"独立网关补测未通过 "+proc.stderr[-500:])
+    print("网关复查  原试验仅核实双组主状态及 HTTPS。独立补测中，两次 TCP 新连接双向先经网关 1，后经网关 2。")
+
+
 def main():
     global MANIFEST
     if sys.argv[1:] not in ([],["--manifest-only"]):
@@ -438,6 +449,7 @@ def main():
     hq_and_edge()
     clocks()
     field_modules()
+    gateway_proof()
     storage()
     restored(joint())
     review()

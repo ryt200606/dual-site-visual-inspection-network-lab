@@ -60,6 +60,8 @@ router_up() {
     ip -n "$ns" addr add "10.20.254.$host/29" dev core0
     ip -n "$ns" route add default via 10.20.254.1 dev core0
     ip netns exec "$ns" sysctl -qw net.ipv4.ip_forward=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0
+    # Only the owning interface may answer for a VIP, never the physical parent.
+    ip netns exec "$ns" sysctl -qw net.ipv4.conf.all.arp_ignore=1
     vrrp_interface "$ns" user0 40 10.20.40.1/32
     vrrp_interface "$ns" core0 41 10.20.254.4/32
     install -d -o frr -g frr -m 0750 "$dir"
