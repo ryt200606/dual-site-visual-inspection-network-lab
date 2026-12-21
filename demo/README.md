@@ -1,3 +1,9 @@
+# 三地验证工程
+
+[部署与恢复](v4/manual.md) · [批次操作](v4/edge_notes.md) · [总部写权](v4/hq_notes.md) · [实验索引](v4/verification.md)
+
+以下内容记录最初的双站试验。三地服务另按上述手册运行。
+
 # 双基地网络与岗位服务实现
 
 B 厂的检查记录 `B/CAM01/MVQShow01-LOT/1` 来自换向器图像 `kos37/Part0`。当时两条广域链路都已断开。沿这条记录可以看到三个不同的决定：模型认为哪里有裂纹、操作员如何处置生产批，以及总部何时有足够依据授权放行。试验记录保留了各次请求、响应和两端状态。[七阶段现场记录](evidence/v3/showcase/MVQShow01/session.json) · [实验结果索引](evidence/README.md)

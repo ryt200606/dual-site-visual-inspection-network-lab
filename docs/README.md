@@ -1,12 +1,8 @@
-# 计算机网络课程设计
+# 三地容灾设计与验证
 
-[双基地工业视觉质检网络设计与故障恢复验证](report.md)　·　[完整报告 PDF](report.pdf)
+[五章报告](report.md) · [打印版 PDF](report.pdf) · [20 组故障证据索引](../demo/v4/verification.md)
 
-| 报告附件 | 内容 |
-|---|---|
-| [图表索引](../demo/publication/written/README.md) | 10 幅图和 18 张表对应的实验、测量方法与原始数据 |
-| [图 8 双线中断与备线恢复](../deliverables/README.md) | 实验录像、双向路由快照、出库申请和执行回执 |
-| [数据核验](quickstart.md) | 用原始时间戳复算容量和时延，核对归档完整性 |
-| [环境与技术依据](reproduction-evidence.md) | 生产选型、缩比条件、设备资料及协议 |
-| [实验部署](lab-manual.md) | 隔离环境搭建、工作站和复测方法 |
-| [岗位访问试验](live-lab.md) | 验证双线中断后的本地隔离、补传和批次追溯 |
+- [快速开始](quickstart.md)涵盖无需原图的复算和原图字节级校验。
+- [三地部署与故障恢复](../demo/v4/manual.md)覆盖通信、权限、数据保护、切换、风险与回滚。
+- [双厂实验环境](lab-manual.md)是 LAN、WAN、SAN 试验和 Joint05 的基础。
+- [原有双厂设备和试验依据](reproduction-evidence.md)与[双厂历史图表](../demo/publication/written/README.md)用于核对升级前的实验。

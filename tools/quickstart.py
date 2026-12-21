@@ -56,7 +56,9 @@ def prepare_data(archive):
 
 def verify():
     """Read the archived evidence without downloading images or starting network services."""
-    print("表 1 的四项建设任务与图 8 的班次记录", flush=True)
+    print("三地容灾实测及日志核验",flush=True)
+    command("demo/v4/audit.py","--manifest-only")
+    print("双站基线，原表 1 的四项建设任务与图 8 的班次记录", flush=True)
     command("tools/check_network.py")
     print("图 4 的配对输入、时钟与抓包", flush=True)
     command("demo/net_v3/audit_paired.py")
@@ -70,6 +72,8 @@ def audit(archive):
     require_packages(["PIL"], "Pillow")
     prepare_data(archive)
     command(str(script), "--lab-only")
+    command("demo/v4/audit.py")
+    command("demo/v4/pre_cut.py")
 
 
 def infer(archive):
@@ -96,7 +100,7 @@ def infer(archive):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action")
-    commands.add_parser("verify", help="离线核验 R1–R4、配对试验与报告数据，无需下载原图")
+    commands.add_parser("verify", help="离线核验三地、双厂 R1–R4、配对试验与报告数据，无需下载原图")
     check = commands.add_parser("audit", help="准备原始数据并校验 399 幅图像和网络实验记录")
     predict = commands.add_parser("infer", help=f"用留出模型对 {SAMPLE} 的原图运行一次 CPU 推理")
     for entry in (check, predict):

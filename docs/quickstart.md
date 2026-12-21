@@ -1,6 +1,6 @@
 # 设计报告的数据核验
 
-[报告正文](report.md) · [图表与实验证据](../demo/publication/written/README.md) · [实验网络部署与复测](live-lab.md)
+[报告正文](report.md) · [三地验证索引](../demo/v4/verification.md) · [三地部署和恢复手册](../demo/v4/manual.md)
 
 ## 1. 核验网络记录与容量估算
 
@@ -12,7 +12,9 @@ cd dual-site-visual-inspection-network-lab
 python -B -X utf8 tools/quickstart.py verify
 ```
 
-| 报告位置 | 脚本和核验内容 |
+三地检查先核对两组接管、20 轮批次处置、双线联合、存储和快照记录。默认使用发布清单核对图像长度和摘要，跳过源图读取。运行下文 audit 命令则会校验原图字节，另重演网络分区前已有风险的离线反例。下表沿用双站历史报告的图号和表号，保留旧实验的复算方法。
+
+| 双站历史报告位置 | 脚本和核验内容 |
 | --- | --- |
 | 表 1、图 8 | [网络核验](../tools/check_network.py)读取岗位访问、双向抓包、转发表与存储接管记录，核对[输入清单](../demo/publication/sources.json)中的 24 项摘要及同一班次的 7 张原始截图。 |
 | 图 4 | [配对试验核验](../demo/net_v3/audit_paired.py)检查输入一致性、时钟、队列与归档。首次采集存在时钟回拨，图中仅使用单调时钟重测的结果。 |
