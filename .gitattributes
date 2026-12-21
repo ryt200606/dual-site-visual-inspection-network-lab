@@ -1,2 +1,4 @@
 # Preserve experiment fingerprints, captures and report data on every platform.
 * -text
+# Prevent Git for Windows from treating compressed PDF streams as text.
+docs/report.pdf binary
