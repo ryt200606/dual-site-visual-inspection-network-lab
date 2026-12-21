@@ -159,6 +159,8 @@ class Edge:
     def state(self, lot):
         tag(lot)
         with db(self.path) as c:
+            # /peer must describe one SQLite snapshot, including pending and chain.
+            c.execute("BEGIN")
             state = self._read(c,lot)
             n, pending = c.execute("SELECT count(*),count(*)-count(receipt) FROM facts").fetchone()
             old = c.execute("SELECT signature FROM facts ORDER BY n DESC LIMIT 1").fetchone()
@@ -221,10 +223,22 @@ class Edge:
                       source.split("/")[0]!=state["original"]["source_id"].split("/")[0],
                       "different_workpiece_required")
                 record["sample_for"] = state["issued"]["id"]
-            check(not state["dispatch"],"dispatch_closed")
+            # An earlier shipment is immutable. Later alarms still have to
+            # protect other factories and create a recall/trace investigation.
+            check(mode=="risk" or not state["dispatch"],"dispatch_closed")
             if not c.execute("SELECT 1 FROM blobs WHERE sha=?",(digest(jpeg),)).fetchone():
                 used = c.execute("SELECT coalesce(sum(length(jpeg)),0) FROM blobs").fetchone()[0]
-                check(used + len(jpeg) <= self.capacity, "local_storage_full",507)
+                if used + len(jpeg) > self.capacity:
+                    if record["predicted_verdict"]=="NG":
+                        # This quota covers image bytes only. Commit an explicit
+                        # hold before returning 507 if metadata is still writable.
+                        record["image_pending"]=True
+                        state.update(held=True,hazard=state["hazard"]+1,sample=None,issued=None,
+                                     release=None,released=False,original=record)
+                        self._append(c,lot,state,"storage_hold",record)
+                        c.commit()
+                        raise Refusal("risk_image_unavailable",507)
+                    raise Refusal("local_storage_full",507)
                 c.execute("INSERT INTO blobs VALUES(?,?)",(digest(jpeg),jpeg))
             if record["predicted_verdict"]=="NG":
                 state.update(held=True,hazard=state["hazard"]+1,sample=None,issued=None,
@@ -241,9 +255,11 @@ class Edge:
         check(verdict in ("OK","NG") and mode in ("original","sample"),"review_fields",400)
         with self.lock,db(self.path) as c:
             state=self._read(c,lot)
-            check(not state["dispatch"],"dispatch_closed")
             doc=state[mode]
+            check(not state["dispatch"] or (doc and doc["mode"]=="risk" and state["held"]),
+                  "dispatch_closed")
             check(doc and not doc.get("review"),"no_pending_review")
+            check(not doc.get("image_pending"),"risk_image_unavailable",507)
             doc["review"]=verdict
             if verdict=="NG":
                 state.update(held=True,hazard=state["hazard"]+1,sample=None,
@@ -306,11 +322,32 @@ class Edge:
             proof.append(dict(mode=mode,copies=copies))
         return proof
 
+    def _check_grant(self,lot,state,order):
+        """Bind the approved digests to the currently held originals.
+        Independent replicas can move, but both bytes and digests must match.
+        """
+        body=order["body"]
+        check(order.get("kind")=="release_order" and order.get("risk_key")==self.key(lot)
+              and order.get("expected_risk")==body["risk"],"invalid_release_scope")
+        proof=body.get("proof")
+        check(isinstance(proof,list) and len(proof)==2,"invalid_release_proof")
+        for signed,live in zip(proof,self._proof(lot,state)):
+            check(isinstance(signed,dict) and signed.get("mode")==live["mode"],"invalid_release_proof")
+            copies=signed.get("copies")
+            check(isinstance(copies,list) and len(copies)==2,"invalid_release_proof")
+            sample=live["copies"][0]
+            for item in copies:
+                check(isinstance(item,dict) and item.get("site") in ("a","b","c")
+                      and item.get("sha")==sample["sha"] and item.get("size")==sample["size"],
+                      "invalid_release_proof")
+            check(copies[0]["site"]!=copies[1]["site"],"invalid_release_proof")
+
     def _guard(self,lot,check_peer=True):
         """Require a live peer with a committed head for *any* shared shipment."""
         here=self.state(lot)
         check(here["pending"]==0,"local_facts_pending")
         check(lot in OWNERS,"origin_unknown")
+        observed=here["state"]["hazard"]
         if OWNERS[lot]=="ab" and check_peer:
             remote=self.backend.peer(self.peer,self.run,lot)
             check(remote["manifest"]==self.signature and remote["run"]==self.run and
@@ -320,13 +357,23 @@ class Edge:
                 event=self.backend.get(f"edge_{self.run}_{self.peer}_{remote['head']}")
                 check(digest(event["body"])==remote["chain"],"peer_history_not_confirmed")
             check(not remote["state"]["held"],"peer_risk_held")
-        return self.backend.risk(self.key(lot))
+            remote_version=remote["state"].get("hazard")
+            check(type(remote_version) is int and remote_version>=0,"peer_risk_version_missing")
+            observed+=remote_version
+        risk=self.backend.risk(self.key(lot))
+        # One bump per NG observation or NG review. A newer committed
+        # risk must not become the permissive baseline for an older snapshot.
+        # A subsequent change is rejected by expected_risk during HQ commit.
+        if check_peer:
+            check(risk["risk"]==observed,"risk_snapshot_changed")
+        return risk
 
     def sample_order(self,lot,ref):
         tag(ref)
         with self.lock:
             self.sync()
             state=self.state(lot)["state"]
+            check(not state["dispatch"],"dispatch_closed")
             check(state["held"] and state["original"].get("review"),"review_before_sample")
             risk=self._guard(lot,False)
             command=dict(id=f"sample_{self.run}_{self.site}_{ref}",kind="sample_order",
@@ -373,9 +420,13 @@ class Edge:
     def apply(self,lot,ref):
         tag(ref)
         with self.lock:
-            order=self.backend.get(f"release_{self.run}_{self.site}_{ref}")
-            body=order["body"]
-            check((body["lot"],body["site"],body["run"])==(lot,self.site,self.run),
+            key=f"release_{self.run}_{self.site}_{ref}"
+            order=self.backend.get(key)
+            check(order.get("kind")=="release_order" and order.get("id")==key,"invalid_release_scope")
+            body=order.get("body")
+            check(isinstance(body,dict) and {"lot","site","run","hazard","risk","sample_for"}<=body.keys(),
+                  "invalid_release_scope")
+            check((body.get("lot"),body.get("site"),body.get("run"))==(lot,self.site,self.run),
                   "wrong_release_scope")
             state=self.state(lot)["state"]
             if state["release"]==order:
@@ -384,7 +435,7 @@ class Edge:
             risk=self._release_conditions(lot,state)
             check(risk["epoch"]==order["epoch"] and risk["risk"]==body["risk"] and
                   state["issued"]["id"]==body["sample_for"],"stale_release")
-            self._proof(lot,state)
+            self._check_grant(lot,state,order)
             self.backend.post(dict(id="apply_"+order["id"],kind="edge_consent",epoch=risk["epoch"],
                risk_key=self.key(lot),expected_risk=risk["risk"],
                body=dict(command=order["id"],lot=lot,hazard=state["hazard"])))
@@ -410,7 +461,7 @@ class Edge:
             release=state["release"]
             check(release["epoch"]==risk["epoch"] and release["body"]["risk"]==risk["risk"],
                   "release_needs_revalidation")
-            self._proof(lot,state)
+            self._check_grant(lot,state,release)
         # The id represents one material movement, independent of retry number.
         rec=self.backend.post(dict(id=f"ship_{self.run}_{self.site}_{lot}",kind="edge_consent",
                                epoch=risk["epoch"],risk_key=self.key(lot),expected_risk=risk["risk"],

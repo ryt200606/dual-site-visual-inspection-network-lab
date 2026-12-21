@@ -118,55 +118,7 @@ def proof(run,steps,nodes,snapshot,ledger):
                     "incomplete evidence at "+run)
 
 
-def audit():
-    if not __debug__:
-        raise SystemExit("run without -O")
-    cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--extract",type=Path,help="New file for a checked, read-only lab snapshot")
-    cli.add_argument("--root",type=Path,default=RUNTIME)
-    cli.add_argument("--snapshot",type=Path,default=HERE/"edge_snapshot.json")
-    cli.add_argument("--summary",type=Path)
-    global _manifest_only
-    cli.add_argument("--manifest-only",action="store_true",help="Check identities and sizes against the pinned source manifest only")
-    args=cli.parse_args()
-    if args.extract and args.manifest_only: cli.error("Extraction requires source files")
-    _manifest_only=args.manifest_only
-    units=read("edge_unit_results.json")
-    cases=read("edge_campaign_results.json")["rounds"]+read("edge_extended_results.json")["rounds"]
-    episodes=read("edge_faults_results.json")["episodes"]
-    groups={r["run"]:r["other_site"]+"c" for r in cases}
-    for episode in episodes:
-        for run in episode["runs"]:
-            groups[run["run"]]="ab" if episode["fault"]=="c" else ""
-    require(len(groups)==50 and len(cases)==20,"missing or duplicate batch")
-    first=cases[0]["timeline"][1]["result"]["ack"]
-    last=episodes[-1]["after"]["c"]["n"]
-    snapshot=collect(first,last,groups,args.root) if args.extract else json.loads(args.snapshot.read_bytes())
-    ledger=audit_ledger(snapshot)
-    require(len(ledger)==last-first+1==1040 and len(snapshot["archived"])==120,"incorrect totals")
-    references={r["source_id"]:r for r in json.loads((MODELS/"oof.json").read_bytes())["items"]}
-    require([references[k]["outcome"] for k in SOURCES]==["TP","TN","TN","TP"],"sample labels")
-    for k in SOURCES:
-        require(units["image_sha"][k]==source_pair(k)[0]==references[k]["source_sha256"],"source mismatch")
-    require(len(units["rounds"])==10,"local trials")
-    for r in units["rounds"]:
-        require(r["permitted_shipments"]==2 and r["disk_full"]=="local_storage_full"
-                and r["damaged"]=="two_verified_copies_required_sample" and r["new_risk"]=="new_local_risk"
-                and r["stale"]=="stale_sample_order" and r["same_id"]["replayed"]
-                and r["late_policy"]=="assignment_not_preapproved"
-                and r["expired_policy"]=="missing_or_expired_assignment","unit checks")
-    late=read("edge_precheck_results.json")
-    require(len(late)==10,"late enrollment trials")
-    retries=0
-    for check in late:
-        attempts=[s for s in check["steps"] if s["op"]=="freeze"]
-        require({s["at"] for s in attempts if s.get("code")==409 and
-                s.get("error")=="assignment_not_preapproved"}==set("ab"),"late grant not blocked")
-        require(all(s.get("code") in (409,503) for s in attempts),"unexpected enrollment response")
-        retries+=sum(s.get("code")==503 for s in attempts)
-        decision=check["steps"][-1]["result"]
-        require(not decision["allowed"] and decision["reason"]=="missing_or_expired_assignment",
-                "unapproved departure")
+def check_cases(cases,groups,snapshot,ledger,references):
     counts=collections.Counter()
     denials=collections.Counter()
     movements=set()
@@ -224,6 +176,59 @@ def audit():
                 ["peer_unreachable","peer_facts_pending","peer_risk_held"],"shared risk "+run)
     require(directions=={"a->b":10,"b->a":10} and counts=={"requests":200,"replayed":20,
             "new_movements":40,"denied":140,"successful_inference":180},"unexpected trial counts")
+    return counts,denials,directions
+
+
+def audit():
+    if not __debug__:
+        raise SystemExit("run without -O")
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--extract",type=Path,help="New file for a checked, read-only lab snapshot")
+    cli.add_argument("--root",type=Path,default=RUNTIME)
+    cli.add_argument("--snapshot",type=Path,default=HERE/"edge_snapshot.json")
+    cli.add_argument("--summary",type=Path)
+    global _manifest_only
+    cli.add_argument("--manifest-only",action="store_true",help="Check identities and sizes against the pinned source manifest only")
+    args=cli.parse_args()
+    if args.extract and args.manifest_only: cli.error("Extraction requires source files")
+    _manifest_only=args.manifest_only
+    units=read("edge_unit_results.json")
+    cases=read("edge_campaign_results.json")["rounds"]+read("edge_extended_results.json")["rounds"]
+    episodes=read("edge_faults_results.json")["episodes"]
+    groups={r["run"]:r["other_site"]+"c" for r in cases}
+    for episode in episodes:
+        for run in episode["runs"]:
+            groups[run["run"]]="ab" if episode["fault"]=="c" else ""
+    require(len(groups)==50 and len(cases)==20,"missing or duplicate batch")
+    first=cases[0]["timeline"][1]["result"]["ack"]
+    last=episodes[-1]["after"]["c"]["n"]
+    snapshot=collect(first,last,groups,args.root) if args.extract else json.loads(args.snapshot.read_bytes())
+    ledger=audit_ledger(snapshot)
+    require(len(ledger)==last-first+1==1040 and len(snapshot["archived"])==120,"incorrect totals")
+    references={r["source_id"]:r for r in json.loads((MODELS/"oof.json").read_bytes())["items"]}
+    require([references[k]["outcome"] for k in SOURCES]==["TP","TN","TN","TP"],"sample labels")
+    for k in SOURCES:
+        require(units["image_sha"][k]==source_pair(k)[0]==references[k]["source_sha256"],"source mismatch")
+    require(len(units["rounds"])==10,"local trials")
+    for r in units["rounds"]:
+        require(r["permitted_shipments"]==2 and r["disk_full"]=="local_storage_full"
+                and r["damaged"]=="two_verified_copies_required_sample" and r["new_risk"]=="new_local_risk"
+                and r["stale"]=="stale_sample_order" and r["same_id"]["replayed"]
+                and r["late_policy"]=="assignment_not_preapproved"
+                and r["expired_policy"]=="missing_or_expired_assignment","unit checks")
+    late=read("edge_precheck_results.json")
+    require(len(late)==10,"late enrollment trials")
+    retries=0
+    for check in late:
+        attempts=[s for s in check["steps"] if s["op"]=="freeze"]
+        require({s["at"] for s in attempts if s.get("code")==409 and
+                s.get("error")=="assignment_not_preapproved"}==set("ab"),"late grant not blocked")
+        require(all(s.get("code") in (409,503) for s in attempts),"unexpected enrollment response")
+        retries+=sum(s.get("code")==503 for s in attempts)
+        decision=check["steps"][-1]["result"]
+        require(not decision["allowed"] and decision["reason"]=="missing_or_expired_assignment",
+                "unapproved departure")
+    counts,denials,directions=check_cases(cases,groups,snapshot,ledger,references)
     faults={}
     for episode in episodes:
         fault=episode["fault"]

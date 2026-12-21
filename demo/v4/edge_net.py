@@ -120,7 +120,7 @@ class Handler(BaseHTTPRequestHandler):
             check(site in "ab" and self.command=="GET","not_an_edge",404)
             state=instance(site,run,self.server.live).state(tag(params["lot"][0]))
             return {key:state[key] for key in ("run","site","manifest","head","chain","pending")} | {
-                "state":{"held":state["state"]["held"]}}
+                "state":{key:state["state"][key] for key in ("held","hazard")}}
         check(query.path=="/image","unknown_route",404)
         sha=params["sha"][0]
         vault=container(site,run)

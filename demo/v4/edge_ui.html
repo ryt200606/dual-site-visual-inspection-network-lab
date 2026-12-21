@@ -16,7 +16,7 @@
 <script>
 const $=id=>document.getElementById(id), token=location.hash.slice(1)||sessionStorage.desk
 if(location.hash){sessionStorage.desk=token;history.replaceState({},'',location.pathname)}
-const words={held:'已隔离',inspection:'图像判定',review:'现场复核',sample_receipt:'加抽单回执',release_receipt:'解禁单回执',blocked:'出库遭拒',shipped:'模拟发运',assignment_not_preapproved:'班次已产生记录，不能补办离线资格。请在新班次采集前确认。',role_link_required:'请使用服务启动时打印的有效岗位链接。',hq_unreachable:'总部暂时不可用，现场记录保留。',commit_unknown:'提交结果未确定，请沿用原编号查询或重试。',origin_unknown:'无法证明供应来源。',local_risk_held:'该生产批仍在隔离。',authorization_consumed:'这次发运授权已使用。',peer_unreachable:'关联工厂失联，共享批暂缓出库。',local_facts_pending:'请先同步本站待传记录。',peer_facts_pending:'对方风险尚未补齐。',peer_risk_held:'关联工厂仍有未解除的风险。',two_verified_copies_required_sample:'加抽图还缺第二份可验证的归档。',two_verified_copies_required_original:'原检图还缺第二份可验证的归档。',different_workpiece_required:'加抽必须选用另一工件。',missing_or_expired_assignment:'独占清单未确认或已过期。',local_station_down:'无法连接本站服务。',duplicate_original:'此生产批已有原检记录，请更换批次或班次。',stale_sample_order:'加抽单已过期，需要重新核准。',review_required:'尚未完成复核。'}
+const words={new_risk_required:'已有原检的批次才可新增报警，请选用模型检出异常的样本。',storage_hold:'报警留图失败，已隔离',risk_image_unavailable:'图像容量不足，异常已隔离。恢复容量后用“新增风险”补录原异常件。',peer_risk_version_missing:'对方尚未提供风险版本，暂缓出库。',risk_snapshot_changed:'核验期间出现新报警，请同步两厂记录并重新核对。',invalid_release_scope:'工单类型或生效范围不符。',invalid_release_proof:'解禁单的图像证据不符。',dispatch_closed:'该批已登记发运，新增风险请另行追溯。',new_local_risk:'现场已有新风险，请重新处置。',held:'已隔离',inspection:'图像判定',review:'现场复核',sample_receipt:'加抽单回执',release_receipt:'解禁单回执',blocked:'出库遭拒',shipped:'模拟发运',assignment_not_preapproved:'班次已产生记录，不能补办离线资格。请在新班次采集前确认。',role_link_required:'请使用服务启动时打印的有效岗位链接。',hq_unreachable:'总部暂时不可用，现场记录保留。',commit_unknown:'提交结果未确定，请沿用原编号查询或重试。',origin_unknown:'无法证明供应来源。',local_risk_held:'该生产批仍在隔离。',authorization_consumed:'这次发运授权已使用。',peer_unreachable:'关联工厂失联，共享批暂缓出库。',local_facts_pending:'请先同步本站待传记录。',peer_facts_pending:'对方风险尚未补齐。',peer_risk_held:'关联工厂仍有未解除的风险。',two_verified_copies_required_sample:'加抽图还缺第二份可验证的归档。',two_verified_copies_required_original:'原检图还缺第二份可验证的归档。',different_workpiece_required:'加抽必须选用另一工件。',missing_or_expired_assignment:'独占清单未确认或已过期。',local_station_down:'无法连接本站服务。',duplicate_original:'此生产批已有原检记录，请更换批次或班次。',stale_sample_order:'加抽单已过期，需要重新核准。',review_required:'尚未完成复核。'}
 const kinds={operator:'现场操作员',viewer:'只读质检员',supervisor:'质量主管'}
 let role,site,active
 const lot=()=>$('lot').value, ref=()=>$('ref').value.trim()
@@ -30,7 +30,8 @@ function photos(s){
  let ph=$('photos');ph.replaceChildren()
  for (let key of ['original','sample']){
   let item=s[key],fig=add(ph,'figure'),a=add(fig,'a');let label=key==='original'?'原检':'加抽'
-  if(item){let src='/sample?source='+encodeURIComponent(item.source_id);a.href=src;a.target='_blank';a.rel='noopener';let image=add(a,'img');image.src=src;image.alt=label
+  if(item?.image_pending){txt(a,'报警留图失败');add(fig,'figcaption',item.source_id+' · 已隔离')}
+  else if(item){let src='/sample?source='+encodeURIComponent(item.source_id);a.href=src;a.target='_blank';a.rel='noopener';let image=add(a,'img');image.src=src;image.alt=label
     add(fig,'figcaption',label+' · '+item.source_id+'\n');add(fig,'div','模型判定 '+item.predicted_verdict+'　复核 '+(item.review||'待确认'));add(fig,'small',item.inference==='onnx'?'边缘 CPU 实时推理':'历史折外预测回放')
   }else{txt(a,'暂无'+label+'图像');add(fig,'figcaption',label)}
  }
@@ -38,7 +39,7 @@ function photos(s){
 async function refresh(){
  const [m,rows]=await Promise.all([rpc('state',{lot:lot()}),rpc('facts')]),s=m.state
  active=[$('run').value,lot()].join('/')
- txt($('state'),s.dispatch?'已登记出库':s.held?'已隔离':s.released?'已执行解禁':s.original?'已检测':'等待采集')
+ txt($('state'),s.dispatch&&s.held?'已发运，新增异常待追溯':s.dispatch?'已登记出库':s.held?'已隔离':s.released?'已执行解禁':s.original?'已检测':'等待采集')
  $('banner').className='line '+(s.held?'bad':s.dispatch||s.released?'good':'')
  txt($('summary'),(m.exclusive_ok?'独占归属已核验':m.owner==='ab'?'出库时核验两厂风险':'需核实归属')+'　·　风险版本 '+s.hazard+'　·　本站待传 '+m.pending+' 条')
  photos(s);const facts=$('facts');facts.replaceChildren();txt($('loghead'),'当前班次全部批次　'+rows.length+' 条')
@@ -48,14 +49,14 @@ async function refresh(){
 }
 async function go(fn){
  document.querySelectorAll('button,select,input').forEach(t=>t.disabled=true)
- try {await fn()}catch(e){txt($('note'),'操作未完成。'+e.message)}
+ try {await fn()}catch(e){txt($('note'),'操作未完成。'+e.message);if(e.message===words.risk_image_unavailable)await refresh().catch(()=>{})}
  finally {document.querySelectorAll('button,select,input').forEach(t=>t.disabled=false)}
 }
 async function act(op,args){
  if(active!==[$('run').value,lot()].join('/'))throw Error('请先读取所选批次。')
  txt($('note'),'正在核对，请稍候。')
  let r=await rpc(op,args);txt($('reply'),JSON.stringify(r,null,2))
- txt($('note'),op==='ship'?(r.allowed?'该次发运已登记。':'本次出库被拒。'+(words[r.reason]||r.reason))+(r.replayed?' 已返回原记录。':''):op==='archive'?'已在 '+r.site.toUpperCase()+' 站独立读回并核对 '+r.size+' 字节。':op==='sync'?'本次总部确认 '+r.sent+' 条。':'操作已完成，可查看服务回执。');await refresh()
+ txt($('note'),op==='ship'?(r.allowed?(r.replayed?'原单已登记，本次没有新增发运。':'该次发运已登记。'):'本次出库被拒。'+(words[r.reason]||r.reason))+(r.replayed?' 已返回原记录。':''):op==='archive'?'已在 '+r.site.toUpperCase()+' 站独立读回并核对 '+r.size+' 字节。':op==='sync'?'本次总部确认 '+r.sent+' 条。':'操作已完成，可查看服务回执。');await refresh()
 }
 function panel(){
  const box=$('acts');function head(s){add(box,'h3',s)}
@@ -66,6 +67,7 @@ function panel(){
    for(let src of ['kos37/Part0','kos03/Part0','kos05/Part5','kos01/Part0'])sel.add(new Option(src,src))
    btn('原检','capture',()=>({lot:lot(),source:sel.value}),true)
    btn('加抽','capture',()=>({lot:lot(),source:sel.value,mode:'resample'}))
+   btn('新增风险','capture',()=>({lot:lot(),source:sel.value,mode:'risk'}))
    for(let [mode,label] of [['original','原检'],['sample','加抽']])for(let v of ['OK','NG'])btn(label+' '+v,'review',()=>({lot:lot(),mode,verdict:v}))
    head('上传记录与证据图');btn('同步记录','sync',()=>({}),true)
    for(let [mode,label] of [['original','原检'],['sample','加抽']])for(let target of [site,'c',site==='a'?'b':'a'])btn(label+' → '+target.toUpperCase(),'archive',()=>({lot:lot(),mode,target}))

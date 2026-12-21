@@ -95,9 +95,13 @@ class Monitor:
 
     def wait(self, site, name=None, online=0, timeout=DEADLINE):
         end = NOW() + timeout
+        owner = name or site
         while NOW() < end:
             code, data = self.http(site, "/status")
-            if code == 200 and data["owner"] == (name or site) and data["online_s"] >= online:
+            # A replacement process may see a lease for its site's previous
+            # instance. Only /status.ready verifies the server's own nonce.
+            if (code == 200 and data["site"] == site and data["owner"] == owner
+                    and data["ready"] is (site == owner) and data["online_s"] >= online):
                 return data
             time.sleep(POLL)
         raise TimeoutError(f"{site} owner={name or site}: {code} {data}")
@@ -129,7 +133,7 @@ class Monitor:
             try:
                 response = self.http("b","/handoff",doc,"admin")
                 row['handoff_blocked'] = response
-                assert response[0] != 200
+                assert response == [409, {"error": "A not reconciled"}], response
             finally:
                 net('heal','all')
             b2 = self.wait('b')
@@ -316,7 +320,9 @@ def main():
     args = ap.parse_args()
     if args.worker:
         return worker(args.worker)
-    assert not sys.flags.optimize and args.rounds>=1
+    if not __debug__:
+        raise RuntimeError("Do not disable test assertions")
+    assert args.rounds >= 1
     assert hq.valid(args.run)
     out = args.output or (HERE.parent / "evidence" / "v4" / "hq" / args.run)
     out.mkdir(parents=True, exist_ok=False)

@@ -1,0 +1,214 @@
+{
+  "epoch": 56,
+  "events": [
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_extra_0_ab",
+        "lot": "TEST-ReviewHQ_extra_0_ab"
+      },
+      "epoch": 48,
+      "id": "ReviewHQ_extra_0_ab",
+      "intent": "b44ea96598bbacf548b9dd89e71a8f8ea69240afedd267e18df1746929f06b36",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_extra_0_b",
+        "lot": "TEST-ReviewHQ_extra_0_b"
+      },
+      "epoch": 48,
+      "id": "ReviewHQ_extra_0_b",
+      "intent": "c742139772689d6522a905b3be2452ba7b5154effcb31b49df8c3261aa979d1d",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_extra_0_c",
+        "lot": "TEST-ReviewHQ_extra_0_c"
+      },
+      "epoch": 48,
+      "id": "ReviewHQ_extra_0_c",
+      "intent": "6f4b0db09d78b1c5a254bbe513bbdd448d4442370b02c205865c343fdfc1b84f",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_extra_0_dropped",
+        "lot": "TEST-ReviewHQ_extra_0_dropped"
+      },
+      "epoch": 48,
+      "id": "ReviewHQ_extra_0_dropped",
+      "intent": "b4539fe8df7283c6879d676d832ba85286dc9125af10cdb964d011a9adabf0a3",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_lag_off_1_old",
+        "lot": "TEST-ReviewHQ_lag_off_1_old"
+      },
+      "epoch": 48,
+      "id": "ReviewHQ_lag_off_1_old",
+      "intent": "cb79746029e637b92af24de3c169627276f73d9d19b7ed1b34c59bdaa1c5db3c",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_lag_off_1_new",
+        "lot": "TEST-ReviewHQ_lag_off_1_new"
+      },
+      "epoch": 49,
+      "id": "ReviewHQ_lag_off_1_new",
+      "intent": "58f84702ca92918cd8c66c6ffda318688aa8bd42ccbbc365068385be944363f5",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_lag_off_1_return",
+        "lot": "TEST-ReviewHQ_lag_off_1_return"
+      },
+      "epoch": 50,
+      "id": "ReviewHQ_lag_off_1_return",
+      "intent": "f677ea88da53ba8adde02c4a4b349fdc8b359004c6a9e4e0531eb567c687c7d2",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_old_live_1_old",
+        "lot": "TEST-ReviewHQ_old_live_1_old"
+      },
+      "epoch": 50,
+      "id": "ReviewHQ_old_live_1_old",
+      "intent": "83d59c11aba06abef2ff0bad0cf7f5f9dd99e729caf36c0c7bd83b3637738cba",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_old_live_1_new",
+        "lot": "TEST-ReviewHQ_old_live_1_new"
+      },
+      "epoch": 51,
+      "id": "ReviewHQ_old_live_1_new",
+      "intent": "03a8d5eff89fa9d6c7850b768f0a4b665e5ebd9a6a05599c3284afce0a645dd8",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_old_live_1_return",
+        "lot": "TEST-ReviewHQ_old_live_1_return"
+      },
+      "epoch": 52,
+      "id": "ReviewHQ_old_live_1_return",
+      "intent": "b553190be55f77e63b0f385fd79e577492826cb8278ec03795ecadcaa77139c3",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_lag_off_2_old",
+        "lot": "TEST-ReviewHQ_lag_off_2_old"
+      },
+      "epoch": 52,
+      "id": "ReviewHQ_lag_off_2_old",
+      "intent": "6bd9198073688346f21b14b064ebdc01bfffd1e4f0cea01d79c79914e1156e37",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_lag_off_2_new",
+        "lot": "TEST-ReviewHQ_lag_off_2_new"
+      },
+      "epoch": 53,
+      "id": "ReviewHQ_lag_off_2_new",
+      "intent": "a6b1f584818b9a8843a4f40f7f68d0da1876b2c0f0bfb78e2201cfde49825d02",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_lag_off_2_return",
+        "lot": "TEST-ReviewHQ_lag_off_2_return"
+      },
+      "epoch": 54,
+      "id": "ReviewHQ_lag_off_2_return",
+      "intent": "02e3591a9b8c6987c794d01ecf17b86e33be9f6bbda66d1d9433e205a25d25f4",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_old_live_2_old",
+        "lot": "TEST-ReviewHQ_old_live_2_old"
+      },
+      "epoch": 54,
+      "id": "ReviewHQ_old_live_2_old",
+      "intent": "7a454a16f1c53418be60866920bb95240baaf6660f52aa6ec5e34e58824a93f5",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_old_live_2_new",
+        "lot": "TEST-ReviewHQ_old_live_2_new"
+      },
+      "epoch": 55,
+      "id": "ReviewHQ_old_live_2_new",
+      "intent": "85a2f743e27da30b5c7efad6e5129a4b83b7a2074c1e1c9915e6ea3d3d0386ef",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "b"
+    },
+    {
+      "body": {
+        "action": "trace",
+        "id": "ReviewHQ_old_live_2_return",
+        "lot": "TEST-ReviewHQ_old_live_2_return"
+      },
+      "epoch": 56,
+      "id": "ReviewHQ_old_live_2_return",
+      "intent": "0aa665a17c2e9d61778229bedde4bdbd1ee5e4f3909f702b34b35ace215b72c2",
+      "kind": "test_order",
+      "risk": 0,
+      "site": "a"
+    }
+  ],
+  "site": "a"
+}

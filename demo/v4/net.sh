@@ -112,7 +112,18 @@ down)
   p=$(cat "$u/member.pid")
   if [[ $(readlink "/proc/$p/exe" || true) = "$D/bin/etcd" ]] && [[ $(ip netns identify "$p") = "mq4$u" ]];then kill -TERM "$p";fi
  done
- sleep 2
+ # A member can still be flushing its WAL after two seconds. Wait only
+ # for these member processes, never signal any other site service.
+ for attempt in {1..50};do
+  alive=0
+  for u in a b c;do
+   [[ -f "$u/member.pid" ]] || continue
+   p=$(cat "$u/member.pid")
+   if [[ $(readlink "/proc/$p/exe" || true) = "$D/bin/etcd" ]] && [[ $(ip netns identify "$p") = "mq4$u" ]];then alive=1;fi
+  done
+  if (( alive == 0 ));then break;fi
+  sleep 0.2
+ done
  for u in a b c;do
   if ip netns list|grep -q "^mq4$u\b"; then
     if [[ -n $(ip netns pids "mq4$u") ]];then echo "Stop site services first: mq4$u" >&2;exit 1;fi

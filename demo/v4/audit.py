@@ -56,11 +56,11 @@ def p95(values):
     return sorted(values)[math.ceil(len(values)*.95)-1]
 
 
-def subaudit(script):
-    options=["--manifest-only"] if MANIFEST and script=="edge_audit.py" else []
+def subaudit(script, *args):
+    options=["--manifest-only"] if MANIFEST and script in ("edge_audit.py","review_audit.py") else []
     env = {k:v for k,v in os.environ.items() if k != "MVQ_DEMO"}
     env["PYTHONIOENCODING"] = "utf-8"
-    proc = subprocess.run([sys.executable,"-B",str(HERE/script),*options], env=env, cwd=HERE,
+    proc = subprocess.run([sys.executable,"-B",str(HERE/script),*args,*options], env=env, cwd=HERE,
                           timeout=70, capture_output=True, encoding="utf8")
     need(proc.returncode == 0, f"{script} 未通过\n{proc.stderr[-700:]}")
     return json.loads(proc.stdout)
@@ -410,8 +410,20 @@ def restored(head):
         terms.add((header["cluster_id"],status["leader"],status["raftTerm"]))
     need(len(terms)==1 and len(members)==3 and next(iter(terms))[1] in members and
          snap["totalKey"]>=head["n"] and snap["totalSize"]>0 and snap["revision"]>0,"集群身份或快照元数据")
-    print(f"最终核对  按 320 条事件续算到位置 {head['n']}，与三站末尾摘要相同，告警为空。"
+    print(f"原场次核对  按 320 条事件续算到位置 {head['n']}，与三站末尾摘要相同，告警为空。"
           "快照恢复对照记录显示键和值一致，未包含图像")
+
+
+def review():
+    hq = subaudit("hq_audit.py",str(ROOT/"hq"/"ReviewHQ"))
+    need(hq["run"]=="ReviewHQ" and hq["checked"]==5 and not hq["failed"] and
+         not hq["trace_only"] and hq["acknowledged_in_passed_trials"]==hq["client_readback"]==16,
+         "修订后总部复测不全")
+    edge = subaudit("review_audit.py")
+    need(edge["events"]==720 and edge["verified_copies"]==80 and
+         edge["interval"]==[1510,2229] and edge["directions"]=={"a->b":10,"b->a":10},
+         "修订后边缘复测不全")
+    print("独立复测  两类接管各 2 轮及一组附加对照，16 条读回。另 20 班复核 720 条事件、80 份图像副本。")
 
 
 def main():
@@ -428,6 +440,7 @@ def main():
     field_modules()
     storage()
     restored(joint())
+    review()
     print("离线复算通过。以上数据来自归档记录，未重跑故障试验。")
 
 
